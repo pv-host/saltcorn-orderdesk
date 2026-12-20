@@ -1,6 +1,6 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.9.7** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.9.8** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
 ## Neuinstallation
 
@@ -52,7 +52,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.9.7.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.9.8.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -192,6 +192,14 @@ Die Voreinstellung 3,10,10,14,7 ist ein organisatorischer Vorschlag. Ein Tag ist
 - Hibiscus 2.4.2: vormerken und umsatzAbgleich bedienen ausgehende Überweisungen. Kein Aufruf aus der orderDesk. Für spätere Zahlungsvorschläge ist eine separate lesende Umsatzschnittstelle mit eindeutiger Umsatz-ID und Bestätigung erforderlich. Bis dahin Eingänge manuell erfassen.
 
 ## FreeFaktura-Erstimport
+
+### Verbindung bei Reverse Proxy
+
+Die HTTPS-Prüfung betrifft den Browserzugriff auf Saltcorn, nicht das TLS-Kästchen für MariaDB. Bei einer Sperre zeigt /orderdesk/import dem Administrator die direkt verbundene Gegenstelle und die Erkennung des Protokolls. Ein normaler HTTP-Zugriff über eine LAN-Adresse ist für die Kennworteingabe nicht geeignet. Lokal auf dem Server ist ein direkter Zugriff über http://localhost:3000/orderdesk/import möglich, sofern Saltcorn auf diesem Port lauscht.
+
+Bei externem HTTPS und internem HTTP muss der TLS-Proxy den Header X-Forwarded-Proto selbst mit dem tatsächlichen Protokoll überschreiben (bei Nginx mit eigener TLS-Terminierung: proxy_set_header X-Forwarded-Proto $scheme;). Erkennt Saltcorn HTTPS bereits selbst, ist keine weitere Einstellung nötig. Ein unmittelbar über 127.0.0.1 oder ::1 angebundener Proxy mit dem eindeutigen Wert https wird ebenfalls erkannt.
+
+Bei einem separaten Proxy dessen tatsächliche interne IP prüfen. Beispiel für die Umgebung des Saltcorn-Dienstes: ORDERDESK_TRUSTED_PROXY=172.18.0.5. Bei Docker Compose unter environment des Saltcorn-Containers eintragen und den Container mit der geänderten Umgebung neu erstellen. Bei systemd die Variable im Dienst setzen, Konfiguration neu laden und Saltcorn neu starten. Mehrere feste Proxy-Adressen mit Kommas trennen. Keine Client-Adressen, allgemeinen Gateway-Adressen oder Netze eintragen. Den Backend-Port nur für den Proxy erreichbar machen. Niemals ungeprüfte Client-Header durchreichen.
 
 ### Import im Browser (empfohlen)
 
