@@ -1,6 +1,23 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.15.0** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.16.0** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+
+## Update 0.16.0: Belegstatus, gemeinsame Debitoren und E-Rechnung
+
+1. Datenbank und bisheriges Plugin sichern. Den Pluginordner vollständig ersetzen, Saltcorn neu starten und /orderdesk/status kontrollieren. Das Update ergänzt Felder, setzt archivierte Angebote ohne zugehörigen Auftrag auf „Offen“, solche mit Auftrag auf „Beauftragt“ und alte archivierte Aufträge auf „Offen“. Bei alten Importen ohne NK-Satz die Importkorrektur prüfen. Kein Testreset oder Neuimport.
+2. Unter Debitoren einmal zentral anlegen. Name, Adresse, Aktivstatus, USt-ID, E-Mail, Käuferreferenz und XML-Vorgabe werden gemeinsam gepflegt. Beim Speichern werden die gemeinsamen Daten auch in den übrigen Firmen aktualisiert. Der einzelne Vorgang behält seinen Aussteller. Zahlungsziel und Mahnsperre werden in der jeweiligen Firmenakte gepflegt. Die Freigabe der Rolle Stammdaten erlaubt also auch Änderungen am gemeinsamen Debitor.
+3. Ohne Firmenzuordnung ist der zentrale Stamm inaktiv. Beim Altimport wurden auch Kunden ohne tatsächliche Geschäftsbeziehung in Firmenkonten kopiert. Beim ersten Abgleich werden deshalb ausschließlich importierte Debitoren ohne Beleg in irgendeiner Firma als inaktiv behandelt. Unter „Ohne Dokument“ fachlich prüfen und bei Bedarf reaktivieren. Neu angelegte Debitoren brauchen noch keinen Beleg. Der Import-Sammeldebitor bleibt gesperrt.
+4. Unter Angebote → Angebot öffnen → „Auftrag aus Angebot erstellen“ werden Positionen in einen Entwurf derselben Firma übernommen. Bei neuen Angeboten NK im Auftrag bestätigen. „Angebot ablehnen“ speichert Datum und Person; der angemeldete Benutzer steht zusätzlich im Verlauf. „Abgelehnt“ ist der gesperrte Endstatus. Über „Auftrag abschließen“ kann auch ein teilweise abgerechneter Auftrag beendet werden. Zuvor offene Entwürfe klären. Ein aktiver Turnus endet mit dem Abschluss.
+5. Entwürfe direkt bearbeiten. „Bearbeiten“ legt bei Angeboten, Aufträgen und Rechnungen eine verknüpfte neue Fassung an. Bei Aufträgen bereits abgerechnete Leistungen vor dem Festschreiben entfernen, eine aktive Serie zuvor beenden. Die ursprüngliche Fassung und ihre Folgebelege bleiben erhalten. Bei Rechnungen ist vor Freigabe der Ersatzrechnung ein Storno erforderlich. Für importierte Rechnungen ist kein lokales Storno verfügbar; die Korrektur im ursprünglichen System klären. Auf nicht archivierten Belegen können zusätzlich interne Vermerke gepflegt werden. Stornos und versandte Mahnschreiben werden nicht nachträglich umgeschrieben.
+
+### Rechnungsformat und Postversand
+
+1. Einrichtung → Firmen → Öffnen → Bearbeiten: Name, Straße, PLZ, Ort, Land, E-Mail, Ansprechpartner, Telefon, Steuerangaben, Bank und IBAN vervollständigen. Als Briefpapier „Fensterbrief · automatisch GC / GEU / IBV“ und als Rechnungsausgabe „ZUGFeRD · EN 16931“ wählen. Bestehende Profile behalten bis zur Auswahl den PDF-Modus. GC, GEU/EU und IBV/IB werden über das Firmenkürzel zugeordnet. Die gelieferten Vorlagen sind als 300-dpi-Hintergrund integriert. Bei ZUGFeRD sind Fensterbrief oder Standard zulässig, keine ungeprüften externen PDF-Hintergründe.
+2. Debitor → Bearbeiten: Name, Straße, PLZ, Ort, Land und Rechnungs-E-Mail pflegen. Bei Bedarf „Nur XRechnung (XML)“ und die vom Empfänger vorgegebene Käuferreferenz bzw. Leitweg-ID setzen. Das gilt bei allen Ausstellern statt der Profileinstellung. Leistungszeitraum im Format TT.MM.JJJJ bis TT.MM.JJJJ angeben. Bei Serien ist er vorbelegt. Die XML-Vorschau ist ein Entwurf, kein Versandbeleg.
+3. Nach Festschreibung die Datei aus der Dokumentenliste herunterladen. ZUGFeRD enthält factur-x.xml; XRechnung wird ausschließlich als CII-XML ausgegeben. Die Einzelausgabe erfolgt ohne externen Dienst. Unterstützt werden regulär besteuerte EUR-Rechnungen, Nachlässe im Nettopreis und pro Steuersatz ausgewiesene Nebenkosten. Steuerfreie Sonderfälle, unbekannte Einheiten, abweichende Rechnungsanschriften oder fehlende Pflichtdaten müssen vor der E-Ausgabe geklärt werden. Kein automatischer Versand. Vor dem Echtbetrieb einen vollständigen Kundenfall im empfangenden System abnehmen.
+4. Druck auf weißem A4, tatsächliche Größe 100 %, keine Seitenanpassung. Anschriftfeld Form B ab 20 mm links und 45 mm oben, 85 × 45 mm; Text links ab ca. 25 mm. Höchstens sechs Empfängerzeilen. Bei 105 und 210 mm falten. Mit eigenem Drucker und Umschlag Sichtbarkeit von Absender, PLZ und Ort prüfen. PDF-Hintergrund nicht zusätzlich auf vorgedrucktes Papier drucken.
+
+Fachliche Orientierung: [FeRD: ZUGFeRD](https://www.ferd-net.de/standards/zugferd), [KoSIT: XRechnung 3.0.2](https://xeinkauf.de/app/uploads/2024/07/XRechnung-v3.0.2.pdf), [Anschriftfeld](https://din5008.net/anschrift/), [Falzmarken](https://din5008.net/brief-falten/).
 
 ## Auftragsabrechnung 0.15.0
 
@@ -13,8 +30,8 @@ Bei IT-Hau-Aufträgen zuerst die bisherigen Rechnungen und den Leistungsumfang p
 ## Firmenübergreifende Ansicht 0.14.0
 
 - Die allgemeine Firmenauswahl entfällt. Angebote, Aufträge, Rechnungsvorschläge, Rechnungen, Mahnungen und Artikel zeigen das Firmenkürzel je Zeile. Suche nach Firmenname oder Kürzel in den Angebots-, Auftrags-, Rechnungs- und Artikellisten. Kennzahlen gelten für die freigegebenen Firmen. Für Mahnungen gelten die Fristen des jeweiligen Ausstellers.
-- Debitoren erscheinen einmal pro zentralem Stamm. Die Spalte „Aussteller / Kontakte“ verlinkt die jeweilige Akte; die Zahl in Klammern ist die Anzahl Ansprechpartner dieser Firma. Die vier Belegzähler und die Beleggeschichte umfassen alle freigegebenen Firmen. Adressen und Ansprechpartner bleiben getrennt.
-- Bei einem neuen Beleg den Aussteller über die passende Schaltfläche in der Debitorenakte festlegen. Fehlt die Zuordnung, den Debitor für die weitere Firma mit derselben Kundennummer anlegen. Angebote nur über „Auftrag aus Angebot erstellen“ fortführen. Aussteller, Artikel, Nummernkreis und Briefpapier bleiben an die jeweilige Firma gebunden. Artikel über „Artikel anlegen“ mit entsprechendem Kürzel erfassen.
+- Debitoren erscheinen einmal pro zentralem Stamm. Die Spalte „Aussteller / Kontakte“ verlinkt die jeweilige Akte; die Zahl in Klammern ist die Anzahl Ansprechpartner dieser Firma. Die vier Belegzähler und die Beleggeschichte umfassen alle freigegebenen Firmen. Die aktuelle Rechnungsadresse wird gemeinsam gepflegt, Ansprechpartner bleiben firmenspezifisch.
+- Bei einem neuen Beleg den Aussteller über die passende Schaltfläche in der Debitorenakte festlegen. Neue Debitoren stehen automatisch in allen aktiven Firmen bereit. Angebote nur über „Auftrag aus Angebot erstellen“ fortführen. Aussteller, Artikel, Nummernkreis und Briefpapier bleiben an die jeweilige Firma gebunden. Artikel über „Artikel anlegen“ mit entsprechendem Kürzel erfassen.
 - Kein Reset und kein Neuimport. Beim Update ergänzen zusammengesetzte Fremdschlüssel auf den Plugin-Tabellen die Firmenprüfung für neue und geänderte Verknüpfungen. Bestehende Daten werden nicht umgeschrieben oder nachträglich validiert. Listen verwenden die verfügbare Breite und wechseln bei höchstens 800 Pixeln zur Kartenansicht.
 
 ## Importkorrektur 0.13.1
@@ -22,7 +39,7 @@ Bei IT-Hau-Aufträgen zuerst die bisherigen Rechnungen und den Leistungsumfang p
 1. Datenbank und Plugin sichern. Paket wie beim Update beschrieben austauschen. Kein Reset erforderlich.
 2. Als Administrator unter Einrichtung → Firmen den jeweiligen Eintrag öffnen. Unter Einrichtung → Import korrigieren die Anzahl prüfen, Sicherung bestätigen und Korrektur anwenden. Die Schaltfläche erscheint nur für alte Archivimporte mit Quell-ID und ohne NK-Satz. Neue Importe sind bereits umgestellt. Die Korrektur verwendet gespeicherte Originalfelder und Zahlungen, keine Verbindung zu FreeFaktura. Sie ändert keine Originalbeträge und aktualisiert importierte Artikel nur in Version 1.
 3. In Rechnungen die Filter „Import: offen / teilbezahlt“ und „Import: Zahlung prüfen“ aufrufen. Nur bei belegtem vollständigem Ausgleich einer Nichtnullrechnung gilt Archiv. Bei widersprüchlichem Bezahlt-Kennzeichen, Überzahlung oder Sonderfällen den Ursprung prüfen, nicht erneut mahnen. Buchhaltung und Administration können bei offenen und teilbezahlten Rechnungen Zahlungen ergänzen. Die letzte Restzahlung setzt den Archivstatus. Importrechnungen lösen keine automatischen Mahnungen aus.
-4. Aufträge werden als Offen, Erledigt oder Abrechnung prüfen geführt, nicht als Archiv. Ein Rechnungsbezug allein beweist keinen Abschluss. Historische Auftragspositionen bleiben geschützt; zum Weiterberechnen einen neuen Auftrag mit geprüften Restmengen anlegen.
+4. Aufträge werden als Offen, Erledigt oder Abrechnung prüfen geführt, nicht als Archiv. Ein Rechnungsbezug allein beweist keinen Abschluss. Historische Belege bleiben im Original erhalten. Für die Abrechnung gilt der Abschnitt zu Version 0.15.0.
 5. Den Beleg öffnen und „Import-Dokument als PDF“ wählen. Der Kontrollausdruck enthält Menge, Beschreibung, Netto-Einzelpreis, Positionsnetto und NK-Anteil. Nur ITEM_TYPE 0 zählt zur Summe. ALLOW_ADDITION 0 bedeutet NK-fähig. Prozente stehen als Dezimalbruch in der Quelle. Die Berechnung berücksichtigt Positionsrabatte und anschließend Zuschläge und Abzüge in gespeicherter Reihenfolge. NK-Anteile werden proportional und centgenau verteilt, nicht doppelt addiert. Nettoabweichungen sind gesondert ausgewiesen. Umsatzsteuer und Brutto bleiben Quellwerte. Zahlungen erscheinen einzeln mit Datum und Betrag, fehlende Daten werden nicht ergänzt.
 
 ## Änderungen in 0.13.0
@@ -87,7 +104,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.15.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.16.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -147,8 +164,8 @@ In Einrichtung Name, Anschrift mit allen gewünschten Unternehmensangaben, Steue
 | Keine Zuordnung / Kein Zugriff | Keine Fachdaten, auch wenn der Menüpunkt sichtbar ist |
 | Lesen | Stammdaten, Belege, Archivdetails und PDFs einsehen |
 | Stammdaten | Zusätzlich Debitoren, Ansprechpartner und Artikel pflegen |
-| Erfassung | Zusätzlich Angebote, Aufträge und Rechnungen erfassen und festschreiben, keine Stammdatenpflege |
-| Bearbeitung | Zusätzlich Kunden, Kontakte, Artikel und Belege bearbeiten, Aufträge und Rechnungen festschreiben, offene Aufträge stornieren |
+| Erfassung | Lesen, Belege erfassen, überarbeiten und festschreiben, Angebote ablehnen oder in Aufträge übernehmen, Aufträge abschließen und stornieren, Serien verwalten. Keine Stammdatenpflege |
+| Bearbeitung | Alle Rechte von Stammdaten und Erfassung |
 | Buchhaltung | Zusätzlich Zahlung, Gegenbuchung, Rechnungsstorno, Mahnsperre, Mahnung und SMB |
 | Saltcorn-Admin | Alle Funktionen sowie Profil, Nummernkreise und Benutzerrechte |
 
@@ -162,9 +179,9 @@ Unter Einrichtung → Personen werden Saltcorn-Benutzer mit Anzeigevorname, Anze
 ## Mandanten und zentrale Debitoren
 
 - **Gleiches Konto:** orderdesk_debitor speichert die gemeinsame Kundennummer und die Debitorennummer nur einmal. Die übernommene Firmen-Kundennummer, nicht die Personen-Kundennummer, ist das gemeinsame Zuordnungsmerkmal. Vorher prüfen, dass identische Kundennummern tatsächlich dieselbe Firma bezeichnen. Keine Zusammenführung über den Namen.
-- **Praxisbeispiel:** Unter A die Firma mit Kundennummer 901547 anlegen und das Feld Debitorennummer leer lassen. Ergebnis: 11547. Unter B dieselbe Kundennummer (Kimai / Facility) angeben. Die Zuordnung ist zentral. Doppelvergabe und widersprüchliche Nummern sind gesperrt.
+- **Praxisbeispiel:** Unter A die Firma mit Kundennummer 901547 anlegen und das Feld Debitorennummer leer lassen. Ergebnis: 11547. Unter B steht dieselbe Nummer zur Verfügung. Die Zuordnung ist zentral. Doppelvergabe und widersprüchliche Nummern sind gesperrt.
 - **Offene Nummer:** Bei ungeklärter Zuordnung kann der Kundenstamm ohne Debitorennummer bestehen. Sobald die zentrale Nummer erstmalig ergänzt wird, gilt sie für alle zugeordneten Mandanten. Rechnungen können ohne Nummer nicht festgeschrieben werden. Bereits ausgestellte PDFs werden nicht geändert.
-- **Getrennte Daten:** orderdesk_debitor_firma enthält die mandantenspezifische Anschrift, Zahlungsziele und Mahnsperre. Kontakte, Artikel, Aufträge, Serien, Rechnungen, Dokumente, Zahlungen, Nummernkreise, Rechte und Journal bleiben getrennt. Die gemeinsame Nummer gewährt kein Leserecht auf Vorgänge anderer Mandanten.
+- **Getrennte Daten:** orderdesk_debitor_firma enthält die gemeinsame aktuelle Anschrift sowie firmenspezifische Zahlungsziele und Mahnsperren. Kontakte, Artikel, Aufträge, Serien, Rechnungen, Dokumente, Zahlungen, Nummernkreise, Rechte und Journal bleiben getrennt. Die gemeinsame Nummer gewährt kein Leserecht auf Vorgänge anderer Mandanten.
 - **Aussteller:** Die Listen zeigen alle freigegebenen Firmen gemeinsam. Für einen Erstbeleg die Schaltfläche mit dem passenden Firmenkürzel in der Debitorenakte verwenden. Für Folgebelege gilt die Firma des Vorgängers. Einstellungen der jeweiligen Firma über Einrichtung → Firmen → Öffnen aufrufen.
 
 ### Debitorenverwaltung
@@ -329,4 +346,4 @@ Zeilen, Zuordnungen, Beträge und Originaldokumente nach der Übernahme abgleich
 
 Im Quellpaket laufen mit node --test --test-concurrency=1 test/*.test.js die Rechentests. Für die Integrationsprüfungen ORDERDESK_TEST_URL ausschließlich auf eine leere PostgreSQL-Testdatenbank mit installierten orderdesk_-Tabellen setzen. Die Tests laufen mit synthetischen Daten und Rollback. Zusätzlich in der eigenen Testumgebung Rechte, Beleglayout, Nummernwechsel, gleichzeitige Bedienung, Wiederherstellung und SMB testen.
 
-Nicht enthalten sind kumulative Schlussrechnungen, E-Rechnungsformate wie XRechnung/ZUGFeRD, automatischer Versand, Bankabruf, unbeaufsichtigte Serienläufe und unveränderbare externe Langzeitarchivierung. Die eingebauten Sperren sind Anwendungsregeln, keine Zertifizierung. Vor Produktivfreigabe Pflichtangaben, Steuerfälle, Archivierung, Berechtigungen und benötigte Ausgabeformate fachlich abnehmen.
+Nicht enthalten sind kumulative Schlussrechnungen, automatischer Versand, Bankabruf, unbeaufsichtigte Serienläufe und unveränderbare externe Langzeitarchivierung. Die eingebauten Sperren sind Anwendungsregeln, keine Zertifizierung. Vor Produktivfreigabe Pflichtangaben, Steuerfälle, Archivierung, Berechtigungen und benötigte Ausgabeformate fachlich abnehmen.

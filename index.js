@@ -62,6 +62,14 @@ function route(url, method, fn) {
                 ? ""
                 : (out.includes("?") ? "&" : "?") + "m=" + m),
           );
+        if (out?.xml) {
+          res.setHeader("Content-Type", "application/xml; charset=utf-8");
+          res.setHeader(
+            "Content-Disposition",
+            'attachment; filename="XRechnung-' + num(req.query.id) + '.xml"',
+          );
+          return res.send(out.xml);
+        }
         res.setHeader("Content-Type", "application/pdf");
         res.setHeader(
           "Content-Disposition",
@@ -246,6 +254,7 @@ const routes = [
   route("dokument", "get", async (s, r, req) => {
     const d = await s.get("dokument", num(req.query.id));
     check(d && d.status !== "Ungültig", "Dokument nicht verfügbar");
+    if (d.format === "XRechnung") return { xml: Buffer.from(d.pdf, "base64") };
     return Buffer.from(d.pdf, "base64");
   }),
   route("importpdf", "get", async (s, r, req) => {
@@ -282,6 +291,25 @@ const routes = [
       b.nksatz,
     );
     check(!totals.nkOffen, "Nebenkostensatz bestätigen");
+    if (b.art === "Rechnung") {
+      const k = await s.get("kunde", b.kunde);
+      if (k.format === "XRechnung")
+        return {
+          xml: require("./lib/erechnung").xml(
+            {
+              p: await profile(s),
+              b: {
+                ...b,
+                nummer: "ENTWURF-" + b.id,
+                hinweis: "ENTWURF, nicht versenden. " + (b.hinweis || ""),
+              },
+              totals,
+            },
+            k,
+            true,
+          ),
+        };
+    }
     return require("./lib/pdf")(
       { p: await profile(s), b: { ...b, ...totals }, totals },
       null,
@@ -316,7 +344,12 @@ const routes = [
       "Ausgang",
       d.datum.slice(0, 4),
       d.datum.slice(5, 7),
-      b.nummer + "_" + d.art + "_" + d.stufe + ".pdf",
+      b.nummer +
+        "_" +
+        d.art +
+        "_" +
+        d.stufe +
+        (d.format === "XRechnung" ? ".xml" : ".pdf"),
     );
     const out = await api.put(path, Buffer.from(d.pdf, "base64"));
     check(out.pfad, "Kein Ablagepfad");
