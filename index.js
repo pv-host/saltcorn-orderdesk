@@ -250,7 +250,7 @@ const routes = [
   }),
   route("importpdf", "get", async (s, r, req) => {
     const b = await s.one(query + "WHERE b.id=$1", num(req.query.id));
-    check(b?.status === "Archiv" && b.quellid, "Kein Importbeleg");
+    check(b?.quellid && b.alt, "Kein Importbeleg");
     const lines = await s.rows(
       "SELECT * FROM orderdesk_beleg_position WHERE beleg=$1 ORDER BY sortierung,id",
       b.id,
@@ -263,6 +263,10 @@ const routes = [
       p: { name: (await profile(s)).name },
       b,
       archiv: lines,
+      zahlungen: await s.rows(
+        "SELECT datum,betrag FROM orderdesk_zahlung WHERE beleg=$1 ORDER BY datum,id",
+        b.id,
+      ),
     });
   }),
   route("vorschau", "get", async (s, r, req) => {
