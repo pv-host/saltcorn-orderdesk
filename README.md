@@ -1,6 +1,18 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.12.3** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.13.0** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+
+## Änderungen in 0.13.0
+
+Prüflisten nach dem Import: „Mahnwesen → Importierte Mahnungen → Rechnungsbezug prüfen“ und „Aufträge → Import: Intervalle prüfen“. Beide Anzahlen stehen auch im Ergebnis des Probelaufs.
+
+Das Update verändert keine Tabellen und überschreibt keinen Import. Labels, PDF-Auszüge und Zähler verwenden auch bestehende Quell-IDs. Zusätzliche Stammverweise, Mahnbezüge und Intervallhinweise entstehen beim neuen Erstimport, nicht rückwirkend. Niemals einen Produktivbestand für einen erneuten Import zurücksetzen.
+
+- Nummern: Aus dem sechsstelligen Kern der Originalnummer bestimmt die erste Stelle Angebot (1), Auftrag (2), Rechnung (3) oder Mahnung (7). Die zweite Stelle kennzeichnet IBV (1, Quelle IB), GC (2 oder 4) und GEU (3, Quelle EU). Jahr und Nachtrag bleiben erhalten. Der Import gleicht jeden Kern mit dem Quelltyp ab. Historische IB-Nummern mit zweiter Stelle 0 sind zulässig. Die Nummern 2023-330000 bis 2023-330002 bleiben nur dann bei GC, wenn Quelltyp und Vorrechnung GC ausweisen und der Kontakt übereinstimmt. Andere Konflikte stoppen den Lauf.
+- Belegketten: Der direkte Vorgänger steht unter Bezug. Für dieselbe historische Kontozuordnung wird bei mehreren gleichartigen Vorgängern der passende Stammbeleg zusätzlich gesucht. Mandanten- oder debitorenfremde Vorgänger bleiben als Quell-ID im Originalkopf ohne Navigation erhalten. Rechnungsnummern in Mahnpositionen und Mahntexten werden nur bei eindeutiger Übereinstimmung im Mandanten und beim historischen Debitor verlinkt. Ohne belastbaren Bezug bleibt die Mahnung einzeln im Mahnwesen.
+- Aufträge → Import: Intervalle prüfen. Mindestens drei über die Kette zugeordnete Rechnungen in jeweils gleichen Abständen von 1, 2, 3, 6 oder 12 Kalendermonaten ergeben einen Hinweis. Die Erkennung ist keine Vertragsprüfung. Abschläge lassen sich nicht sicher aus der Anzahl ableiten. Zur Fortführung einen neuen Auftrag mit aktuellen Konditionen anlegen, festschreiben und Intervall sowie ersten noch nicht abgerechneten Termin festlegen. Archivbelege erzeugen keine Vorschläge oder Mahnläufe.
+- Debitoren: Die vier Zähler berücksichtigen Archivbelege und ausgestellte Dokumente des Mandanten, keine Entwürfe oder verworfenen Belege. Neue gültige Mahnschreiben zählen zusätzlich zu den importierten Mahnungen. Die Zahlen belegen nicht den Versand. Nur Saltcorn-Administratoren können zusätzlich auf Debitoren des aktuellen Bestands filtern, die im gesamten gemeinsamen Stamm kein Dokument besitzen.
+- In der Belegansicht erzeugt „Import-Dokument als PDF“ einen gekennzeichneten Auszug mit historischer Anschrift, Positionen und Quellsummen. Das ist kein Original, keine Neuberechnung und keine neue Zahlungsaufforderung. Der Auszug verwendet kein aktuelles Briefpapier, verbraucht keine Nummer und verändert das Archiv nicht. Neue Dokumente nutzen die gemeinsame PDF-Vorlage und das eingerichtete Briefpapier. Importierte Artikel behalten ihr Label auch nach Bearbeitung.
 
 ## Neuinstallation
 
@@ -52,7 +64,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.12.3.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.13.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -130,11 +142,11 @@ Unter Einrichtung → Personen werden Saltcorn-Benutzer mit Anzeigevorname, Anze
 - **Praxisbeispiel:** Unter A die Firma mit Kundennummer 901547 anlegen und das Feld Debitorennummer leer lassen. Ergebnis: 11547. Unter B dieselbe Kundennummer (Kimai / Facility) angeben. Die Zuordnung ist zentral. Doppelvergabe und widersprüchliche Nummern sind gesperrt.
 - **Offene Nummer:** Bei ungeklärter Zuordnung kann der Kundenstamm ohne Debitorennummer bestehen. Sobald die zentrale Nummer erstmalig ergänzt wird, gilt sie für alle zugeordneten Mandanten. Rechnungen können ohne Nummer nicht festgeschrieben werden. Bereits ausgestellte PDFs werden nicht geändert.
 - **Getrennte Daten:** orderdesk_debitor_firma enthält die mandantenspezifische Anschrift, Zahlungsziele und Mahnsperre. Kontakte, Artikel, Aufträge, Serien, Rechnungen, Dokumente, Zahlungen, Nummernkreise, Rechte und Journal bleiben getrennt. Die gemeinsame Nummer gewährt kein Leserecht auf Vorgänge anderer Mandanten.
-- **Wechsel:** Oberhalb der Arbeitsbereiche den Mandanten wählen. Innerhalb der orderDesk-Navigation bleibt die Auswahl im Link. Bei Einstieg über einen Saltcorn-Menüpunkt ohne Mandantenparameter gilt der zuletzt gewählte Mandant der Sitzung, sonst der erste freigegebene. Vor jeder Buchung die Kopfzeile prüfen.
+- **Wechsel:** Oberhalb der Arbeitsbereiche den Mandanten wählen. Die Auswahl öffnet unmittelbar die Übersicht im neuen Mandanten, ohne Bestätigung. Ungespeicherte Eingaben zuerst sichern. Innerhalb der orderDesk-Navigation bleibt die Auswahl im Link. Bei Einstieg über einen Saltcorn-Menüpunkt ohne Mandantenparameter gilt der zuletzt gewählte Mandant der Sitzung, sonst der erste freigegebene. Vor jeder Buchung die Kopfzeile prüfen.
 
 ### Debitorenverwaltung
 
-1. Unter „Debitoren“ nach alter Firmen- oder Personennummer, neuer Debitorennummer, Firma, Name, Funktion, Telefonnummer oder E-Mail suchen. Die drei Kennzahlen gelten für den gesamten gewählten Mandanten. Die Beschriftungen öffnen die gesamte Liste, die Nummernprüfung oder Firmen ohne Ansprechpartner.
+1. Unter „Debitoren“ nach alter Firmen- oder Personennummer, neuer Debitorennummer, Firma, Name, Funktion, Telefonnummer oder E-Mail suchen. Die drei Kennzahlen gelten für den gesamten gewählten Mandanten. Die Beschriftungen öffnen die gesamte Liste, die Nummernprüfung oder die Liste ohne Dokument. Ohne Ansprechpartner bleibt als eigener Filter verfügbar.
 2. Über „Debitor anlegen“ Firma, Kundennummer (Kimai / Facility), Rechnungsanschrift und Zahlungsziel erfassen. Nur genau sechsstellige Kundennummern mit Präfix 90 werden auf 1 plus die letzten vier Ziffern abgebildet. 900001 wird zu 10001. Bei anderen Nummernkreisen manuell zuordnen oder offen lassen. Die Regel vor einem Echtimport bestätigen.
 3. Auf die Firma klicken. In der Firmenakte stehen Rechnungsanschrift, Kontaktdaten, Zahlungsziel, Mahnsperre und Beleggeschichte. Über „Ansprechpartner hinzufügen“ beliebig viele Personen anlegen. Anrede (Herr/Frau), Titel und vollständige Briefanrede werden getrennt gepflegt. Position bezeichnet die berufliche Stellung, Funktion die Zuständigkeit, z. B. Rechnungseingang. Die IT-Hau-Personennummer dient nur der Recherche, nicht der Buchung.
 4. Aufträge und Rechnungen aus der Firmenakte erstellen. Der Beleg gehört der Firma und benötigt keinen Ansprechpartner. Das Layout bestehender Dokumente bleibt unverändert.
@@ -271,7 +283,7 @@ Beispiel der relevanten Schlüssel, alle IDs und Feldzuordnungen nur zur Illustr
   "kunden": {"10":{"nummer":"901547","ziel":14},"20":{"nummer":"901548"}},
   "kontakte":{"11":{"kunde":10,"nummer":"P-001","anrede":"Frau","position":"Leitung","funktion":"Rechnungseingang"},"12":{"kunde":10,"nummer":"P-002"},"13":{"nurArchiv":true}},
   "ausnahmen":{"701":{"kunde":20,"nummer":"P-001","grund":"Firma zum damaligen Belegdatum bestätigt"}},
-  "typen":{"1":{"ziel":"Auftrag"},"2":{"ziel":"Rechnung"},"3":{"ziel":"Altangebot"}},
+  "typen":{"1":{"ziel":"Auftrag"},"2":{"ziel":"Rechnung"},"3":{"ziel":"Angebot"}},
   "nummernfeld":"MANUELL",
   "belegnummern":{"701":"RE-2018-0001"},
   "artikelnummernfeld":"MANUELL",

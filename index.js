@@ -248,6 +248,23 @@ const routes = [
     check(d && d.status !== "Ungültig", "Dokument nicht verfügbar");
     return Buffer.from(d.pdf, "base64");
   }),
+  route("importpdf", "get", async (s, r, req) => {
+    const b = await s.one(query + "WHERE b.id=$1", num(req.query.id));
+    check(b?.status === "Archiv" && b.quellid, "Kein Importbeleg");
+    const lines = await s.rows(
+      "SELECT * FROM orderdesk_beleg_position WHERE beleg=$1 ORDER BY sortierung,id",
+      b.id,
+    );
+    if (b.quelle) {
+      const parent = await s.get("beleg", b.quelle);
+      if (parent?.kunde === b.kunde) b.bezug = parent.nummer;
+    }
+    return require("./lib/pdf")({
+      p: { name: (await profile(s)).name },
+      b,
+      archiv: lines,
+    });
+  }),
   route("vorschau", "get", async (s, r, req) => {
     const b = await s.one(query + "WHERE b.id=$1", num(req.query.id));
     check(b?.status === "Entwurf", "Kein Entwurf");
