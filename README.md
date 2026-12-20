@@ -1,6 +1,6 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.12.0** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.12.1** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
 ## Neuinstallation
 
@@ -52,7 +52,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.12.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.12.1.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -208,6 +208,17 @@ Nur die tatsächliche MariaDB-IP in der Importmaske eingeben. Saltcorn verbindet
 5. Für IB, GC und EU sind USER_ID und die Belegarten bereits voreingestellt. Beispiele kontrollieren. Änderungen mit „Auswahl speichern“ bestätigen. Nur offene Kontakte erscheinen zuerst. Bei Personen die Firma aus der Liste über Name oder IT-Hau-Kundennummer wählen. Vor dem Blättern „Diese Seite speichern“ verwenden. „Auslassen“ erzeugt keinen operativen Kontakt. Belege dazu benötigen eine begründete Ausnahme. Einzelkorrekturen verwenden die technische Quell-ID des Debitors.
 6. „Gespeicherte Zuordnung prüfen“ führt lib/import.js im Hintergrund mit Rollback aus. Fehler korrigieren, erneut prüfen. Technische PostgreSQL-Sequenzen können weiterlaufen. Nach erfolgreichem Probelauf Summen und Zielmandant kontrollieren. Nur gespeicherte Eingaben zählen. Jede gespeicherte Änderung entzieht die Freigabe.
 7. Sicherung bestätigen, IMPORTIEREN eingeben und „Jetzt endgültig importieren“ wählen. Die Übernahme verwendet denselben eingelesenen Bestand. Nach Abschluss Ergebnis und Belege prüfen. Bei einem Verbindungsabbruch den Status und den Zielbestand prüfen, nicht blind neu starten. Historische Belege bleiben Archivdaten. Für besondere Zuordnungen, die nicht über die Oberfläche abbildbar sind, steht die CLI zur Verfügung.
+
+### Verbindungsfehler beim Einlesen
+
+Unter /orderdesk/import werden die betroffene Phase und der Treibercode angezeigt. „Zurück zur Verbindung“ öffnet das Formular erneut. Die HTTPS-Verbindung des Browsers und die Datenbankverbindung sind unabhängig voneinander.
+
+- HANDSHAKE_NO_SSL_SUPPORT: Der erreichte MariaDB-Server bietet kein TLS an. Nur bei einer Offline-Kopie im isolierten, geschützten Netz die Option „MariaDB über TLS mit Zertifikatsprüfung verbinden“ abwählen. Das deaktiviert die Verschlüsselung dieser Datenbankverbindung vollständig. Andernfalls einen TLS-fähigen Datenbankzugang verwenden.
+- HANDSHAKE_SSL_ERROR: Zertifikatskette, Gültigkeit und Zertifikatsname für die Datenbank-IP prüfen. Keine automatische Abschaltung der Zertifikatsprüfung.
+- ER_ACCESS_DENIED_ERROR: Anmeldung und für das Lesekonto freigegebenen Saltcorn-Host prüfen. ER_DBACCESS_DENIED_ERROR betrifft die Datenbank, ER_TABLEACCESS_DENIED_ERROR die genannte Tabelle.
+- ECONNREFUSED oder ETIMEDOUT: Datenbank-IP, MariaDB-Port und Erreichbarkeit aus der Saltcorn-Instanz prüfen. Nicht die IP des HTTPS-Reverse-Proxys als Datenbank eingeben.
+
+Zur Rückmeldung genügen Fehlercode und Phase. Keine Zugangsdaten oder vollständigen Serverprotokolle weitergeben.
 
 ### Automatische Zuordnung prüfen
 
