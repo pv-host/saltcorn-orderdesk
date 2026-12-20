@@ -1,6 +1,6 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.9.8** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.9.9** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
 ## Neuinstallation
 
@@ -52,7 +52,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.9.8.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.9.9.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -193,18 +193,16 @@ Die Voreinstellung 3,10,10,14,7 ist ein organisatorischer Vorschlag. Ein Tag ist
 
 ## FreeFaktura-Erstimport
 
-### Verbindung bei Reverse Proxy
+### Browserzugriff und direkte Datenbankverbindung
 
-Die HTTPS-Prüfung betrifft den Browserzugriff auf Saltcorn, nicht das TLS-Kästchen für MariaDB. Bei einer Sperre zeigt /orderdesk/import dem Administrator die direkt verbundene Gegenstelle und die Erkennung des Protokolls. Ein normaler HTTP-Zugriff über eine LAN-Adresse ist für die Kennworteingabe nicht geeignet. Lokal auf dem Server ist ein direkter Zugriff über http://localhost:3000/orderdesk/import möglich, sofern Saltcorn auf diesem Port lauscht.
+Die gewohnte HTTPS-Adresse der Saltcorn-Instanz verwenden. Für den Import sind weder eine Proxy-IP noch besondere Weiterleitungsheader erforderlich. Bei internem HTTP setzt orderDesk einen zufälligen, sitzungsgebundenen Browser-Marker (Secure, HttpOnly, SameSite=Strict) ohne Zugangsdaten und lädt die Seite einmal neu. Cookies für die Saltcorn-Seite zulassen. POST-Formulare setzen einen normalen Browser mit HTTPS-Origin voraus. Die Prüfung ergänzt die Saltcorn-Anmeldung und den CSRF-Schutz. Sie ist keine serverseitige Prüfung der TLS-Terminierung und verschlüsselt keine internen Netzwerkstrecken. Saltcorn-Backend und Verbindung zum Proxy müssen im geschützten Netz bleiben.
 
-Bei externem HTTPS und internem HTTP muss der TLS-Proxy den Header X-Forwarded-Proto selbst mit dem tatsächlichen Protokoll überschreiben (bei Nginx mit eigener TLS-Terminierung: proxy_set_header X-Forwarded-Proto $scheme;). Erkennt Saltcorn HTTPS bereits selbst, ist keine weitere Einstellung nötig. Ein unmittelbar über 127.0.0.1 oder ::1 angebundener Proxy mit dem eindeutigen Wert https wird ebenfalls erkannt.
-
-Bei einem separaten Proxy dessen tatsächliche interne IP prüfen. Beispiel für die Umgebung des Saltcorn-Dienstes: ORDERDESK_TRUSTED_PROXY=172.18.0.5. Bei Docker Compose unter environment des Saltcorn-Containers eintragen und den Container mit der geänderten Umgebung neu erstellen. Bei systemd die Variable im Dienst setzen, Konfiguration neu laden und Saltcorn neu starten. Mehrere feste Proxy-Adressen mit Kommas trennen. Keine Client-Adressen, allgemeinen Gateway-Adressen oder Netze eintragen. Den Backend-Port nur für den Proxy erreichbar machen. Niemals ungeprüfte Client-Header durchreichen.
+Nur die tatsächliche MariaDB-IP in der Importmaske eingeben. Saltcorn verbindet sich selbst direkt mit dieser IP, ohne Datenbankzugriff durch den Browser oder HTTP-Proxy. Die TLS-Auswahl betrifft ausschließlich diese Datenbankverbindung.
 
 ### Import im Browser (empfohlen)
 
 1. Datenbank sichern. Den gewünschten Mandanten mit Namen einrichten. Pro Import eine konsistente, nach Rechnungsaussteller getrennte IT-Hau-Kopie verwenden. Der Zielmandant darf noch keine operativen Kunden, Artikel oder Belege haben. Keine parallele Bearbeitung, keinen Reset und keinen Neustart während der Übernahme ausführen. Saltcorn für den Import mit genau einem Worker starten (SALTCORN_NWORKERS=1), ohne weitere Replikate. Der eingelesene Bestand muss in dessen Arbeitsspeicher passen.
-2. Als Saltcorn-Administrator über Einrichtung → FreeFaktura-Import öffnen oder /orderdesk/status → FreeFaktura-Import öffnen nach /orderdesk/import wechseln. Kein zusätzliches npm install, kein PostgreSQL-Kennwort und keine JSON-Datei erforderlich. Bestehende Saltcorn-Verbindung als Ziel. HTTPS verwenden, lokaler Test über Loopback möglich. Proxy korrekt konfigurieren und keine Formularinhalte protokollieren.
+2. Als Saltcorn-Administrator über Einrichtung → FreeFaktura-Import öffnen oder /orderdesk/status → FreeFaktura-Import öffnen nach /orderdesk/import wechseln. Kein zusätzliches npm install, kein PostgreSQL-Kennwort und keine JSON-Datei erforderlich. Bestehende Saltcorn-Verbindung als Ziel. HTTPS verwenden, lokaler Test über Loopback möglich. Keine Formularinhalte protokollieren.
 3. Zielmandant, IP-Adresse der MariaDB-Kopie, Port (Vorgabe 3306), Datenbankname, Benutzer und Kennwort für einen reinen SELECT-Zugang eingeben. Die Datenbank muss aus dem Saltcorn-Prozess bzw. Container erreichbar sein. TLS ist voreingestellt. Ein vertrauenswürdiges Serverzertifikat verwenden, ohne TLS nur in einem isolierten, geschützten Netz testen. Die Quelle wird in einer schreibgeschützten Transaktion gelesen. Das Plugin speichert die Zugangsdaten nicht in Konfiguration, Datenbank, Dateien oder URLs.
 4. „Verbindung prüfen und Daten einlesen“ starten. Die Tabellen werden sofort im Hintergrund eingelesen, der Status aktualisiert sich alle drei Sekunden. Nach dem Einlesen schließt die Verbindung. Die Vorschau liegt nur im Arbeitsspeicher des laufenden Workers. Nach 60 Minuten ohne Bedienung, beim Verwerfen oder nach der endgültigen Übernahme wird der eingelesene Bestand freigegeben. Bei einem Neustart geht die Vorschau verloren. Die Seite kann in derselben Sitzung erneut geöffnet werden.
 5. Beleg- und Artikelnummern anhand der angezeigten Beispiele und Originale auswählen, alle verwendeten Belegarten zuordnen und „Auswahl speichern“. Firmen und Personen sind Vorschläge aus COMPANY, USER_ID und FK_TBL_CONTACT_MASTER. Beziehungen sind Hinweise. Auch automatisch ausgefüllte Zeilen prüfen. Bei Personen ist die technische Quell-ID der Firma einzutragen. Bei einer Firma gilt 901547 → 11547. Änderungen vor dem Filtern oder Blättern mit „Diese Seite speichern“ sichern. „Auslassen“ erzeugt keinen operativen Kontakt. Abweichungen je Beleg oder Artikel im Bereich für Einzelkorrekturen eintragen.
