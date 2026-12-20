@@ -1,9 +1,14 @@
 {
   "name": "saltcorn-orderdesk",
-  "version": "0.9.2",
+  "version": "0.9.4",
+  "description": "Mehrmandantenfähige Auftragsverwaltung, Fakturierung und Mahnwesen für Saltcorn",
   "main": "index.js",
-  "description": "Aufträge, Rechnungen und Mahnwesen für Saltcorn mit PostgreSQL",
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "mysql2": "3.27.0",
+    "pg": "8.23.1"
   }
 }
