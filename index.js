@@ -1,6 +1,7 @@
 "use strict";
 // saltcorn-orderdesk: Einstieg, Saltcorn-Routen und Registrierung.
 const { setup } = require("./lib/aufbau");
+const alt = require("./lib/altbestand");
 const { tabs, schema } = require("./lib/struktur");
 const { tx, query } = require("./lib/daten");
 const { right, flow, profile, num } = require("./lib/ablauf");
@@ -99,11 +100,24 @@ const statusRoute = (method) => ({
   callback: async (req, res) => {
     if (!req.user?.id || +req.user.role_id !== 1)
       return res.status(403).send("Nur für Saltcorn-Administratoren");
+    if (db.isSQLite || db.getTenantSchema() !== "public")
+      return res.status(409).send("Nur PostgreSQL-Schema public");
     res.setHeader("Cache-Control", "private, no-store");
     if (method === "post") {
       try {
+        if (req.body?.aktion === "bereinigen") {
+          const { types } = getState();
+          if (!types?.String || !types.Integer)
+            throw Error("Saltcorn-Basismodul nicht geladen. Keine Löschung.");
+          await alt.entfernen(db, req.body);
+        }
         await einrichtung(true);
-      } catch {}
+      } catch (e) {
+        return res
+          .status(409)
+          .type("text/plain")
+          .send(e.message + " Status erneut prüfen: /orderdesk/status");
+      }
       return res.redirect(303, "/orderdesk/status");
     }
     const esc = (s) =>
@@ -119,6 +133,8 @@ const statusRoute = (method) => ({
     const st = getState();
     await st.refresh_views(true);
     await st.refresh_tables(true);
+    await st.refresh_config(true);
+    const vorschau = await alt.plan(db);
     const menu =
       st.getConfigCopy("menu_items", []).find((x) => x.label === "orderDesk")
         ?.subitems || [];
@@ -200,7 +216,11 @@ const statusRoute = (method) => ({
             : "") +
           '<form method="post" action="/orderdesk/status"><input type="hidden" name="_csrf" value="' +
           esc(req.csrfToken?.() || "") +
-          '"><button type="submit">Struktur und Ansichten ergänzen</button></form><p>Kein Datenreset. Vorhandene Ansichten werden nicht überschrieben.</p></main></html>',
+          '">' +
+          (vorschau
+            ? alt.formular(vorschau, esc)
+            : '<button type="submit">Struktur und Ansichten ergänzen</button><p>Kein Datenreset. Vorhandene Ansichten werden nicht überschrieben.</p>') +
+          "</form></main></html>",
       );
   },
 });

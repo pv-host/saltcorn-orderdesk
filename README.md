@@ -1,8 +1,18 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.9.4** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.9.6** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
 ## Neuinstallation
+
+### Einmalige Bereinigung früherer Testinstallationen
+
+Vorher Datenbank und Pluginordner sichern und Wiederherstellbarkeit prüfen. Alte Module saltcorn-faktura oder orderDesk, falls noch registriert, in der Modulverwaltung entfernen. Nicht das aktuelle saltcorn-orderdesk entfernen. Während der Einrichtung nur einen Worker betreiben und andere Zugriffe anhalten.
+
+Bei Altbeständen wartet die Einrichtung auf die Freigabe unter /orderdesk/status. Als Administrator die angezeigten Tabellen mit Datensatzanzahl, Ansichten und Einstellungen kontrollieren. Nur wenn sämtliche aufgeführten Daten entfallen dürfen: Sicherung bestätigen, ALTBESTAND LÖSCHEN eingeben und „Altbestand löschen und orderDesk einrichten“ wählen. Die Daten einschließlich früherer Mandanten, Rollen, Belege und eingebetteter PDFs sind danach nur aus der Sicherung wiederherstellbar. Es findet keine Übernahme statt.
+
+lib/altbestand.js entfernt die erkannten alten ff_- und orderDesk-Objekte mit Feldregistrierungen, zugehörigen Indizes und Sequenzen, Ansichten, Menüverweisen und alten Versionsschlüsseln. Kein pauschales Löschen nach Präfix. Fremde Abhängigkeiten oder unklare Zuordnungen stoppen die Bereinigung. Die Löschung erfolgt in einer Transaktion, der Aufbau der aktuellen Struktur anschließend separat. Bei Fehler im Neuaufbau /orderdesk/status erneut öffnen und die Struktur ergänzen. Danach Saltcorn neu starten und 8/8 Ansichten, 15/15 Tabellen und 8/8 Menüeinträge prüfen.
+
+Die aktuelle Struktur ab 0.7, fremde Plugins, externe Dateien, Backups und Systemprotokolle bleiben bestehen. Der Testphasen-Reset ist ein anderer Vorgang. Keine automatische Löschung bei Updates oder Neustarts.
 
 1. ZIP entpacken und den Ordner saltcorn-orderdesk dauerhaft im Dateisystem der Saltcorn-Instanz ablegen.
 2. In der Saltcorn-Modulverwaltung genau diesen Ordner als lokales Modul installieren. Alternativ den CLI-Befehl im Abschnitt „Technische Neuinstallation“ verwenden, nicht beides.
@@ -41,7 +51,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.9.4.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.9.6.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
