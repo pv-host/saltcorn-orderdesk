@@ -190,7 +190,7 @@ const statusRoute = (method) => ({
     res
       .type("html")
       .send(
-        '<!doctype html><html lang="de"><meta charset="utf-8"><title>orderDesk | Installation</title><main style="font:16px/1.7 system-ui;max-width:850px;margin:5vh auto;padding:1em"><h1>orderDesk · Installation ' +
+        '<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>orderDesk | Installation</title><main style="font:16px/1.7 system-ui;width:96%;box-sizing:border-box;margin:3vh auto;padding:1em"><h1>orderDesk · Installation ' +
           esc(require("./package.json").version) +
           "</h1><p>" +
           n +
@@ -347,7 +347,6 @@ const viewtemplates = [
         async (s) => {
           const role = await right(s, req.user);
           if (role === "Admin") s.papiere = require("./lib/papier").dateien;
-          if (req.session) req.session.orderDeskMandant = s.mandant;
           if (!allowed(role))
             return "Keine orderDesk-Berechtigung. Bitte an die Administration wenden.";
           return require("./lib/maske")(
@@ -362,7 +361,7 @@ const viewtemplates = [
           );
         },
         req.user,
-        req.query.m || req.session?.orderDeskMandant,
+        req.query.m,
         true,
       );
     },

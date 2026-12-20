@@ -1,6 +1,6 @@
 {
   "name": "saltcorn-orderdesk",
-  "version": "0.13.1",
+  "version": "0.15.0",
   "description": "Mehrmandantenfähige Auftragsverwaltung, Fakturierung und Mahnwesen für Saltcorn",
   "main": "index.js",
   "engines": {
