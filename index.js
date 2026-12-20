@@ -157,6 +157,9 @@ const statusRoute = (method) => ({
     ).length;
     const importOK = [
       "lib/import.js",
+      "lib/importlauf.js",
+      "lib/importseite.js",
+      "lib/vendor/mysql2.js",
       "package.json",
       "package-lock.json",
     ].every((f) =>
@@ -205,6 +208,9 @@ const statusRoute = (method) => ({
           (importOK
             ? "im Modulordner enthalten"
             : "fehlt, vollständigen Pluginordner prüfen") +
+          (importOK && !vorschau && !fehlt.length
+            ? ' · <a href="/orderdesk/import">FreeFaktura-Import öffnen</a>'
+            : "") +
           ".</p><ul>" +
           liste +
           "</ul>" +
@@ -225,6 +231,8 @@ const statusRoute = (method) => ({
   },
 });
 const routes = [
+  require("./lib/importlauf").route("get"),
+  require("./lib/importlauf").route("post"),
   statusRoute("get"),
   statusRoute("post"),
   route("papier", "get", async (s, r) => {

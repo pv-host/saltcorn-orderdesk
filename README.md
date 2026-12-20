@@ -1,6 +1,6 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.9.6** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.9.7** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
 ## Neuinstallation
 
@@ -31,7 +31,8 @@ Wie bei InvoiceDesk liegt der Quellcode der Anwendung direkt im Pluginordner. Es
 - lib/artikel.js, lib/debitor.js, lib/belegkette.js und lib/serie.js: Fachfunktionen.
 - lib/pdf.js, lib/papier.js, lib/ressourcen.js und lib/GEU-Briefpapier.pdf: Dokumente und Briefpapier.
 - lib/hilfen.js, lib/reset.js und lib/import.js: Berechnungen, Testabschluss und Offline-Import.
-- lib/vendor: mitgelieferte Dezimal- und PDF-Bibliotheken einschließlich Lizenztexten.
+- lib/importseite.js und lib/importlauf.js: temporäre Administration des Erstimports unter /orderdesk/import.
+- lib/vendor: mitgelieferte Dezimal-, MariaDB- und PDF-Bibliotheken einschließlich Lizenztexten.
 
 ### Aktualisierung und Prüfung der Ansichten
 
@@ -51,7 +52,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.9.6.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.9.7.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -191,6 +192,18 @@ Die Voreinstellung 3,10,10,14,7 ist ein organisatorischer Vorschlag. Ein Tag ist
 - Hibiscus 2.4.2: vormerken und umsatzAbgleich bedienen ausgehende Überweisungen. Kein Aufruf aus der orderDesk. Für spätere Zahlungsvorschläge ist eine separate lesende Umsatzschnittstelle mit eindeutiger Umsatz-ID und Bestätigung erforderlich. Bis dahin Eingänge manuell erfassen.
 
 ## FreeFaktura-Erstimport
+
+### Import im Browser (empfohlen)
+
+1. Datenbank sichern. Den gewünschten Mandanten mit Namen einrichten. Pro Import eine konsistente, nach Rechnungsaussteller getrennte IT-Hau-Kopie verwenden. Der Zielmandant darf noch keine operativen Kunden, Artikel oder Belege haben. Keine parallele Bearbeitung, keinen Reset und keinen Neustart während der Übernahme ausführen. Saltcorn für den Import mit genau einem Worker starten (SALTCORN_NWORKERS=1), ohne weitere Replikate. Der eingelesene Bestand muss in dessen Arbeitsspeicher passen.
+2. Als Saltcorn-Administrator über Einrichtung → FreeFaktura-Import öffnen oder /orderdesk/status → FreeFaktura-Import öffnen nach /orderdesk/import wechseln. Kein zusätzliches npm install, kein PostgreSQL-Kennwort und keine JSON-Datei erforderlich. Bestehende Saltcorn-Verbindung als Ziel. HTTPS verwenden, lokaler Test über Loopback möglich. Proxy korrekt konfigurieren und keine Formularinhalte protokollieren.
+3. Zielmandant, IP-Adresse der MariaDB-Kopie, Port (Vorgabe 3306), Datenbankname, Benutzer und Kennwort für einen reinen SELECT-Zugang eingeben. Die Datenbank muss aus dem Saltcorn-Prozess bzw. Container erreichbar sein. TLS ist voreingestellt. Ein vertrauenswürdiges Serverzertifikat verwenden, ohne TLS nur in einem isolierten, geschützten Netz testen. Die Quelle wird in einer schreibgeschützten Transaktion gelesen. Das Plugin speichert die Zugangsdaten nicht in Konfiguration, Datenbank, Dateien oder URLs.
+4. „Verbindung prüfen und Daten einlesen“ starten. Die Tabellen werden sofort im Hintergrund eingelesen, der Status aktualisiert sich alle drei Sekunden. Nach dem Einlesen schließt die Verbindung. Die Vorschau liegt nur im Arbeitsspeicher des laufenden Workers. Nach 60 Minuten ohne Bedienung, beim Verwerfen oder nach der endgültigen Übernahme wird der eingelesene Bestand freigegeben. Bei einem Neustart geht die Vorschau verloren. Die Seite kann in derselben Sitzung erneut geöffnet werden.
+5. Beleg- und Artikelnummern anhand der angezeigten Beispiele und Originale auswählen, alle verwendeten Belegarten zuordnen und „Auswahl speichern“. Firmen und Personen sind Vorschläge aus COMPANY, USER_ID und FK_TBL_CONTACT_MASTER. Beziehungen sind Hinweise. Auch automatisch ausgefüllte Zeilen prüfen. Bei Personen ist die technische Quell-ID der Firma einzutragen. Bei einer Firma gilt 901547 → 11547. Änderungen vor dem Filtern oder Blättern mit „Diese Seite speichern“ sichern. „Auslassen“ erzeugt keinen operativen Kontakt. Abweichungen je Beleg oder Artikel im Bereich für Einzelkorrekturen eintragen.
+6. „Gespeicherte Zuordnung prüfen“ führt lib/import.js im Hintergrund mit Rollback aus. Fehler korrigieren, erneut prüfen. Technische PostgreSQL-Sequenzen können weiterlaufen. Nach erfolgreichem Probelauf Summen und Zielmandant kontrollieren. Nur gespeicherte Eingaben zählen. Jede gespeicherte Änderung entzieht die Freigabe.
+7. Sicherung bestätigen, IMPORTIEREN eingeben und „Jetzt endgültig importieren“ wählen. Die Übernahme verwendet denselben eingelesenen Bestand. Nach Abschluss Ergebnis und Belege prüfen. Bei einem Verbindungsabbruch den Status und den Zielbestand prüfen, nicht blind neu starten. Historische Belege bleiben Archivdaten. Für besondere Zuordnungen, die nicht über die Oberfläche abbildbar sind, steht die CLI zur Verfügung.
+
+### Alternative: Kommandozeile
 
 Nur gegen eine konsistente MariaDB-Offline-Kopie mit Lesekonto ausführen. Für den Import den vollständigen Pluginordner auf den Importrechner kopieren und dort im Verzeichnis saltcorn-orderdesk arbeiten. Nur in dieser Kopie die beiden Datenbanktreiber installieren. Die Mandanten-ID steht in Einrichtung → FreeFaktura-Erstimport. Verbindungen über die lokal geschützten Umgebungsvariablen ORDERDESK_MARIA_URL und ORDERDESK_PG_URL setzen. Keine Kennwörter in die Zuordnungsdatei schreiben. Die Ausgabe enthält interne IDs und muss geschützt werden.
 
