@@ -1,6 +1,6 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.12.2** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.12.3** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
 ## Neuinstallation
 
@@ -52,7 +52,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.12.2.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.12.3.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -204,16 +204,20 @@ Nur die tatsächliche MariaDB-IP in der Importmaske eingeben. Saltcorn verbindet
 1. Datenbank sichern. Für den gemeinsamen Import IB mit ID 1, GC mit ID 2 und EU mit ID 3 aktiv einrichten. Eine konsistente MariaDB-Offline-Kopie mit allen drei Belegkreisen verwenden. Alle drei Zielmandanten müssen frei von operativen Kunden, Artikeln und Belegen sein. Keine parallele Bearbeitung, keinen Reset und keinen Neustart während der Übernahme ausführen. Saltcorn für den Import mit genau einem Worker starten (SALTCORN_NWORKERS=1), ohne weitere Replikate. Der eingelesene Bestand muss in dessen Arbeitsspeicher passen.
 2. Als Saltcorn-Administrator über Einrichtung → FreeFaktura-Import öffnen oder /orderdesk/status → FreeFaktura-Import öffnen nach /orderdesk/import wechseln. Kein zusätzliches npm install, kein PostgreSQL-Kennwort und keine JSON-Datei erforderlich. Bestehende Saltcorn-Verbindung als Ziel. HTTPS verwenden, lokaler Test über Loopback möglich. Keine Formularinhalte protokollieren.
 3. „Alle drei: IB → 1, GC → 2, EU → 3“ oder einen einzelnen Zielmandanten auswählen. IP-Adresse der MariaDB-Kopie, Port (Vorgabe 3306), Datenbankname, Benutzer und Kennwort für einen reinen SELECT-Zugang eingeben. Die Datenbank muss aus dem Saltcorn-Prozess bzw. Container erreichbar sein. TLS ist voreingestellt. Ein vertrauenswürdiges Serverzertifikat verwenden, ohne TLS nur in einem isolierten, geschützten Netz testen. Die Quelle wird in einer schreibgeschützten Transaktion gelesen. Das Plugin speichert die Zugangsdaten nicht in Konfiguration, Datenbank, Dateien oder URLs.
-4. „Verbindung prüfen und Daten einlesen“ starten. Die Tabellen werden sofort im Hintergrund eingelesen, der Status aktualisiert sich alle drei Sekunden. Nach dem Einlesen schließt die Verbindung. Die Vorschau liegt nur im Arbeitsspeicher des laufenden Workers. Nach 60 Minuten ohne Bedienung, beim Verwerfen oder nach der endgültigen Übernahme wird der eingelesene Bestand freigegeben. Bei einem Neustart geht die Vorschau verloren. Die Seite kann in derselben Sitzung erneut geöffnet werden.
+4. „Verbindung prüfen und Daten einlesen“ starten. Die Tabellen werden sofort im Hintergrund eingelesen, der Status aktualisiert sich alle zwei Sekunden. Nach dem Einlesen schließt die Verbindung. Die Vorschau liegt nur im Arbeitsspeicher des laufenden Workers. Nach 60 Minuten ohne Bedienung, beim Verwerfen oder nach der endgültigen Übernahme wird der eingelesene Bestand freigegeben. Bei einem Neustart geht die Vorschau verloren. Die Seite kann in derselben Sitzung erneut geöffnet werden.
 5. Für IB, GC und EU sind USER_ID und die Belegarten bereits voreingestellt. Beispiele kontrollieren. Änderungen mit „Auswahl speichern“ bestätigen. Nur offene Kontakte erscheinen zuerst. Bei Personen die Firma aus der Liste über Name oder IT-Hau-Kundennummer wählen. Vor dem Blättern „Diese Seite speichern“ verwenden. „Auslassen“ erzeugt keinen operativen Kontakt. Belege dazu benötigen eine begründete Ausnahme. Einzelkorrekturen verwenden die technische Quell-ID des Debitors.
 6. „Gespeicherte Zuordnung prüfen“ führt lib/import.js im Hintergrund mit Rollback aus. Fehler korrigieren, erneut prüfen. Technische PostgreSQL-Sequenzen können weiterlaufen. Nach erfolgreichem Probelauf Summen und Zielmandant kontrollieren. Nur gespeicherte Eingaben zählen. Jede gespeicherte Änderung entzieht die Freigabe.
 7. Sicherung bestätigen, IMPORTIEREN eingeben und „Jetzt endgültig importieren“ wählen. Die Übernahme verwendet denselben eingelesenen Bestand. Nach Abschluss Ergebnis und Belege prüfen. Bei einem Verbindungsabbruch den Status und den Zielbestand prüfen, nicht blind neu starten. Historische Belege bleiben Archivdaten. Für besondere Zuordnungen, die nicht über die Oberfläche abbildbar sind, steht die CLI zur Verfügung.
 
 ### Fortschritt im Docker-Betrieb
 
-Die Importseite aktualisiert sich während des Laufs alle drei Sekunden. Die Angabe „Serverstand“ zeigt die Uhrzeit der letzten Antwort in Berliner Zeit, „Letzter Fortschritt“ den letzten gemeldeten Verarbeitungsschritt. Steigt nur der Serverstand, antwortet die Statusseite, während beispielsweise die aktuelle Datenbankabfrage noch läuft. Ab 30 Sekunden ohne Fortschritt wird ein Hinweis eingeblendet. Das ist kein Abbruch. Wenn auch der Serverstand stehen bleibt, /orderdesk/import in derselben Sitzung neu öffnen. Keinen zweiten Lauf starten und den Container nicht während des Imports neu starten.
+Während des Laufs fragt die Seite den Stand alle zwei Sekunden ab. Es wird nur die Statusanzeige aktualisiert. „Status aktualisieren“ fragt sofort nach. „Seite neu laden“ und F5 öffnen denselben Lauf ohne erneuten Start. Der zuletzt begonnene Schritt und die fünf vorherigen Schritte sind mit Uhrzeit sichtbar. Wenn die Verbindung ausfällt, bleibt der letzte bekannte Stand markiert. Die Abfrage wird wiederholt. Ein Verbindungsfehler allein bestätigt weder Abbruch noch Erfolg. Nach 30 Sekunden ohne Fortschritt bei erreichbarem Server wird auf eine mögliche längere Abfrage hingewiesen.
 
 Während des Verbindungsaufbaus zeigt ein bewegter Balken die laufende Phase ohne Prozentwert. Beim Einlesen zählen abgeschlossene Tabellen und die darin gelesenen Zeilen. Eine große Tabelle kann länger dauern. Probelauf und Übernahme zählen die Verarbeitungsschritte über alle gewählten Mandanten. Der aktuelle Abschnitt zeigt zusätzlich seinen eigenen Zähler. Belege und ihre Verknüpfungen zählen getrennt. Prozentwerte sind keine Zeitprognose. Erst nach Abschluss der Prüfung und des Rollbacks beziehungsweise nach dem Speichern werden 100 % angezeigt.
+
+„Vorschau bereit“ bedeutet, dass noch keine Daten übernommen wurden. „Gespeicherten Stand laden“ öffnet die letzte gespeicherte Zuordnung, nicht die MariaDB-Verbindung. Zum erneuten Einlesen die Vorschau bewusst verwerfen. Der Probelauf endet mit Rollback; nur „Jetzt endgültig importieren“ nach Freigabe schreibt dauerhaft.
+
+Den Lauf in derselben Admin-Sitzung auf demselben Worker öffnen. Eine abgelaufene Vorschau oder ein Container-Neustart lässt sich nicht durch F5 rückgängig machen. Bei unbekanntem Lauf zuerst den Zielbestand prüfen und keinen zweiten Import anstoßen.
 
 ### Verbindungsfehler beim Einlesen
 
