@@ -23,6 +23,10 @@ function route(url, method, fn) {
     method,
     callback: async (req, res) => {
       res.setHeader("Cache-Control", "private, no-store");
+      const weiter = (ziel) =>
+        req.headers?.["x-orderdesk"] === "dialog"
+          ? res.type("application/json").send(JSON.stringify({ weiter: ziel }))
+          : res.redirect(303, ziel);
       try {
         const m = num(method === "post" ? req.body.m : req.query.m);
         const out = await tx(
@@ -49,14 +53,10 @@ function route(url, method, fn) {
                 "orderDesk wurde für alle Firmen zurückgesetzt. Diese SMB-Dateien wurden nicht gelöscht. Liste vor dem Schließen sichern:\n" +
                   rest.join("\n"),
               );
-          return res.redirect(
-            303,
-            "/view/orderdesk_einrichtung?m=" + m + "&reset=ok",
-          );
+          return weiter("/view/orderdesk_einrichtung?m=" + m + "&reset=ok");
         }
         if (typeof out === "string")
-          return res.redirect(
-            303,
+          return weiter(
             require("./lib/namen").pfad(out) +
               (out.includes("m=")
                 ? ""
@@ -78,8 +78,7 @@ function route(url, method, fn) {
         res.send(out);
       } catch (e) {
         if (e.revision && method === "post")
-          return res.redirect(
-            303,
+          return weiter(
             require("./lib/namen").pfad(
               "Rechnungen?b=" +
                 num(e.revision) +
@@ -88,16 +87,12 @@ function route(url, method, fn) {
                 "&sperre=1",
             ),
           );
-        res
-          .status(400)
-          .type("text/plain")
-          .send(
-            (e.code
-              ? "Datenbankprüfung fehlgeschlagen (" +
-                e.code +
-                "). Nummer und Referenz prüfen."
-              : e.message) + " Zurück zur vorherigen Seite und neu laden.",
-          );
+        return require("./lib/hinweise").antwort(
+          req,
+          res,
+          e,
+          method === "post" ? req.body?.m : req.query?.m,
+        );
       }
     },
   };
@@ -132,10 +127,7 @@ const statusRoute = (method) => ({
         }
         await einrichtung(true);
       } catch (e) {
-        return res
-          .status(409)
-          .type("text/plain")
-          .send(e.message + " Status erneut prüfen: /orderdesk/status");
+        return require("./lib/hinweise").antwort(req, res, e, 0, 409);
       }
       return res.redirect(303, "/orderdesk/status");
     }
