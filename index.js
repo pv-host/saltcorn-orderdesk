@@ -273,7 +273,7 @@ const routes = [
       b,
       archiv: lines,
       zahlungen: await s.rows(
-        "SELECT datum,betrag FROM orderdesk_zahlung WHERE beleg=$1 ORDER BY datum,id",
+        "SELECT datum,betrag,gutschrift,referenz FROM orderdesk_zahlung WHERE beleg=$1 ORDER BY datum,id",
         b.id,
       ),
     });

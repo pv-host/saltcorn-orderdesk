@@ -1,6 +1,37 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.16.0** · Testversion vom 20.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.18.0** · Testversion vom 21.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+
+## Update 0.18.0: Überschriften, Texte und Gutschriften
+
+Vor dem Update Datenbank und Plugin sichern. Plugin austauschen, Saltcorn neu starten und /orderdesk/status prüfen. Es kommen zwei Felder hinzu: typ in den Positionen und gutschrift in den Zahlungen. Keine Neuinstallation der Grundinstanz, kein Reset und kein Neuimport. Bereits festgeschriebene Dateien bleiben unverändert.
+
+### Positionsarten
+
+- Im Entwurf „Überschrift“ oder „Textposition“ anklicken, Reihenfolge, optional die Druckposition und den Text eingeben. Überschriften erscheinen fett, Texte mehrzeilig über die gesamte Breite. Die automatische Nummerierung zählt nur Leistungen. Die Sortierung bestimmt die Reihenfolge.
+- Historische IT-Hau-Daten: ITEM_TYPE 4 wird als Überschrift, 2 als Text und 1 als nicht summierte Option behandelt. Vorhandene Platzhalter wie 1 psch. oder alte Preise der Typen 2 und 4 werden nicht gedruckt. Die Rohdaten bleiben erhalten. Beim Kontrollausdruck eine Stichprobe mit dem Original abgleichen.
+- Überschriften und Texte gehen ohne Rechenwerte in Folgedokumente, Überarbeitungen und Serienrechnungen über. Bei Teilrechnungen werden die Texte zunächst vollständig übernommen. Nicht benötigte Abschnitte im Entwurf entfernen. In E-Rechnungen stehen die Texte als Hinweise, nicht als zusätzliche abrechenbare Leistungen.
+
+### Rechnung korrigieren
+
+1. Als Buchhaltung oder Admin die offene, bereits gestellte Rechnung öffnen und „Gutschrift erstellen“ wählen. Bei importierten offenen oder teilbezahlten Rechnungen müssen Empfänger und Steueraufteilung nachvollziehbar sein. Fehlenden Leistungszeitraum ergänzen.
+2. Positive Nettobeträge je Steuersatz eingeben, unbenutzte Felder auf 0,00 lassen und den Grund nennen. Vorschau von Bruttobetrag und Restsaldo vor dem verbindlichen Festschreiben prüfen. Beispiel: Rechnung 238,00 EUR, Bankzahlung 59,50 EUR, Gutschrift 50,00 EUR netto bei 19 % = 59,50 EUR brutto. Offen bleiben 119,00 EUR.
+3. „Gutschrift festschreiben und verrechnen“ erstellt einen eigenen negativen Korrekturbeleg im Nummernkreis GS-JJJJ mit dem ursprünglichen Kunden und Mandanten. Der Rechnung wird genau eine positive Verrechnung je Gutschrift zugeordnet. Die Gutschrift ist im Zahlungseingang verlinkt, getrennt von Bankzahlungen. Im XML wird die Korrektur als Typ 381 mit Originalbezug und positiven Beträgen ausgegeben.
+4. Weitere Teilgutschriften sind bis zum offenen Betrag und zur verbleibenden Steuerbasis möglich. Vorbereitete Mahnungen werden ungültig. Vollständig ausgeglichene Posten erscheinen nicht mehr im Mahnlauf. Eine Gutschrift öffnet keinen Auftrag erneut und ist nicht per Zahlungsgegenbuchung löschbar. Für einen vollständigen Storno ohne Zahlung bleibt „Storno“ eine separate Funktion.
+5. Keine Verrechnung über den offenen Betrag, keine Auszahlung, keine automatische Zuordnung historischer Gutschriften anhand ähnlicher Beträge. Vollständig beglichene oder unklare Altfälle gesondert prüfen. Bei Centabweichungen durch geteilte Umsatzsteuerbeträge die Aufteilung vorab prüfen.
+
+## Update 0.17.1: Kompakte Listen und Pflichtfelder
+
+Listen zeigen die Kundennummer. Die gemeinsame Debitorennummer bleibt über die Suche auffindbar und steht in der Debitorenakte unter „Debitorennummer (Buchhaltung)“. Beispiel: 901547 → 11547. Die Zuordnung bleibt beim Update erhalten. Ein roter Stern kennzeichnet Pflichtfelder. Beträge in Ansichten und neu erzeugten PDFs erscheinen als 1.234,56 EUR. Vorhandene Dokumente bleiben unverändert.
+
+## Update 0.17.0: Ein Artikel, mehrere Firmen
+
+1. Datenbank und Plugin sichern. Den bisherigen Pluginordner ersetzen, Saltcorn neu starten und /orderdesk/status prüfen. Das Update ergänzt die Firmenfreigaben im Artikel und seiner Historie. Kein Reset oder Neuimport.
+2. Unter **Artikel und Leistungen → Artikel anlegen** Nummer und Bezeichnung einmal eintragen. Unter **Verfügbar bei** z. B. IBV und GC ankreuzen, GEU frei lassen. Eine Firma ist mindestens erforderlich. Preis, Steuer, Einheit, Nebenkosten und Aktivstatus gelten für alle angekreuzten Firmen.
+3. Die Übersicht zeigt einen Eintrag mit den freigegebenen Firmenkürzeln. Die Schaltflächen über der Liste filtern nur diese Ansicht. Unter **Bearbeiten** eine weitere Firma ankreuzen oder abwählen. Zum vollständigen Ausblenden in der Positionserfassung auf „Aktiv: Nein“ stellen.
+4. Ein neuer IBV- oder GC-Beleg bietet im Beispiel den Artikel an, ein GEU-Beleg nicht. Frühere Positionen und daraus abgeleitete Folgebelege behalten die damaligen Daten. Änderungen der Firmenwahl erzeugen einen neuen Artikelstand. Zur Bearbeitung braucht man Stammdatenrechte für alle bisherigen und neu ausgewählten Firmen. Wer nur auf eine Teilmenge Zugriff hat, kann den Artikel in den freigegebenen Firmen verwenden, aber nicht für andere Firmen verändern.
+
+Beim Update werden unveränderte Importkopien mit derselben IT-Hau-ID, identischen Quelldaten, Feldern und übereinstimmender Systemhistorie zusammengeführt. Alle bisherigen Freigaben bleiben dabei erhalten. Die technische Artikelreferenz wird auf den gemeinsamen Datensatz umgestellt; die Seiteninhalte und die gespeicherten Positionswerte bleiben unverändert. Abweichende Preisstände, von Benutzern bearbeitete Daten, manuelle Anlagen und unterschiedliche Quell-IDs werden nicht allein wegen gleicher Nummern kombiniert. Beim gemeinsamen Neuimport gilt zunächst die Freigabe für alle drei beteiligten Firmen. Anschließend die Auswahl je Artikel prüfen.
 
 ## Update 0.16.0: Belegstatus, gemeinsame Debitoren und E-Rechnung
 
@@ -31,7 +62,7 @@ Bei IT-Hau-Aufträgen zuerst die bisherigen Rechnungen und den Leistungsumfang p
 
 - Die allgemeine Firmenauswahl entfällt. Angebote, Aufträge, Rechnungsvorschläge, Rechnungen, Mahnungen und Artikel zeigen das Firmenkürzel je Zeile. Suche nach Firmenname oder Kürzel in den Angebots-, Auftrags-, Rechnungs- und Artikellisten. Kennzahlen gelten für die freigegebenen Firmen. Für Mahnungen gelten die Fristen des jeweiligen Ausstellers.
 - Debitoren erscheinen einmal pro zentralem Stamm. Die Spalte „Aussteller / Kontakte“ verlinkt die jeweilige Akte; die Zahl in Klammern ist die Anzahl Ansprechpartner dieser Firma. Die vier Belegzähler und die Beleggeschichte umfassen alle freigegebenen Firmen. Die aktuelle Rechnungsadresse wird gemeinsam gepflegt, Ansprechpartner bleiben firmenspezifisch.
-- Bei einem neuen Beleg den Aussteller über die passende Schaltfläche in der Debitorenakte festlegen. Neue Debitoren stehen automatisch in allen aktiven Firmen bereit. Angebote nur über „Auftrag aus Angebot erstellen“ fortführen. Aussteller, Artikel, Nummernkreis und Briefpapier bleiben an die jeweilige Firma gebunden. Artikel über „Artikel anlegen“ mit entsprechendem Kürzel erfassen.
+- Bei einem neuen Beleg den Aussteller über die passende Schaltfläche in der Debitorenakte festlegen. Neue Debitoren stehen automatisch in allen aktiven Firmen bereit. Angebote nur über „Auftrag aus Angebot erstellen“ fortführen. Aussteller, Nummernkreis und Briefpapier bleiben an die jeweilige Firma gebunden. Im Artikelstamm die gewünschten Firmen ankreuzen.
 - Kein Reset und kein Neuimport. Beim Update ergänzen zusammengesetzte Fremdschlüssel auf den Plugin-Tabellen die Firmenprüfung für neue und geänderte Verknüpfungen. Bestehende Daten werden nicht umgeschrieben oder nachträglich validiert. Listen verwenden die verfügbare Breite und wechseln bei höchstens 800 Pixeln zur Kartenansicht.
 
 ## Importkorrektur 0.13.1
@@ -104,7 +135,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.16.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.18.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -127,7 +158,7 @@ Unter orderDesk → Einrichtung → Firmen die Firma wählen, Bearbeiten öffnen
 
 1. Im Entwurf „Kopf bearbeiten“ öffnen. Projektnummer, Bearbeiter mit Durchwahl, Leistungszeitraum, Anrede, Einleitung, Empfänger, Datum, Zahlungsziel und Hinweis festlegen. Die Auswahl eines Kontakts mit Briefanrede übernimmt dessen Anredetext beim Speichern, nicht dessen Personennummer. Die Firma bleibt Debitor.
 2. Bei Bedarf eine Druckposition wie 2.1.1 zusätzlich zur Reihenfolge angeben. Bei Artikeln und freien Positionen „Nebenkosten anwenden“ wählen. Der Artikelwert ist ein veränderbarer Vorschlag. Sobald mindestens eine Position markiert ist, den Prozentsatz unter „Nebenkosten festlegen“ bestätigen. 0 % bedeutet ausdrücklichen Verzicht. Bei Übernahme eines Angebots den Satz im Auftrag neu bestätigen. Rechnungen übernehmen den Auftragssatz.
-3. Basis sind die rabattierten Nettowerte der markierten Positionen, getrennt nach USt-Satz. Beispiel: 7 % auf 11.500,00 € ergeben 805,00 € netto. 900,00 € unmarkierte Druckkosten bleiben außen vor. Insgesamt 13.205,00 € netto, bei 19 % USt 15.713,95 € brutto. Keine zusätzliche manuelle NK-Zeile anlegen.
+3. Basis sind die rabattierten Nettowerte der markierten Positionen, getrennt nach USt-Satz. Beispiel: 7 % auf 11.500,00 EUR ergeben 805,00 EUR netto. 900,00 EUR unmarkierte Druckkosten bleiben außen vor. Insgesamt 13.205,00 EUR netto, bei 19 % USt 15.713,95 EUR brutto. Keine zusätzliche manuelle NK-Zeile anlegen.
 4. In der PDF-Vorschau Anschrift, Referenzen, Preise, Steuergruppen, Endbetrag und Zahlungsdaten prüfen. Lange Listen erhalten Folgeseiten mit Spaltenüberschriften und Seitenzahlen. Bereits festgeschriebene Dokumente bleiben unverändert.
 
 ## Testphase und Zurücksetzen
@@ -204,7 +235,7 @@ Unter Einrichtung → Personen werden Saltcorn-Benutzer mit Anzeigevorname, Anze
 Die Einrichtung legt orderdesk_artikel_historie an. Vorhandene Artikel beginnen als aktiv mit Version 1. Dieser Ausgangsstand dokumentiert den Zeitpunkt der Übernahme, nicht die ursprüngliche Anlage. Altpositionen bleiben unverändert, ohne nachträgliche Zuordnung durch Preis- oder Textvergleich.
 
 - Unter Artikel und Leistungen zeigt „Historie“ je Artikel frühere und neue Feldwerte, Zeitpunkt (Berlin) und Benutzer-ID bei Änderungen aus orderDesk. Technische Änderungen und Importe ohne Benutzer-ID erscheinen als System / Übernahme.
-- Nummer, Bezeichnung, Einheit, Nettopreis, Steuer, Nebenkosten und Aktivstatus werden versioniert. Speichern ohne Änderung erzeugt keine neue Version. „Aktiv: Nein“ nimmt den Artikel aus der Auswahl, ohne Vorgänge zu verändern. Reaktivieren ist möglich.
+- Nummer, Bezeichnung, Einheit, Nettopreis, Steuer, Nebenkosten, Firmenfreigaben und Aktivstatus werden versioniert. Speichern ohne Änderung erzeugt keine neue Version. „Aktiv: Nein“ nimmt den Artikel aus der Auswahl, ohne Vorgänge zu verändern. Reaktivieren ist möglich.
 - Neue Positionen verwenden den aktuellen aktiven Stand. Nach einer zwischenzeitlichen Änderung die Ansicht neu laden und den Artikel erneut auswählen. Abweichende Entwurfswerte bleiben positionsbezogen. Die Herkunft wird als Artikelnummer und Version angezeigt.
 - Angebot, Auftrag, Teil- und Serienrechnungen behalten die übernommenen Werte auch bei späterer Preisänderung oder Deaktivierung. Die Historie wird beim bestätigten Gesamtreset mit gelöscht.
 
@@ -292,7 +323,7 @@ Historische Adressen: Eine begründete manuelle Belegausnahme hat Vorrang. Danac
 
 Für denselben Kontakt und dieselbe Anschrift können mehrere Belege gemeinsam mit der damaligen IT-Hau-Kundennummer bestätigt werden. Bei Abweichungen zuerst einzelne Belege per Quell-ID und Grund korrigieren. Einzelfallentscheidungen haben Vorrang. Die CLI gibt historischeVorschlaege und historischePrueffaelle zur Kontrolle aus und berechnet sie vor dem Lauf neu. Für Privatkunden unter kunden das Feld art auf „Privatkunde“ setzen und name angeben.
 
-Der Kontakt- und Artikelstamm wird je Zielmandant vollständig angelegt. Die Debitorennummer ist mandantenübergreifend gleich, z. B. 901547 → 11547. Firmen und Personen teilen den Nummernkreis. USER_ID ist nicht zwingend eindeutig. Die technischen IDs steuern die Verknüpfung. Doppelte Artikel- und Belegnummern bleiben unverändert. quellid kennzeichnet den Quelldatensatz. Zusätzliche Vorkommen derselben Nummer erhalten intern eine dublettenid. Es wird keine neue Rechnungsnummer vergeben. Für die Leseberechtigung auch TBL_CONTACT_CATEGORY berücksichtigen.
+Kontakte bleiben je Zielmandant zugeordnet. Der gemeinsame Import legt jeden Quellartikel einmal an und hinterlegt die Firmenfreigaben am Artikel. Die Debitorennummer ist mandantenübergreifend gleich, z. B. 901547 → 11547. Firmen und Personen teilen den Nummernkreis. USER_ID ist nicht zwingend eindeutig. Die technischen IDs steuern die Verknüpfung. Doppelte Artikel- und Belegnummern bleiben unverändert. quellid kennzeichnet den Quelldatensatz. Zusätzliche Vorkommen derselben Nummer erhalten intern eine dublettenid. Es wird keine neue Rechnungsnummer vergeben. Für die Leseberechtigung auch TBL_CONTACT_CATEGORY berücksichtigen.
 
 Die Kontaktprüfung nutzt den Master-Pfad bis zur Firma, eindeutig typisierte Beziehungen sowie eine übereinstimmende Firma mit Straße, PLZ und Ort. Nicht typisierte Beziehungen sind allein kein Beleg für ein Beschäftigungsverhältnis. Bei eigenem Firmenfeld ohne nachweisbaren übergeordneten Firmenstamm wird der Datensatz im IB/GC/EU-Profil als eigener Firmenstamm vorgeschlagen. Konflikte, Zyklen und doppelte Kontonummern sind zu prüfen.
 
