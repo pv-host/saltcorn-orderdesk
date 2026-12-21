@@ -1,6 +1,26 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.18.0** · Testversion vom 21.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.19.0** · Testversion vom 21.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+
+## Update 0.19.0: Ersatzrechnung, Nummernkreise und Dokumenttexte
+
+Plugin und Datenbank sichern. Pluginordner ersetzen, Saltcorn neu starten und /orderdesk/status prüfen. Die Einrichtung ergänzt die Profilvorgaben sowie die Felder unter und druck an Belegpositionen. Die vorhandenen Nummernstände bleiben erhalten. Kein Reset, kein Neuimport.
+
+### Wenn Festschreiben gesperrt ist
+
+1. „Bearbeiten“ an einer bereits gestellten Rechnung erzeugt einen Ersatzentwurf. Das Original bleibt gültig. „Festschreiben“ nennt im Popup das Original und öffnet es über „Ursprungsrechnung öffnen“. Eine neue, unabhängige Rechnung stattdessen aus dem Auftrag oder der Debitorenakte erstellen.
+2. Nur bei tatsächlich beabsichtigtem Ersatz und noch unbeglichener orderDesk-Rechnung: Buchhaltung oder Admin öffnet das Original, wählt „Stornieren“, begründet den Vorgang und bestätigt „Gegenbeleg erstellen“. Anschließend „Zurück zum Ersatzentwurf“ wählen, Vorschau prüfen und festschreiben.
+3. Bei Zahlungen oder Gutschriften zuerst die Buchhaltung prüfen lassen. Nur falsch zugeordnete Zahlungen gegenbuchen. Für eine Preisminderung eine zugeordnete Gutschrift prüfen. Bei Importrechnungen ist die Stornierung im Ursprungssystem zu klären; ein externes Storno schaltet den Ersatzentwurf hier nicht frei. Nicht benötigte Entwürfe verwerfen.
+
+### Vorgaben je Firma
+
+Unter „Einrichtung“ bei der gewünschten Firma „Öffnen“ wählen. Unter „Nummernkreise und feste Texte“ Belegjahr anzeigen. Für Angebot, Auftrag, Rechnung, Gutschrift und Storno jeweils die nächste laufende Zahl, Mindeststellen und ein optionales Präfix einstellen. Beispiel: IBV-{JJ}- und 6 Stellen mit nächster Zahl 123 ergeben 2026 die Nummer IBV-26-000123. Leeres Präfix und 310123 ergeben 310123. Präfix und Stellen gelten für die jeweilige Art über alle Jahre, der Zähler je Jahr. Kein Rückwärtssetzen und keine Mehrfachvergabe innerhalb derselben Firma und Belegart. Mahnungen beziehen sich weiterhin auf die Rechnungsnummer.
+
+„Texte“ öffnet für jede Belegart einschließlich Mahnung zwei optionale Felder: vor den Positionen bzw. dem Mahntext und nach den Beträgen. Diese Angaben ergänzen die individuelle Einleitung und den Hinweis. Eine Änderung gilt für künftige Ausgaben und offene Entwürfe. Bereits gespeicherte Dokumentdateien bleiben unverändert.
+
+### Positionen und Druckfreigabe
+
+Im Entwurf verschieben ↑ und ↓ eine Überschrift oder eine Leistung mit ihren Texten um eine Stelle. Manuell vorgegebene Drucknummern bleiben erhalten. Direkt bei der Leistung „Textposition“ wählen. Neue Texte sind im Dialog auf „Nein, nur intern“ voreingestellt. „Ja, mitdrucken“ gibt sie unter der Leistung aus. „Nur intern“ und „Mitdrucken“ wechseln die Ausgabe später. Unter „Ändern“ kann ein Text einer anderen Leistung desselben Belegs zugeordnet werden. Beim Entfernen der Leistung werden ihre Texte mit entfernt. Bei Teilabrechnung gehen die gebundenen Texte nur mit tatsächlich gewählten Leistungen weiter. Die Druckwahl bleibt erhalten. Interne Texte werden nicht in PDF oder Rechnungs-XML ausgegeben. Bisherige Texte bleiben sichtbar, auch wenn keine eindeutige vorangehende Leistung vorhanden ist.
 
 ## Update 0.18.0: Überschriften, Texte und Gutschriften
 
@@ -8,9 +28,9 @@ Vor dem Update Datenbank und Plugin sichern. Plugin austauschen, Saltcorn neu st
 
 ### Positionsarten
 
-- Im Entwurf „Überschrift“ oder „Textposition“ anklicken, Reihenfolge, optional die Druckposition und den Text eingeben. Überschriften erscheinen fett, Texte mehrzeilig über die gesamte Breite. Die automatische Nummerierung zählt nur Leistungen. Die Sortierung bestimmt die Reihenfolge.
+- Überschriften und Texte benötigen weder Menge noch Preis. Die laufende Nummer zählt nur Leistungen. Bedienung siehe Update 0.19.0.
 - Historische IT-Hau-Daten: ITEM_TYPE 4 wird als Überschrift, 2 als Text und 1 als nicht summierte Option behandelt. Vorhandene Platzhalter wie 1 psch. oder alte Preise der Typen 2 und 4 werden nicht gedruckt. Die Rohdaten bleiben erhalten. Beim Kontrollausdruck eine Stichprobe mit dem Original abgleichen.
-- Überschriften und Texte gehen ohne Rechenwerte in Folgedokumente, Überarbeitungen und Serienrechnungen über. Bei Teilrechnungen werden die Texte zunächst vollständig übernommen. Nicht benötigte Abschnitte im Entwurf entfernen. In E-Rechnungen stehen die Texte als Hinweise, nicht als zusätzliche abrechenbare Leistungen.
+- Überschriften und Texte gehen ohne Rechenwerte in Folgebelege ein. In der E-Rechnung sind druckbare Zusatztexte als Hinweise an der Leistung enthalten.
 
 ### Rechnung korrigieren
 
@@ -135,7 +155,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.18.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.19.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -188,7 +208,7 @@ saltcorn install-plugin -d "$PWD"
 
 ## Einrichtung und Rollen
 
-In Einrichtung Name, Anschrift mit allen gewünschten Unternehmensangaben, Steuerangabe, Bankverbindung, eindeutiges Ablagekürzel und Tagesfristen hinterlegen. Nach dem ersten Profil über „Mandant anlegen“ weitere Firmen hinzufügen. Das Ablagekürzel bleibt anschließend fest. Nummernkreise gelten je Mandant. Im Menü „Nummernkreis anheben“ die zuletzt vergebene laufende Zahl eintragen, nicht die nächste. Beispiel: RE-2026 mit 371 führt zu OD-RE-2026-00372. AN steht für Angebot, AU steht für Auftrag, ST für Storno. Ohne Vorbelegung beginnt ein neues Jahr bei 00001. Die historischen Nummern werden nicht automatisch zur Ermittlung des Nummernkreises verwendet. Vor dem Echtbetrieb Nummerngleichheit und Übergang prüfen.
+In Einrichtung Name, Anschrift mit allen gewünschten Unternehmensangaben, Steuerangabe, Bankverbindung, eindeutiges Ablagekürzel und Tagesfristen hinterlegen. Nach dem ersten Profil über „Mandant anlegen“ weitere Firmen hinzufügen. Das Ablagekürzel bleibt anschließend fest. Nummernkreise gelten je Mandant. Unter „Nummernkreise und feste Texte“ die nächste laufende Zahl eintragen. Beispiel: 372 führt mit dem Standardpräfix im Jahr 2026 zu OD-RE-2026-00372. AN steht für Angebot, AU steht für Auftrag, ST für Storno. Ohne Vorbelegung beginnt ein neues Jahr bei 00001. Die historischen Nummern werden nicht automatisch zur Ermittlung des Nummernkreises verwendet. Vor dem Echtbetrieb Nummerngleichheit und Übergang prüfen.
 
 | Zugriff | Rechte |
 |---|---|

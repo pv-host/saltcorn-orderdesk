@@ -77,6 +77,17 @@ function route(url, method, fn) {
         );
         res.send(out);
       } catch (e) {
+        if (e.revision && method === "post")
+          return res.redirect(
+            303,
+            require("./lib/namen").pfad(
+              "Rechnungen?b=" +
+                num(e.revision) +
+                "&m=" +
+                num(req.body.m) +
+                "&sperre=1",
+            ),
+          );
         res
           .status(400)
           .type("text/plain")
