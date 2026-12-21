@@ -155,8 +155,15 @@ const statusRoute = (method) => ({
     await st.refresh_config(true);
     const vorschau = await alt.plan(db);
     const menu =
-      st.getConfigCopy("menu_items", []).find((x) => x.label === "orderDesk")
-        ?.subitems || [];
+      st
+        .getConfigCopy("menu_items", [])
+        .find(
+          (x) =>
+            x.label === "Auftragsverwaltung" &&
+            x.subitems?.some((y) =>
+              Object.values(ansichten).includes(y.viewname),
+            ),
+        )?.subitems || [];
     const fehlt = Object.keys(schema)
       .map(tabelle)
       .filter((name) => !Table.findOne({ name }));

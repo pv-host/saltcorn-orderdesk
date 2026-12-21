@@ -1,6 +1,16 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.19.0** · Testversion vom 21.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.20.1** · Testversion vom 21.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+
+## Update 0.20.1: Kompakte Debitorenliste
+
+Nur die Namensspalte wächst mit der Tabellenbreite. Kontakte und Belege werden für die zugänglichen Firmen zusammengeführt. Keine Datenmigration erforderlich.
+
+## Update 0.20.0: Auftragsverwaltung
+
+Vor dem Update Datenbank und Plugin sichern. Pluginordner ersetzen, Saltcorn neu starten und als Admin /orderdesk/status öffnen. Bei Bedarf „orderDesk-Struktur ergänzen“ ausführen. Prüfen: 8 Ansichten, 15 Tabellen, 8 Menüeinträge unter Auftragsverwaltung. Kein Reset, kein Neuimport, keine Änderung an der Grundinstallation. Das Benutzerhandbuch liegt separat bei.
+
+Datumswahl und Anzeigen nutzen den Berliner Kalendertag. Intern bleiben Belegdaten im ISO-Format, Leistungsdaten im bestehenden Feld als TT.MM.JJJJ bzw. TT.MM.JJJJ bis TT.MM.JJJJ. Unstrukturierte alte Leistungsangaben in Entwürfen vor dem Festschreiben prüfen und als Datum erfassen. Gespeicherte Originale bleiben unverändert.
 
 ## Update 0.19.0: Ersatzrechnung, Nummernkreise und Dokumenttexte
 
@@ -119,7 +129,7 @@ Die aktuelle Struktur ab 0.7, fremde Plugins, externe Dateien, Backups und Syste
 
 1. ZIP entpacken und den Ordner saltcorn-orderdesk dauerhaft im Dateisystem der Saltcorn-Instanz ablegen.
 2. In der Saltcorn-Modulverwaltung genau diesen Ordner als lokales Modul installieren. Alternativ den CLI-Befehl im Abschnitt „Technische Neuinstallation“ verwenden, nicht beides.
-3. Dienst neu starten. Als Administrator über orderDesk → Einrichtung → Installation prüfen die Tabellen, Felder, Ansichten und Menüeinträge kontrollieren.
+3. Dienst neu starten. Als Administrator über Auftragsverwaltung → Einrichtung → Installation prüfen die Tabellen, Felder, Ansichten und Menüeinträge kontrollieren.
 4. Firma einrichten. Bei Übernahme aus FreeFaktura zuerst den Abschnitt „FreeFaktura-Erstimport“ lesen. Andernfalls unter Debitoren einen Debitor anlegen und aus der Firmenakte ein Angebot erstellen.
 
 ### Paketstruktur
@@ -149,13 +159,13 @@ Diese Version ist für eine Abnahme auf einer separaten Testinstanz gedacht. Sie
 
 ## Installation neben InvoiceDesk
 
-Für die erste Abnahme eine gesicherte Testkopie der InvoiceDesk-Instanz verwenden. Auf der Zielinstanz zuerst Datenbank, Dateien, Konfiguration und Pluginordner sichern. Fremde Tabellen mit dem Präfix orderdesk_, gleichnamige Ansichten orderdesk_ und ein bereits vorhandenes fremdes Menü „orderDesk“ vorab ausschließen. Kein neues Saltcorn-Schema anlegen und InvoiceDesk nicht neu installieren. Das Paket liegt als eigenständiges lokales Plugin neben InvoiceDesk und ist kein Pack.
+Für die erste Abnahme eine gesicherte Testkopie der InvoiceDesk-Instanz verwenden. Auf der Zielinstanz zuerst Datenbank, Dateien, Konfiguration und Pluginordner sichern. Fremde Tabellen mit dem Präfix orderdesk_, gleichnamige Ansichten orderdesk_ und ein bereits vorhandenes fremdes Menü „Auftragsverwaltung“ vorab ausschließen. Kein neues Saltcorn-Schema anlegen und InvoiceDesk nicht neu installieren. Das Paket liegt als eigenständiges lokales Plugin neben InvoiceDesk und ist kein Pack.
 
 In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcorn 1.6.4 geprüft. Die Theme-Zuordnung wird vom Plugin nicht geändert. Das vorhandene Standardlayout beibehalten, Tabler zunächst nur einer Testrolle in den Saltcorn-Layoutzuordnungen zuweisen. Kein zusätzliches invoicedesk-theme nötig. Die Buchhaltungsrollen und Mandanten in orderDesk werden separat eingerichtet. Bei der Erstinstallation nur einen Worker starten und die erfolgreiche Einrichtung prüfen, danach die übrigen Worker starten.
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.19.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt weiterhin `orderDesk`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.20.1.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -174,7 +184,7 @@ Das Viewtemplate heißt `orderdesk_arbeitsbereich`. Die Aktion `orderdesk_einric
 
 Je Firma in Saltcorn unter Dateien den Ordner Briefpapier anlegen und ein leeres, statisches PDF ohne Empfänger, Links, Formulare oder Anhänge hochladen. A4 hoch, unrotiert, maximal 5 MiB. Bei einer Seite wird nur das erste Blatt hinterlegt, bei zwei Seiten wird Blatt 2 auf den Folgeseiten verwendet. Keine Originalrechnung als Hintergrund hochladen.
 
-Unter orderDesk → Einrichtung → Firmen die Firma wählen, Bearbeiten öffnen, „PDF-Vorlage“ und die Datei auswählen. Eine Kopie bleibt beim Mandanten. Bei Änderungen die Datei neu auswählen. „Briefpapier prüfen“ zeigt die Vorlage. Vor Festschreibung zusätzlich einen ein- und mehrseitigen Entwurf mit Anschrift, Kopf, Fuß und Bankdaten kontrollieren. Die Textpositionen sind fest. „Standard aus Profil“ benötigt keine Vorlage. Das mitgelieferte GEU-PDF ist nur für die passende Firma bestimmt. PDF-Briefpapier gilt für Angebote, Aufträge und Rechnungen. Mahnungen und Stornos verwenden das separate Standardformular.
+Unter Auftragsverwaltung → Einrichtung → Firmen die Firma wählen, Bearbeiten öffnen, „PDF-Vorlage“ und die Datei auswählen. Eine Kopie bleibt beim Mandanten. Bei Änderungen die Datei neu auswählen. „Briefpapier prüfen“ zeigt die Vorlage. Vor Festschreibung zusätzlich einen ein- und mehrseitigen Entwurf mit Anschrift, Kopf, Fuß und Bankdaten kontrollieren. Die Textpositionen sind fest. „Standard aus Profil“ benötigt keine Vorlage. Das mitgelieferte GEU-PDF ist nur für die passende Firma bestimmt. PDF-Briefpapier gilt für Angebote, Aufträge und Rechnungen. Mahnungen und Stornos verwenden das separate Standardformular.
 
 1. Im Entwurf „Kopf bearbeiten“ öffnen. Projektnummer, Bearbeiter mit Durchwahl, Leistungszeitraum, Anrede, Einleitung, Empfänger, Datum, Zahlungsziel und Hinweis festlegen. Die Auswahl eines Kontakts mit Briefanrede übernimmt dessen Anredetext beim Speichern, nicht dessen Personennummer. Die Firma bleibt Debitor.
 2. Bei Bedarf eine Druckposition wie 2.1.1 zusätzlich zur Reihenfolge angeben. Bei Artikeln und freien Positionen „Nebenkosten anwenden“ wählen. Der Artikelwert ist ein veränderbarer Vorschlag. Sobald mindestens eine Position markiert ist, den Prozentsatz unter „Nebenkosten festlegen“ bestätigen. 0 % bedeutet ausdrücklichen Verzicht. Bei Übernahme eines Angebots den Satz im Auftrag neu bestätigen. Rechnungen übernehmen den Auftragssatz.
@@ -185,7 +195,7 @@ Unter orderDesk → Einrichtung → Firmen die Firma wählen, Bearbeiten öffnen
 
 Ein separater Teststart entfällt. Das Update löscht nichts. Nur in einem gesicherten Testbestand ausführen: Ein bestätigter Reset betrifft alle orderDesk-Firmen einschließlich inaktiver Firmen, auch unmarkierte echte Daten und das importierte Archiv.
 
-1. Schreibzugriffe und Importe pausieren, Datenbank und externe Ablage sichern. Als Saltcorn-Administrator unter orderDesk → Einrichtung → Ende der Testphase Firmen und Mengen prüfen.
+1. Schreibzugriffe und Importe pausieren, Datenbank und externe Ablage sichern. Als Saltcorn-Administrator unter Auftragsverwaltung → Einrichtung → Ende der Testphase Firmen und Mengen prüfen.
 2. „Alle Bewegungsdaten zurücksetzen“ öffnen. Bei SMB-Dateien zwischen Behalten und Löschen wählen. Sicherung bestätigen, ORDERDESK ALLE FIRMEN ZURÜCKSETZEN eingeben und endgültig bestätigen. Nach Änderungen am Bestand die Vorschau neu laden. Bei Datenbankfehlern wird die gesamte Transaktion zurückgerollt.
 3. Entfernt werden zentrale Debitoren, Firmenzuordnungen, Kontakte, Artikel einschließlich Historie, Leistungen, Angebote, Aufträge und Serien, Rechnungen, Stornos, Zahlungen, Positionen, Mahnungen, interne PDFs, Journal, Importzuordnungen und laufende Nummernstände. Alte Testmarkierungen entfallen.
 4. Erhalten bleiben Firmenprofile, Briefpapier, Einstellungen, Benutzer, Berechtigungen, Rollen und Vertretungen. Manuell angehobene Nummernstände gelten als Vorgaben nach dem Reset. Frühere Stände sind nicht von laufenden Zählern unterscheidbar und entfallen. Vor dem Echtbetrieb Nummernkreise prüfen und gegebenenfalls anheben.
@@ -203,7 +213,7 @@ saltcorn install-plugin -d "$PWD"
 ```
 
 4. Alternativ den entpackten Ordner in der Saltcorn-Modulverwaltung als lokales Plugin auswählen. Nur einen der beiden Installationswege verwenden. Dienst neu starten. Falls @saltcorn/data nicht aufgelöst wird, den Suchpfad NODE_PATH des Dienstes auf das node_modules-Verzeichnis mit der zur CLI gehörenden @saltcorn/data-Installation setzen. Keine zweite Saltcorn-Datenbibliothek in den Pluginordner installieren.
-5. Als Administrator Menü „orderDesk“ prüfen. Direktzugang: /view/orderdesk_einrichtung. Es müssen 15 orderdesk_-Tabellen und acht orderdesk_-Ansichten vorhanden sein. Bei fehlenden Objekten die Admin-Aktion orderdesk_einrichten ausführen und das Serverprotokoll prüfen. Die Aktion ergänzt fehlende Objekte; sie ist kein Reset.
+5. Als Administrator Menü „Auftragsverwaltung“ prüfen. Direktzugang: /view/orderdesk_einrichtung. Es müssen 15 orderdesk_-Tabellen und acht orderdesk_-Ansichten vorhanden sein. Bei fehlenden Objekten die Admin-Aktion orderdesk_einrichten ausführen und das Serverprotokoll prüfen. Die Aktion ergänzt fehlende Objekte; sie ist kein Reset.
 6. Wenn ein Erstimport vorgesehen ist, vor der manuellen Kundenanlage den Import auf einem getrennten leeren Ziel testen. Beispieldaten und spätere Importdaten nicht vermischen.
 
 ## Einrichtung und Rollen
