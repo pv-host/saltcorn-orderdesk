@@ -1,6 +1,23 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.20.3** · Testversion vom 21.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.21.0** · Testversion vom 21.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+
+## Update 0.21.0: Installation und Abgleich
+
+1. Datenbank und Plugin sichern. Zuerst in der Testinstanz das Installationspaket entpacken, den bisherigen Pluginordner ersetzen und Saltcorn neu starten. Keine Änderung am Saltcorn-Grundsystem, kein Zurücksetzen und kein vollständiger Neuimport erforderlich.
+2. Als Administrator /orderdesk/status prüfen. Soll: 9 Ansichten, 15 Tabellen, 9 Menüeinträge. Bei Bedarf Struktur und Ansichten ergänzen. Die Einrichtung ergänzt die orderDesk-Felder, die Artikelhistorie, die Ansicht /view/orderdesk_offene_posten und den Periodenindex für getrennte Positionsgruppen.
+3. Das Update liest gespeicherte Importköpfe: freie Felder für Facility und Projekt werden aus MATCHCODE ergänzt, fehlende Rechnungsfälligkeiten aus ORDER_DATE und NETDAYS. Vorhandene Werte und Originaldateien werden nicht überschrieben. Für ältere Archivimporte zuerst den Zahlungsstatus nach dem Abschnitt „Importkorrektur“ prüfen.
+4. Für bestehende Aufträge die konsistente Offline-Kopie über /orderdesk/import mit Leserechten erneut einlesen. Für den vorliegenden Bestand GC (Mandant 2) oder alle drei Aussteller wählen. In der Vorschau **nur „Bereits importiert? Nur Wiederholungen ergänzen“** verwenden. Sicherung bestätigen, ERGÄNZEN eingeben und „Positionspläne ergänzen“ ausführen. Nicht den Vollimport starten. Bei einer Erstübernahme werden die Regeln bereits im normalen Probelauf und Import verarbeitet.
+5. Die Ergänzung liest TBL_AUTOMATED_SETTLEMENT, TBL_ORDER und TBL_ORDER_ITEM aus der eingelesenen Quelle. Ohne Wiederholungstabelle bleibt der bisherige Import möglich. Bestehende Pläne, eingerichtete Serien und Aufträge mit neuen laufenden Folgebelegen werden übersprungen. Nur übereinstimmende Quell-ID, Belegnummer, Kontakt und Matchcode kommen infrage. Der Lauf aktiviert keine Serie, erstellt keine Rechnung und sendet keine Mahnung.
+6. **Abnahme:** Unter Aufträge → Import: Intervalle prüfen je Auftrag die Positionen prüfen. Unklare Mehrfachregeln sowie Kontakt- oder Matchcodeabweichungen sind gesperrt. Nur für bestätigte laufende Positionen den nächsten offenen Zeitraum freigeben. Bei gemischten Turnussen vor dem Festschreiben den vorgeschlagenen Zeitraum, die Menge, den Preis, den Leistungswortlaut, die Steuer und NK prüfen. Abweichende Vertragsbedingungen zuerst klären. Die Auswahl gilt für den gesamten Plan.
+7. **Buchhaltung:** Offene Posten gegen Saldenliste abgleichen. Importrechnungen erst nach Einzelprüfung für Mahnungen freigeben. Käuferreferenz und Bestellnummer getrennt prüfen. Für elektronische Rechnungen vor dem Einsatz zusätzlich die Ausgabe mit dem vorgesehenen Empfängerverfahren validieren.
+
+### Prüfregeln für die Einrichtung
+
+- „Änderungen ab“ wirkt auf die Artikelversion bei Auswahl zum Belegdatum. Alte undatierte Stände dienen als Ausgangsstand. Die aktuelle Firmenfreigabe bleibt erforderlich. Bereits gespeicherte Belegpositionen werden nicht neu bewertet.
+- Freie und artikelgebundene Optionen bleiben in Folgeentwürfen erhalten. Die Rechnung enthält nur ausdrücklich berechnete Leistungen. Der Langtext ist von einer manuell gebundenen Textposition unabhängig.
+- Bei neuen Rechnungen gilt die gemeinsame abweichende Rechnungsanschrift, sonst die Stammanschrift. Lieferanten- bzw. Käuferreferenz und Bestellreferenz nicht mit der Buchungsreferenz einer Zahlung verwechseln.
+- Einzelheiten zur Bedienung stehen im Benutzerhandbuch. Bei Widersprüchen zu historischen Versionshinweisen gilt dieser Abschnitt.
 
 ## Update 0.20.3: PDF-Ausgabe mit Meta Office
 
@@ -30,7 +47,7 @@ Die Einrichtung zeigt die erkannten Schriften. Neue PDFs enthalten die verwendet
 
 ## Update 0.20.0: Auftragsverwaltung
 
-Vor dem Update Datenbank und Plugin sichern. Pluginordner ersetzen, Saltcorn neu starten und als Admin /orderdesk/status öffnen. Bei Bedarf „orderDesk-Struktur ergänzen“ ausführen. Prüfen: 8 Ansichten, 15 Tabellen, 8 Menüeinträge unter Auftragsverwaltung. Kein Reset, kein Neuimport, keine Änderung an der Grundinstallation. Das Benutzerhandbuch liegt separat bei.
+Vor dem Update Datenbank und Plugin sichern. Pluginordner ersetzen, Saltcorn neu starten und als Admin /orderdesk/status öffnen. Bei Bedarf „orderDesk-Struktur ergänzen“ ausführen. Prüfen: 9 Ansichten, 15 Tabellen, 9 Menüeinträge unter Auftragsverwaltung. Kein Reset, kein Neuimport, keine Änderung an der Grundinstallation. Das Benutzerhandbuch liegt separat bei.
 
 Datumswahl und Anzeigen nutzen den Berliner Kalendertag. Intern bleiben Belegdaten im ISO-Format, Leistungsdaten im bestehenden Feld als TT.MM.JJJJ bzw. TT.MM.JJJJ bis TT.MM.JJJJ. Unstrukturierte alte Leistungsangaben in Entwürfen vor dem Festschreiben prüfen und als Datum erfassen. Gespeicherte Originale bleiben unverändert.
 
@@ -113,7 +130,7 @@ Bei IT-Hau-Aufträgen zuerst die bisherigen Rechnungen und den Leistungsumfang p
 ## Firmenübergreifende Ansicht 0.14.0
 
 - Die allgemeine Firmenauswahl entfällt. Angebote, Aufträge, Rechnungsvorschläge, Rechnungen, Mahnungen und Artikel zeigen das Firmenkürzel je Zeile. Suche nach Firmenname oder Kürzel in den Angebots-, Auftrags-, Rechnungs- und Artikellisten. Kennzahlen gelten für die freigegebenen Firmen. Für Mahnungen gelten die Fristen des jeweiligen Ausstellers.
-- Debitoren erscheinen einmal pro zentralem Stamm. Die Spalte „Aussteller / Kontakte“ verlinkt die jeweilige Akte; die Zahl in Klammern ist die Anzahl Ansprechpartner dieser Firma. Die vier Belegzähler und die Beleggeschichte umfassen alle freigegebenen Firmen. Die aktuelle Rechnungsadresse wird gemeinsam gepflegt, Ansprechpartner bleiben firmenspezifisch.
+- Debitoren erscheinen einmal pro zentralem Stamm. Die Zähler umfassen die freigegebenen Firmen. Beleggeschichte und Ansprechpartner in der Akte beziehen sich auf die ausgewählte Firma. Die Rechnungsanschrift wird gemeinsam gepflegt.
 - Bei einem neuen Beleg den Aussteller über die passende Schaltfläche in der Debitorenakte festlegen. Neue Debitoren stehen automatisch in allen aktiven Firmen bereit. Angebote nur über „Auftrag aus Angebot erstellen“ fortführen. Aussteller, Nummernkreis und Briefpapier bleiben an die jeweilige Firma gebunden. Im Artikelstamm die gewünschten Firmen ankreuzen.
 - Kein Reset und kein Neuimport. Beim Update ergänzen zusammengesetzte Fremdschlüssel auf den Plugin-Tabellen die Firmenprüfung für neue und geänderte Verknüpfungen. Bestehende Daten werden nicht umgeschrieben oder nachträglich validiert. Listen verwenden die verfügbare Breite und wechseln bei höchstens 800 Pixeln zur Kartenansicht.
 
@@ -145,7 +162,7 @@ Vorher Datenbank und Pluginordner sichern und Wiederherstellbarkeit prüfen. Alt
 
 Bei Altbeständen wartet die Einrichtung auf die Freigabe unter /orderdesk/status. Als Administrator die angezeigten Tabellen mit Datensatzanzahl, Ansichten und Einstellungen kontrollieren. Nur wenn sämtliche aufgeführten Daten entfallen dürfen: Sicherung bestätigen, ALTBESTAND LÖSCHEN eingeben und „Altbestand löschen und orderDesk einrichten“ wählen. Die Daten einschließlich früherer Mandanten, Rollen, Belege und eingebetteter PDFs sind danach nur aus der Sicherung wiederherstellbar. Es findet keine Übernahme statt.
 
-lib/altbestand.js entfernt die erkannten alten ff_- und orderDesk-Objekte mit Feldregistrierungen, zugehörigen Indizes und Sequenzen, Ansichten, Menüverweisen und alten Versionsschlüsseln. Kein pauschales Löschen nach Präfix. Fremde Abhängigkeiten oder unklare Zuordnungen stoppen die Bereinigung. Die Löschung erfolgt in einer Transaktion, der Aufbau der aktuellen Struktur anschließend separat. Bei Fehler im Neuaufbau /orderdesk/status erneut öffnen und die Struktur ergänzen. Danach Saltcorn neu starten und 8/8 Ansichten, 15/15 Tabellen und 8/8 Menüeinträge prüfen.
+lib/altbestand.js entfernt die erkannten alten ff_- und orderDesk-Objekte mit Feldregistrierungen, zugehörigen Indizes und Sequenzen, Ansichten, Menüverweisen und alten Versionsschlüsseln. Kein pauschales Löschen nach Präfix. Fremde Abhängigkeiten oder unklare Zuordnungen stoppen die Bereinigung. Die Löschung erfolgt in einer Transaktion, der Aufbau der aktuellen Struktur anschließend separat. Bei Fehler im Neuaufbau /orderdesk/status erneut öffnen und die Struktur ergänzen. Danach Saltcorn neu starten und 8/9 Ansichten, 15/15 Tabellen und 8/9 Menüeinträge prüfen.
 
 Die aktuelle Struktur ab 0.7, fremde Plugins, externe Dateien, Backups und Systemprotokolle bleiben bestehen. Der Testphasen-Reset ist ein anderer Vorgang. Keine automatische Löschung bei Updates oder Neustarts.
 
@@ -172,9 +189,9 @@ Wie bei InvoiceDesk liegt der Quellcode der Anwendung direkt im Pluginordner. Es
 ### Aktualisierung und Prüfung der Ansichten
 
 1. Datenbank und Pluginordner sichern, Saltcorn anhalten. Für eine bestehende lokale Installation ab 0.7 das ZIP separat entpacken, den bisherigen Ordner durch den enthaltenen Ordner saltcorn-orderdesk ersetzen und den registrierten Pfad beibehalten. Nicht deinstallieren, keinen Testreset ausführen. Bei Docker muss der Pfad im Container erreichbar sein.
-2. Saltcorn zunächst mit einem Worker starten. Die Laufzeitbibliotheken sind im ZIP enthalten. Die @saltcorn/data-Bibliothek muss wie bisher aus der Saltcorn-Installation auflösbar sein. Beim Laden werden auch bei gleicher Versionsnummer die acht Ansichten und ihre Menüeinträge geprüft und fehlende ergänzt.
-3. Als Saltcorn-Administrator direkt /orderdesk/status auf derselben Instanz öffnen. Soll: 8 / 8 Ansichten und 15 / 15 Tabellen. Die Statusseite ist eine Pluginroute und benötigt keine vorhandene Ansicht. Bei Bedarf „Struktur und Ansichten ergänzen“ ausführen. Kein Datenreset. Bei einem Namenskonflikt nicht blind löschen, sondern die gemeldete Ansicht prüfen.
-4. Die Statusseite verlinkt die acht Arbeitsbereiche. Unter Administration → Ansichten nach orderdesk_ suchen, nicht nach acht verschiedenen Vorlagen. Alle acht sind eigenständige, tabellenlose Saltcorn-Ansichten mit einer gemeinsamen Vorlage orderdesk_arbeitsbereich. Sie werden keiner einzelnen Fachtabelle zugeordnet. Direktzugang: /view/orderdesk_einrichtung.
+2. Saltcorn zunächst mit einem Worker starten. Die Laufzeitbibliotheken sind im ZIP enthalten. Die @saltcorn/data-Bibliothek muss wie bisher aus der Saltcorn-Installation auflösbar sein. Beim Laden werden auch bei gleicher Versionsnummer die neunAnsichten und ihre Menüeinträge geprüft und fehlende ergänzt.
+3. Als Saltcorn-Administrator direkt /orderdesk/status auf derselben Instanz öffnen. Soll: 9 / 9 Ansichten und 15 / 15 Tabellen. Die Statusseite ist eine Pluginroute und benötigt keine vorhandene Ansicht. Bei Bedarf „Struktur und Ansichten ergänzen“ ausführen. Kein Datenreset. Bei einem Namenskonflikt nicht blind löschen, sondern die gemeldete Ansicht prüfen.
+4. Die Statusseite verlinkt die neunArbeitsbereiche. Unter Administration → Ansichten nach orderdesk_ suchen, nicht nach neunverschiedenen Vorlagen. Alle neunsind eigenständige, tabellenlose Saltcorn-Ansichten mit einer gemeinsamen Vorlage orderdesk_arbeitsbereich. Sie werden keiner einzelnen Fachtabelle zugeordnet. Direktzugang: /view/orderdesk_einrichtung.
 5. Bei HTTP 403 als Administrator anmelden. Bei HTTP 404 zuerst unter Module den Ladezustand, die Version und den registrierten Pfad prüfen. Im Startprotokoll nach saltcorn-orderdesk, orderDesk Einrichtung und Cannot find module suchen. Bei noch fehlenden Ansichten die erste Fehlermeldung, Saltcorn-Version und Installationsart zur Diagnose angeben, ohne Zugangsdaten.
 
 Diese Version ist für eine Abnahme auf einer separaten Testinstanz gedacht. Sie verwaltet aktive neue Geschäftsvorgänge und kann bestehende FreeFaktura-Belege mit gesicherten Originalwerten übernehmen. Sie ersetzt noch keine fachliche Prüfung der Altzuordnung und der Rechnungsformulare.
@@ -187,7 +204,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.20.3.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.21.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -235,7 +252,7 @@ saltcorn install-plugin -d "$PWD"
 ```
 
 4. Alternativ den entpackten Ordner in der Saltcorn-Modulverwaltung als lokales Plugin auswählen. Nur einen der beiden Installationswege verwenden. Dienst neu starten. Falls @saltcorn/data nicht aufgelöst wird, den Suchpfad NODE_PATH des Dienstes auf das node_modules-Verzeichnis mit der zur CLI gehörenden @saltcorn/data-Installation setzen. Keine zweite Saltcorn-Datenbibliothek in den Pluginordner installieren.
-5. Als Administrator Menü „Auftragsverwaltung“ prüfen. Direktzugang: /view/orderdesk_einrichtung. Es müssen 15 orderdesk_-Tabellen und acht orderdesk_-Ansichten vorhanden sein. Bei fehlenden Objekten die Admin-Aktion orderdesk_einrichten ausführen und das Serverprotokoll prüfen. Die Aktion ergänzt fehlende Objekte; sie ist kein Reset.
+5. Als Administrator Menü „Auftragsverwaltung“ prüfen. Direktzugang: /view/orderdesk_einrichtung. Es müssen 15 orderdesk_-Tabellen und neunorderdesk_-Ansichten vorhanden sein. Bei fehlenden Objekten die Admin-Aktion orderdesk_einrichten ausführen und das Serverprotokoll prüfen. Die Aktion ergänzt fehlende Objekte; sie ist kein Reset.
 6. Wenn ein Erstimport vorgesehen ist, vor der manuellen Kundenanlage den Import auf einem getrennten leeren Ziel testen. Beispieldaten und spätere Importdaten nicht vermischen.
 
 ## Einrichtung und Rollen

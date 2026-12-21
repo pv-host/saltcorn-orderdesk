@@ -212,11 +212,11 @@ const statusRoute = (method) => ({
           esc(require("./package.json").version) +
           "</h1><p>" +
           n +
-          " / 8 Ansichten · " +
+          " / 9 Ansichten · " +
           (Object.keys(schema).length - fehlt.length) +
           " / 15 Tabellen · " +
           menueAnzahl +
-          " / 8 Menüeinträge</p>" +
+          " / 9 Menüeinträge</p>" +
           (fehlendeFelder.length
             ? "<p>Fehlende Felder: " + esc(fehlendeFelder.join(", ")) + "</p>"
             : fehlt.length
@@ -315,7 +315,7 @@ const routes = [
               },
               totals,
             },
-            k,
+            require("./lib/stamm").rechnung(k),
             true,
           ),
         };
@@ -345,7 +345,7 @@ const routes = [
       "Nicht ablegbar",
     );
     const b = await s.get("beleg", d.beleg),
-      p = JSON.parse(b.snapshot).p;
+      p = b.snapshot?JSON.parse(b.snapshot).p:await profile(s);
     const api = smb();
     check(!b.testlauf, "Keine SMB-Ablage für Testbelege");
     check(api?.konfiguriert(), "SMB nicht konfiguriert");
