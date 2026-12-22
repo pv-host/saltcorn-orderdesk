@@ -282,6 +282,7 @@ const routes = [
       p: { name: (await profile(s)).name },
       b,
       archiv: lines,
+      admin: r === "Admin",
       zahlungen: await s.rows(
         "SELECT datum,betrag,gutschrift,referenz FROM orderdesk_zahlung WHERE beleg=$1 ORDER BY datum,id",
         b.id,
@@ -299,6 +300,7 @@ const routes = [
       ),
       1,
       b.nksatz,
+      b.nkinfo,
     );
     check(!totals.nkOffen, "Nebenkostensatz bestätigen");
     if (b.art === "Rechnung") {
@@ -345,7 +347,7 @@ const routes = [
       "Nicht ablegbar",
     );
     const b = await s.get("beleg", d.beleg),
-      p = b.snapshot?JSON.parse(b.snapshot).p:await profile(s);
+      p = b.snapshot ? JSON.parse(b.snapshot).p : await profile(s);
     const api = smb();
     check(!b.testlauf, "Keine SMB-Ablage für Testbelege");
     check(api?.konfiguriert(), "SMB nicht konfiguriert");

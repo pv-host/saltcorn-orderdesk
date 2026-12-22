@@ -1,21 +1,29 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.21.1** · Testversion vom 21.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.22.0** · Testversion vom 22.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
-## Update 0.21.1: Installation und Abgleich
+## Update 0.22.0: Installation und Abgleich
+
+Für das reine Update genügen Schritte 1 und 2. Die Einrichtung ergänzt sieben Felder in den vorhandenen Plugin-Tabellen. Der Menüeintrag „Offene Posten“ wird auch bei bestehenden Installationen unmittelbar nach „Rechnungen“ eingeordnet. Weder Testreset noch Vollimport ausführen.
+
+- **Firma:** Unter Einrichtung → Firmen das richtige Kürzel öffnen. Sitz, Registergericht, Registerart mit Nummer, vertretungsberechtigte Personen, Ansprechpartner und Telefon prüfen. Nur zur Firma gehörende Angaben eintragen, z. B. „Amtsgericht Stuttgart“ und „HRB 12345“. Das Plugin prüft nicht die rechtliche Vollständigkeit. Bei hinterlegtem Briefbogen auf doppelte Angaben achten. Die untersten 67 PDF-Punkte für die Fußzeile reservieren. Vorschau von Seite 1 und einer Folgeseite prüfen.
+- **Optionen und NK:** PDF-Positionen mit „nicht summiert“ zeigen den rechnerischen Positionswert nach Rabatt. Sie erhöhen weder Nettobetrag noch Steuer; im XML stehen sie als Information, nicht als abrechenbare Zeile. Die Positionsart NK ist immer informativ. Für den Prozentsatz auf markierte Leistungen im Dialog „Nebenkosten festlegen“ die Voreinstellung „Nur ausweisen“ verwenden. Ein ausdrücklich gewählter Zuschlag ist kostenwirksam. Alte Belege und bestehende Zuschläge werden nicht umgerechnet.
+- **Rechte:** Im Verlauf steht das aktuelle sign aus dem Saltcorn-Benutzerkonto, bei fehlendem Kürzel die Benutzernummer. Technische Importangaben sind der Administration vorbehalten. Die Rollen selbst bleiben unverändert. Erfassung darf festschreiben. Siehe separates PDF zur Rechtevergabe.
+- **Abgleich:** Die importierten GC-Positionspläne berücksichtigen auch Rechnungen, deren direkter Vorgänger selbst eine Rechnung ist. Leistungsenden aus einem einzelnen Monatsbereich oder Berichtsjahr werden getrennt vom Rechnungsdatum dargestellt. Die Anzeige ist kein Vollständigkeitsnachweis. Nur den ersten fachlich geprüften offenen Beginn eintragen. Vor Auftrag und innerhalb bereits erkannter Zeiträume liegende Startdaten werden zurückgewiesen. Nicht eindeutig datierte Vorgänge können eine manuelle Prüfung außerhalb der Anwendung erfordern.
+
 
 1. Datenbank und Plugin sichern. Zuerst in der Testinstanz das Installationspaket entpacken, den bisherigen Pluginordner ersetzen und Saltcorn neu starten. Keine Änderung am Saltcorn-Grundsystem, kein Zurücksetzen und kein vollständiger Neuimport erforderlich.
 2. Als Administrator /orderdesk/status prüfen. Soll: 9 Ansichten, 15 Tabellen, 9 Menüeinträge. Bei Bedarf Struktur und Ansichten ergänzen. Die Einrichtung ergänzt die orderDesk-Felder, die Artikelhistorie, die Ansicht /view/orderdesk_offene_posten und den Periodenindex für getrennte Positionsgruppen.
 3. Das Update liest gespeicherte Importköpfe: freie Felder für Facility und Projekt werden aus MATCHCODE ergänzt, fehlende Rechnungsfälligkeiten aus ORDER_DATE und NETDAYS. Vorhandene Werte und Originaldateien werden nicht überschrieben. Für ältere Archivimporte zuerst den Zahlungsstatus nach dem Abschnitt „Importkorrektur“ prüfen.
 4. Für bestehende Aufträge die konsistente Offline-Kopie über /orderdesk/import mit Leserechten erneut einlesen. Für den vorliegenden Bestand GC (Mandant 2) oder alle drei Aussteller wählen. In der Vorschau **nur „Bereits importiert? Nur Wiederholungen ergänzen“** verwenden. Sicherung bestätigen, ERGÄNZEN eingeben und „Positionspläne ergänzen“ ausführen. Nicht den Vollimport starten. Bei einer Erstübernahme werden die Regeln bereits im normalen Probelauf und Import verarbeitet.
-5. Die Ergänzung liest TBL_AUTOMATED_SETTLEMENT, TBL_ORDER und TBL_ORDER_ITEM aus der eingelesenen Quelle. Ohne Wiederholungstabelle bleibt der bisherige Import möglich. Bestehende Pläne, eingerichtete Serien und Aufträge mit neuen laufenden Folgebelegen werden übersprungen. Nur übereinstimmende Quell-ID, Belegnummer, Kontakt und Matchcode kommen infrage. Der Lauf aktiviert keine Serie, erstellt keine Rechnung und sendet keine Mahnung.
+5. Die Ergänzung liest TBL_AUTOMATED_SETTLEMENT, TBL_ORDER und TBL_ORDER_ITEM aus der eingelesenen Quelle. Ohne Wiederholungstabelle bleibt der bisherige Import möglich. Bei noch nicht aktivierten, unveränderten Plänen ohne Historie wird diese ergänzt. Bereits angereicherte Pläne, eingerichtete Serien und Aufträge mit neuen laufenden Folgebelegen werden übersprungen. Nur übereinstimmende Quell-ID, Belegnummer, Kontakt und Matchcode kommen infrage. Der Lauf aktiviert keine Serie, erstellt keine Rechnung und sendet keine Mahnung.
 6. **Abnahme:** Unter Aufträge → Import: Intervalle prüfen je Auftrag die Positionen prüfen. Unklare Mehrfachregeln sowie Kontakt- oder Matchcodeabweichungen sind gesperrt. Nur für bestätigte laufende Positionen den nächsten offenen Zeitraum freigeben. Bei gemischten Turnussen vor dem Festschreiben den vorgeschlagenen Zeitraum, die Menge, den Preis, den Leistungswortlaut, die Steuer und NK prüfen. Abweichende Vertragsbedingungen zuerst klären. Die Auswahl gilt für den gesamten Plan.
 7. **Buchhaltung:** Offene Posten gegen Saldenliste abgleichen. Importrechnungen erst nach Einzelprüfung für Mahnungen freigeben. Käuferreferenz und Bestellnummer getrennt prüfen. Für elektronische Rechnungen vor dem Einsatz zusätzlich die Ausgabe mit dem vorgesehenen Empfängerverfahren validieren.
 
 ### Prüfregeln für die Einrichtung
 
 - „Änderungen ab“ wirkt auf die Artikelversion bei Auswahl zum Belegdatum. Alte undatierte Stände dienen als Ausgangsstand. Die aktuelle Firmenfreigabe bleibt erforderlich. Bereits gespeicherte Belegpositionen werden nicht neu bewertet.
-- Freie und artikelgebundene Optionen bleiben in Folgeentwürfen erhalten. Die Rechnung enthält nur ausdrücklich berechnete Leistungen. Der Langtext ist von einer manuell gebundenen Textposition unabhängig.
+- Freie und artikelgebundene Optionen bleiben in Folgeentwürfen erhalten. Die Rechnung zeigt auch ungewählte Optionen, summiert aber nur berechnete Leistungen. Der Langtext ist von einer manuell gebundenen Textposition unabhängig.
 - Bei neuen Rechnungen gilt die gemeinsame abweichende Rechnungsanschrift, sonst die Stammanschrift. Lieferanten- bzw. Käuferreferenz und Bestellreferenz nicht mit der Buchungsreferenz einer Zahlung verwechseln.
 - Einzelheiten zur Bedienung stehen im Benutzerhandbuch. Bei Widersprüchen zu historischen Versionshinweisen gilt dieser Abschnitt.
 
@@ -204,7 +212,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.21.1.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.22.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -221,7 +229,7 @@ Das Viewtemplate heißt `orderdesk_arbeitsbereich`. Die Aktion `orderdesk_einric
 
 ## Rechnungsvorlage
 
-Je Firma in Saltcorn unter Dateien den Ordner Briefpapier anlegen und ein leeres, statisches PDF ohne Empfänger, Links, Formulare oder Anhänge hochladen. A4 hoch, unrotiert, maximal 5 MiB. Bei einer Seite wird nur das erste Blatt hinterlegt, bei zwei Seiten wird Blatt 2 auf den Folgeseiten verwendet. Keine Originalrechnung als Hintergrund hochladen.
+Je Firma in Saltcorn unter Dateien den Ordner Briefpapier anlegen und ein leeres, statisches PDF ohne Empfänger, Links, Formulare oder Anhänge hochladen. A4 hoch, unrotiert, maximal 5 MiB. Eine einzelne Seite wird auf allen Seiten hinterlegt, bei zwei Seiten wird Blatt 2 auf den Folgeseiten verwendet. Keine Originalrechnung als Hintergrund hochladen.
 
 Unter Auftragsverwaltung → Einrichtung → Firmen die Firma wählen, Bearbeiten öffnen, „PDF-Vorlage“ und die Datei auswählen. Eine Kopie bleibt beim Mandanten. Bei Änderungen die Datei neu auswählen. „Briefpapier prüfen“ zeigt die Vorlage. Vor Festschreibung zusätzlich einen ein- und mehrseitigen Entwurf mit Anschrift, Kopf, Fuß und Bankdaten kontrollieren. Die Textpositionen sind fest. „Standard aus Profil“ benötigt keine Vorlage. Das mitgelieferte GEU-PDF ist nur für die passende Firma bestimmt. PDF-Briefpapier gilt für Angebote, Aufträge und Rechnungen. Mahnungen und Stornos verwenden das separate Standardformular.
 
@@ -286,7 +294,7 @@ Unter Einrichtung → Personen werden Saltcorn-Benutzer mit Anzeigevorname, Anze
 
 ### Debitorenverwaltung
 
-1. Unter „Debitoren“ nach alter Firmen- oder Personennummer, neuer Debitorennummer, Firma, Name, Funktion, Telefonnummer oder E-Mail suchen. Die drei Kennzahlen gelten für den gesamten für den Benutzer sichtbaren Firmenbestand. Die Beschriftungen öffnen die gesamte Liste, die Nummernprüfung oder die Liste ohne Dokument. Ohne Ansprechpartner bleibt als eigener Filter verfügbar.
+1. Unter „Debitoren“ nach Kundennummer, neuer Debitorennummer, Firma, Name, Funktion, Telefonnummer oder E-Mail suchen. Die drei Kennzahlen gelten für den gesamten für den Benutzer sichtbaren Firmenbestand. Die Beschriftungen öffnen die gesamte Liste, die Nummernprüfung oder die Liste ohne Dokument. Ohne Ansprechpartner bleibt als eigener Filter verfügbar.
 2. Über „Debitor anlegen“ Firma, Kundennummer (Kimai / Facility), Rechnungsanschrift und Zahlungsziel erfassen. Nur genau sechsstellige Kundennummern mit Präfix 90 werden auf 1 plus die letzten vier Ziffern abgebildet. 900001 wird zu 10001. Bei anderen Nummernkreisen manuell zuordnen oder offen lassen. Die Regel vor einem Echtimport bestätigen.
 3. Auf die Firma klicken. In der Firmenakte stehen Rechnungsanschrift, Kontaktdaten, Zahlungsziel, Mahnsperre und Beleggeschichte. Über „Ansprechpartner hinzufügen“ beliebig viele Personen anlegen. Anrede (Herr/Frau), Titel und vollständige Briefanrede werden getrennt gepflegt. Position bezeichnet die berufliche Stellung, Funktion die Zuständigkeit, z. B. Rechnungseingang. Die IT-Hau-Personennummer dient nur der Recherche, nicht der Buchung.
 4. Aufträge und Rechnungen aus der Firmenakte erstellen. Der Beleg gehört der Firma und benötigt keinen Ansprechpartner. Das Layout bestehender Dokumente bleibt unverändert.
