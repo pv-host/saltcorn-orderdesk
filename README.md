@@ -1,10 +1,10 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.23.0** · Testversion vom 25.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.24.0** · Testversion vom 25.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
-## Update 0.23.0: Installation und Abgleich
+## Update 0.24.0: Installation und Abgleich
 
-Für das reine Update genügen Schritte 1 und 2. Die Einrichtung ergänzt das Feld turnuszahl für die festgehaltene Intervallanzahl. Für die Übernahme aus 0.22 bitte zusätzlich Schritt 4 ausführen. Der Menüeintrag „Offene Posten“ wird auch bei bestehenden Installationen unmittelbar nach „Rechnungen“ eingeordnet. Weder Testreset noch Vollimport ausführen.
+Für das reine Update genügen Schritte 1 und 2. Die Einrichtung ergänzt festtag, turnusauftrag und turnusinfo. Beim Update aus 0.23.0 werden bestehende Importbelege aus den lokalen Originaldaten je Firma gekennzeichnet. Frühere Festschreibungstage werden nicht geschätzt. Für fehlende Positionspläne oder eine Übernahme aus 0.22 zusätzlich Schritt 4 ausführen. Der Menüeintrag „Offene Posten“ wird auch bei bestehenden Installationen unmittelbar nach „Rechnungen“ eingeordnet. Weder Testreset noch Vollimport ausführen.
 
 - **Firma:** Unter Einrichtung → Firmen das richtige Kürzel öffnen. Sitz, Registergericht, Registerart mit Nummer, vertretungsberechtigte Personen, Ansprechpartner und Telefon prüfen. Nur zur Firma gehörende Angaben eintragen, z. B. „Amtsgericht Stuttgart“ und „HRB 12345“. Das Plugin prüft nicht die rechtliche Vollständigkeit. Bei hinterlegtem Briefbogen auf doppelte Angaben achten. Die untersten 67 PDF-Punkte für die Fußzeile reservieren. Vorschau von Seite 1 und einer Folgeseite prüfen.
 - **Optionen und NK:** PDF-Positionen mit „nicht summiert“ zeigen den rechnerischen Positionswert nach Rabatt. Sie erhöhen weder Nettobetrag noch Steuer; im XML stehen sie als Information, nicht als abrechenbare Zeile. Die Positionsart NK ist immer informativ. Für den Prozentsatz auf markierte Leistungen im Dialog „Nebenkosten festlegen“ die Voreinstellung „Nur ausweisen“ verwenden. Ein ausdrücklich gewählter Zuschlag ist kostenwirksam. Alte Belege und bestehende Zuschläge werden nicht umgerechnet.
@@ -19,6 +19,20 @@ Für das reine Update genügen Schritte 1 und 2. Die Einrichtung ergänzt das Fe
 5. Die Ergänzung liest TBL_AUTOMATED_SETTLEMENT, TBL_ORDER, TBL_ORDER_ADDITION und TBL_ORDER_ITEM aus der eingelesenen Quelle. Ohne Wiederholungstabelle bleibt der bisherige Import möglich. Bei noch nicht aktivierten, unveränderten Regeln werden Historie und Anschlussprüfung aktualisiert. Identische Pläne, eingerichtete Serien und Aufträge mit neuen laufenden Folgebelegen werden übersprungen. Nur übereinstimmende Quell-ID, Belegnummer, Kontakt und Matchcode kommen infrage. Der Lauf aktiviert keine Serie, erstellt keine Rechnung und sendet keine Mahnung.
 6. **Abnahme:** Eindeutige Fälle gemeinsam unter Rechnungsvorschläge freigeben. Die übrigen Aufträge unter Aufträge → Import: Intervalle prüfen öffnen. Unklare Mehrfachregeln sowie Kontakt- oder Matchcodeabweichungen sind gesperrt. Nur für bestätigte laufende Positionen den nächsten offenen Zeitraum freigeben. Bei gemischten Turnussen vor dem Festschreiben den vorgeschlagenen Zeitraum, die Menge, den Preis, den Leistungswortlaut, die Steuer und NK prüfen. Abweichende Vertragsbedingungen zuerst klären. Die Auswahl gilt für den gesamten Plan.
 7. **Buchhaltung:** Offene Posten gegen Saldenliste abgleichen. Importrechnungen erst nach Einzelprüfung für Mahnungen freigeben. Käuferreferenz und Bestellnummer getrennt prüfen. Für elektronische Rechnungen vor dem Einsatz zusätzlich die Ausgabe mit dem vorgesehenen Empfängerverfahren validieren.
+
+## Rechnungsdatum und Festschreibung
+
+**Alle Rechnungen:** Das Rechnungsdatum lässt sich im Entwurf und im Dialog „Festschreiben“ unabhängig vom tatsächlichen Festschreibungstag wählen. Das gilt auch bei freier Erfassung, Auftrags- und Teilrechnungen sowie Turnus- und Ersatzrechnungen. Das Programm protokolliert den tatsächlichen Festschreibungszeitpunkt automatisch. Für bereits festgeschriebene Rechnungen gibt es keine nachträgliche Datumsänderung.
+
+1. Rechnungsdatum im Kalender wählen. Beim Ändern wird die Fälligkeit um dieselbe Anzahl Tage verschoben. Abweichende Zahlungsvereinbarungen anschließend unter „Fällig am“ eintragen. Das Leistungsdatum bleibt davon unabhängig.
+2. Vor dem Bestätigen Rechnungsjahr, Fälligkeit und Vorschau prüfen. Der Nummernkreis folgt dem Rechnungsdatum, ebenso die Datumsangabe in PDF und elektronischer Rechnung. Bei geänderten Daten für eine neue Vorschau zunächst den Kopf speichern. Keine Festschreibung mit zukünftigem Rechnungsdatum oder Fälligkeit vor dem Rechnungsdatum.
+3. Für den Jahreswechsel steht bei passenden Einzel- und Sammelvorschlägen „Rechnungsdatum 31.12.2026 verwenden“ zur Wahl. Eine Festschreibung im Januar 2027 bleibt mit ihrem tatsächlichen Datum sichtbar. Der Leistungszeitraum bis Ende 2026 allein rechtfertigt kein früheres Ausstellungsdatum. Nach [§ 14 Abs. 4 UStG](https://www.gesetze-im-internet.de/ustg_1980/__14.html) sind Ausstellungsdatum und Leistungszeitpunkt eigenständige Angaben.
+
+## Turnusrechnungen wiederfinden
+
+Unter **Rechnungen → Turnusabrechnungen** erscheinen neue und erkannte historische Rechnungen. In der Rechnung führen die markierten Positionen und der Verweis zum zugehörigen Auftrag. Im Auftrag „Turnusabrechnungen“ aufklappen: Belegnummer, Datum, Turnus, vorhandene Leistungszeiträume und Status werden mit einem direkten Verweis auf den jeweiligen Beleg angezeigt. Einmalige Nebenleistungen auf gemischten Rechnungen werden nicht als Turnusposition gekennzeichnet.
+
+Die Zuordnung folgt der Belegkette innerhalb der Firma und prüft Debitor, Quellkontakt, Matchcode und Artikel. Ohne eindeutige hinterlegte Regel kann die Kennzeichnung „monatliche Leistung · historisch“ aus mindestens zwei getrennten Rechnungen mit passend ausgewiesenen Überwachungsmonaten folgen. Diese Kennzeichnung aktiviert keinen Vertrag. Importierte Originaldokumente bleiben unverändert.
 
 ## Überwachung zum Jahreswechsel 2026/2027
 
@@ -220,7 +234,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.23.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.24.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|

@@ -1,6 +1,6 @@
 # Auftragsverwaltung | Benutzerhandbuch
 
-orderDesk 0.23.0 · Stand 25.12.2026 · Für Sachbearbeitung und Buchhaltung
+orderDesk 0.24.0 · Stand 25.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 **Wo fange ich an?** Für einen neuen Vorgang öffnen Sie die Debitorenakte. Gibt es bereits ein Angebot oder einen Auftrag, öffnen Sie stattdessen diesen Beleg und erzeugen daraus den Folgebeleg. So bleibt die Kette nachvollziehbar und eine Leistung wird nicht versehentlich doppelt berechnet.
 
@@ -25,6 +25,20 @@ orderDesk 0.23.0 · Stand 25.12.2026 · Für Sachbearbeitung und Buchhaltung
 2. Nach Festschreibung des Auftrags „Rechnung erstellen“ öffnen. Bestellte Optionen unter „Option abrechnen“ markieren. Unmarkierte Optionen werden mit Menge und Preis angezeigt, aber nicht summiert. Im Rechnungsentwurf lässt sich die Auswahl bis zur Festschreibung ändern.
 3. Für rein nachrichtliche Nebenkosten „Positionsart → NK“ wählen. Bei prozentualen NK auf Leistungen den Satz und „Nur ausweisen“ wählen. „Als Zuschlag berechnen“ nur bei ausdrücklich zu verrechnenden Kosten auswählen. Beispiel: 725,00 EUR Leistung zu 19 % ergeben 862,75 EUR brutto. Eine nicht bestellte Option über 225,00 EUR und rein ausgewiesene 36,25 EUR NK ändern diesen Betrag nicht.
 4. Vor der Freigabe beide Seiten der PDF-Vorschau prüfen. Eine Fortsetzung ist keine weitere Leistung. Bei falschen Registerdaten oder Ansprechpartnern die Administration informieren. Im Verlauf kennzeichnet das Kürzel aus dem Benutzerkonto die bearbeitende Person.
+
+## Rechnungsdatum und Festschreibung
+
+**Alle Rechnungen:** Das Rechnungsdatum lässt sich im Entwurf und im Dialog „Festschreiben“ unabhängig vom tatsächlichen Festschreibungstag wählen. Das gilt auch bei freier Erfassung, Auftrags- und Teilrechnungen sowie Turnus- und Ersatzrechnungen. Das Programm protokolliert den tatsächlichen Festschreibungszeitpunkt automatisch. Für bereits festgeschriebene Rechnungen gibt es keine nachträgliche Datumsänderung.
+
+1. Rechnungsdatum im Kalender wählen. Beim Ändern wird die Fälligkeit um dieselbe Anzahl Tage verschoben. Abweichende Zahlungsvereinbarungen anschließend unter „Fällig am“ eintragen. Das Leistungsdatum bleibt davon unabhängig.
+2. Vor dem Bestätigen Rechnungsjahr, Fälligkeit und Vorschau prüfen. Der Nummernkreis folgt dem Rechnungsdatum, ebenso die Datumsangabe in PDF und elektronischer Rechnung. Bei geänderten Daten für eine neue Vorschau zunächst den Kopf speichern. Keine Festschreibung mit zukünftigem Rechnungsdatum oder Fälligkeit vor dem Rechnungsdatum.
+3. Für den Jahreswechsel steht bei passenden Einzel- und Sammelvorschlägen „Rechnungsdatum 31.12.2026 verwenden“ zur Wahl. Eine Festschreibung im Januar 2027 bleibt mit ihrem tatsächlichen Datum sichtbar. Der Leistungszeitraum bis Ende 2026 allein rechtfertigt kein früheres Ausstellungsdatum. Nach [§ 14 Abs. 4 UStG](https://www.gesetze-im-internet.de/ustg_1980/__14.html) sind Ausstellungsdatum und Leistungszeitpunkt eigenständige Angaben.
+
+## Turnusrechnungen wiederfinden
+
+Unter **Rechnungen → Turnusabrechnungen** erscheinen neue und erkannte historische Rechnungen. In der Rechnung führen die markierten Positionen und der Verweis zum zugehörigen Auftrag. Im Auftrag „Turnusabrechnungen“ aufklappen: Belegnummer, Datum, Turnus, vorhandene Leistungszeiträume und Status werden mit einem direkten Verweis auf den jeweiligen Beleg angezeigt. Einmalige Nebenleistungen auf gemischten Rechnungen werden nicht als Turnusposition gekennzeichnet.
+
+Die Zuordnung folgt der Belegkette innerhalb der Firma und prüft Debitor, Quellkontakt, Matchcode und Artikel. Ohne eindeutige hinterlegte Regel kann die Kennzeichnung „monatliche Leistung · historisch“ aus mindestens zwei getrennten Rechnungen mit passend ausgewiesenen Überwachungsmonaten folgen. Diese Kennzeichnung aktiviert keinen Vertrag. Importierte Originaldokumente bleiben unverändert.
 
 ## Überwachung zum Jahreswechsel 2026/2027
 
@@ -127,7 +141,7 @@ Wenn die Überarbeitung bereits vor Version 0.20.2 begonnen wurde, prüfen Sie �
 1. Im offenen, noch nicht regulär abgerechneten Auftrag „Regelauftrag einrichten“ wählen. Bei übernommenen Aufträgen zuerst frühere Rechnungen prüfen.
 2. Als erste Abrechnung den Beginn der ersten **noch nicht berechneten** Periode wählen. Beispiel: 01.01.2027, alle 1 Monate. Für ein Quartal 3 Monate, für ein Jahr 12 Monate wählen. Der Preis gilt für die volle Periode.
 3. Den letzten zulässigen Abrechnungstermin bei unbefristeter Laufzeit frei lassen. „Aktivieren“ wählen.
-4. Unter **Rechnungsvorschläge → Jetzt abrechnen** den Vorschlag für 01.01.2027 bis 31.01.2027 prüfen. „Entwurf erstellen“ oder bei vorhandenem Entwurf „Entwurf öffnen“ wählen.
+4. Unter **Rechnungsvorschläge → Fällige Vorschläge und Übergangsentwürfe** den Vorschlag für 01.01.2027 bis 31.01.2027 prüfen. „Entwurf erstellen“ oder bei vorhandenem Entwurf „Entwurf öffnen“ wählen.
 5. Die Periode folgt dem Turnus. Sie wird nicht frei überschrieben. Nach dem Festschreiben rückt die nächste Periode nach. Vorschläge werden nicht automatisch versandt.
 
 ## Rechnung prüfen, festschreiben und versenden
