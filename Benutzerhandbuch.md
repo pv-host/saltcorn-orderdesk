@@ -1,8 +1,57 @@
 # Auftragsverwaltung | Benutzerhandbuch
 
-orderDesk 0.20.1 · Stand 21.12.2026 · Für Sachbearbeitung und Buchhaltung
+orderDesk 0.23.0 · Stand 25.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 **Wo fange ich an?** Für einen neuen Vorgang öffnen Sie die Debitorenakte. Gibt es bereits ein Angebot oder einen Auftrag, öffnen Sie stattdessen diesen Beleg und erzeugen daraus den Folgebeleg. So bleibt die Kette nachvollziehbar und eine Leistung wird nicht versehentlich doppelt berechnet.
+
+## Debitoren, Ansprechpartner und Rechnungsadresse
+
+1. **Debitoren:** Suchen Sie nach Firmenname, Kundennummer oder Debitorennummer. Öffnen Sie die Akte beim richtigen Firmenkürzel. Die Beleggeschichte zeigt nur Belege des dort gewählten Ausstellers. In der gemeinsamen Übersicht bleiben die Zähler firmenübergreifend.
+2. **Debitor bearbeiten:** Bei Firmen genügt der Firmenname. Anrede, Titel, Vorname und Nachname sind nur bei Privatkunden sichtbar. Für Firmen erfassen Sie die Personen unter „Ansprechpartner“. Eine dort gepflegte Briefanrede lässt sich im Beleg übernehmen.
+3. **Rechnungsanschrift:** Standard ist die Stammanschrift. Wählen Sie „Abweichende Rechnungsanschrift“ z. B. für eine zentrale Buchhaltung. Geben Sie Straße, PLZ, Ort und Land an. Ein leerer Rechnungsname übernimmt beim Speichern den Stammnamen. Zur Rückkehr zur normalen Anschrift „Stammanschrift“ wählen und speichern.
+4. **Kontrolle:** Diese Adressen gehören zum gemeinsamen Debitor. Angebot und Auftrag verwenden die Stammanschrift, neue Rechnungen einschließlich Serienentwürfen die Rechnungsanschrift. Prüfen Sie schon vorhandene Entwürfe separat. Bei elektronischen Rechnungen müssen Druckanschrift und strukturierte Adresse übereinstimmen.
+
+## Artikel und Optionen im Angebot
+
+1. **Artikel und Leistungen → Bearbeiten:** Artikelbezeichnung und Langtext getrennt erfassen. Bei „Änderungen ab“ den ersten Geltungstag im Kalender wählen. Beispiel: 100 EUR bis 31.12.2026 und 110 EUR ab 01.01.2027. Speichern Sie die Änderung mit Beginn 01.01.2027. Die Liste zeigt den gespeicherten Stand mit Datum. In „Historie“ sind ältere Fassungen sichtbar.
+2. **Aus Artikelstamm:** Maßgeblich ist das Belegdatum bei der Auswahl, nicht der Tag der Eingabe. Bei mehreren Fassungen mit gleichem Beginn gilt die zuletzt gespeicherte. Bestehende Positionen ändern sich nicht. Nach Änderung des Belegdatums bei Bedarf eine Position neu auswählen.
+3. **Druck:** Das Angebot enthält den Langtext. Im Auftrag und erneut in der Rechnung ist er zunächst intern. Wählen Sie je Position „Ändern → Langtext drucken → Ja“. Eine zusätzliche Textposition ist dafür nicht erforderlich.
+4. **Option:** Wählen Sie bei einer neuen Leistung im Angebot oder Auftrag „Positionsart → Optional“. Daraufhin stehen Menge und Preis im Dokument, aber nicht in der Summe. Über „Übernehmen“ wird daraus eine normale Leistung. Noch offene Optionen werden in den Rechnungsentwurf übernommen.
+5. **Rechnungsentwurf:** Bei bestellter Option „Abrechnen“ wählen. Bis zur Festschreibung macht „Wieder optional“ dies rückgängig. Beispiel: 100 EUR Grundpreis und 30 EUR Option ergeben zunächst 100 EUR netto. Beide Leistungen erscheinen auf dem PDF. Nur nach Auswahl steigt der Nettobetrag auf 130 EUR. Vor dem Abschluss prüfen, ob alle beauftragten Optionen ausgewählt sind.
+
+## Vom Angebot zur Rechnung
+
+1. Im offenen Angebot „Auftrag aus Angebot erstellen“ wählen. Die ausstellende Firma bleibt fest. Im Auftragsentwurf unter „Kopf bearbeiten“ Einleitung oder Hinweis ändern. Um einen Text zu entfernen, das Feld vollständig leeren und speichern. Die beiden Firmentexte lassen sich für diesen Beleg ebenfalls leeren. Der Ursprungsbeleg bleibt erhalten.
+2. Nach Festschreibung des Auftrags „Rechnung erstellen“ öffnen. Bestellte Optionen unter „Option abrechnen“ markieren. Unmarkierte Optionen werden mit Menge und Preis angezeigt, aber nicht summiert. Im Rechnungsentwurf lässt sich die Auswahl bis zur Festschreibung ändern.
+3. Für rein nachrichtliche Nebenkosten „Positionsart → NK“ wählen. Bei prozentualen NK auf Leistungen den Satz und „Nur ausweisen“ wählen. „Als Zuschlag berechnen“ nur bei ausdrücklich zu verrechnenden Kosten auswählen. Beispiel: 725,00 EUR Leistung zu 19 % ergeben 862,75 EUR brutto. Eine nicht bestellte Option über 225,00 EUR und rein ausgewiesene 36,25 EUR NK ändern diesen Betrag nicht.
+4. Vor der Freigabe beide Seiten der PDF-Vorschau prüfen. Eine Fortsetzung ist keine weitere Leistung. Bei falschen Registerdaten oder Ansprechpartnern die Administration informieren. Im Verlauf kennzeichnet das Kürzel aus dem Benutzerkonto die bearbeitende Person.
+
+## Überwachung zum Jahreswechsel 2026/2027
+
+1. Unter **Rechnungsvorschläge** den Abschnitt „Überwachung bis 31.12.2026“ der jeweiligen Firma öffnen. Die Liste enthält nur eindeutige, noch nicht eingerichtete Einzelregeln mit passender letzter Rechnung. Die Auftragsposition zeigt den Turnus. Der Abgleich liest keine Kündigung aus dem Fehlen einer Rechnung ab.
+2. Gegen den aktuellen Abrechnungsstand und die Vertragsliste abgleichen. Beendete, bereits anderweitig berechnete oder geänderte Leistungen abwählen. Erst danach die gemeinsame Bestätigung setzen und „Auswahl als Entwürfe vorbereiten“ wählen. Das aktiviert die ausgewählten Regeln und erstellt je Auftrag einen eigenen Entwurf. Kein Versand und keine automatische Festschreibung.
+3. Beispiel: Letzte Rechnung für Januar bis Dezember 2024 mit zwölf Einheiten. Die Regel lautet drei Einheiten je Quartal. Für 01.01.2025 bis 31.12.2026 werden acht Quartale mit insgesamt 24 Einheiten berechnet. Bei 100,00 EUR und 5 % zu berechnenden NK sind das 2.520,00 EUR netto. Erst ab 01.01.2027 festschreiben. Rechnungsdatum, Fälligkeit, Anschrift und Leistungsdaten prüfen.
+4. Erst nach dem Festschreiben beginnt die nächste Periode am 01.01.2027. Bei neu aktivierter quartalsweiser Überwachung wird das erste Quartal ab 01.04.2027 angeboten. Wird es ausgelassen, umfasst der Vorschlag ab 01.07.2027 Januar bis Juni. Bestehende Entwürfe bleiben unverändert. Zum Erweitern einen noch nicht gestellten Entwurf nach Prüfung verwerfen und den neuen Vorschlag öffnen. Individuelle Entwurfstexte vorher sichern.
+5. Nicht vorgeschlagene Regeln unter **Aufträge → Import: Intervalle prüfen** getrennt klären. Bei mehreren Regeln alle gewünschten Leistungen vor der Aktivierung auswählen. Ein unbekannter Vertragsstatus, fehlende Rechnung oder abweichende Konditionen sind kein Beleg für eine offene Leistung. Bereits aktive Serien behalten ihre bisherige Fälligkeitslogik.
+
+## Turnuspositionen einzeln prüfen
+
+Unter Aufträge → Positionsplan prüfen die aufklappbare Rechnungshistorie je Leistung öffnen. Belegnummer, Datum, Menge, Preis und den Zeitraum im Rechnungstext vergleichen. Eine Jahresrechnung kann mehrere Quartale zusammenfassen. Fehlende Hinweise bedeuten nicht, dass noch eine Rechnung zu stellen ist.
+
+Nur noch laufende Positionen markieren und je Auswahl den ersten offenen Periodenbeginn angeben. Auch externe Rechnungen, Stornos, Gutschriften und spätere Geschäftsjahre prüfen. Ohne gesicherten Anschlusszeitraum die Regel nicht aktivieren. Die Einzelaktivierung allein erstellt keine Rechnung. Den Entwurf unter Rechnungsvorschläge prüfen, bevor er festgeschrieben wird.
+
+## Bestellnummer und Zahlung unterscheiden
+
+- **Externe Referenz / Bestellnummer:** Im Rechnungsentwurf unter „Kopf bearbeiten“ eintragen. Die Referenz erscheint im PDF und als Bestellreferenz der E-Rechnung. Sie ersetzt nicht die Käuferreferenz oder Leitweg-ID.
+- **Buchungsreferenz:** Beim Zahlungseingang die eindeutige Bankumsatz-ID oder eine eindeutige Kontoauszugs- und Zeilennummer verwenden. Dieselbe Referenz wird auf derselben Rechnung nicht zweimal angenommen. Bei zwei Teilzahlungen zwei verschiedene Referenzen verwenden.
+- **Offene Posten:** Suchen Sie nach Rechnung, Debitor, Bestellnummer, Facility oder Projekt. Die Liste zieht Zahlungen und verrechnete Gutschriften ab. „Überfällig“ bedeutet nicht automatisch „mahnfähig“. Unklare Zahlungskennzeichen separat unter „Import: Zahlung prüfen“ klären.
+
+## Bestehende Faktura-Vorgänge fortführen
+
+- **Mahnen:** Unter „Offene Posten“ eine offene oder teilbezahlte Importrechnung öffnen. In „Mahnwesen freigeben“ ursprüngliche Fälligkeit, Empfänger, Rest, letzte Mahnstufe und gegebenenfalls letzte Frist mit dem Original abgleichen. Stufe 0 bedeutet kein Schreiben, 1 Zahlungserinnerung, 2 erste Mahnung, 3 zweite Mahnung, 4 letzte Mahnung. Erst nach Freigabe greift das normale Mahnwesen mit Sperren und Fristen. Der Versand bleibt manuell.
+- **Wiederholungen:** Unter „Aufträge → Import: Intervalle prüfen“ den Auftrag öffnen. Vergleichen Sie die Regel je Artikel mit der letzten verknüpften Rechnung und allen späteren Rechnungen. Die Faktura-Angabe ist kein Beweis für einen laufenden Vertrag. Drei Einheiten je Quartal und zwölf Einheiten je Jahresrechnung können dieselbe Leistung betreffen. Bei Abweichungen nicht ungeprüft aktivieren.
+- **Freigabe:** „Positionsplan prüfen“ öffnen, nur laufende Positionen markieren und je Position den ersten noch offenen Periodenbeginn wählen. Alle gewünschten Positionen zusammen bestätigen. Gesperrte oder beendete Leistungen nicht erneut abrechnen. „Rechnungsvorschläge“ zeigt jeweils die nächste Gruppe mit gleichem Beginn und Turnus. Erst das Festschreiben schaltet zur nächsten Gruppe weiter. Die Serie kann pausiert oder beendet werden.
+- **Zuordnung:** Aus dem Matchcode 0157-21 wird die Facility-Nr. [0157], aus EU26-012 die Projektnummer EU26-012. Der ursprüngliche Betreff bleibt erhalten.
 
 ## Debitorenliste lesen
 
@@ -23,6 +72,8 @@ Suchen Sie nach Kundennummer, Name, PLZ, Ort oder E-Mail. Nummer und Name öffne
 | Offener Rest nach Fristablauf | Mahnwesen → Rechnung öffnen | Zahlungserinnerung oder nächste Mahnstufe |
 
 **Kurzweg:** Ohne Angebot können Sie in der Debitorenakte direkt einen Auftrag anlegen. Eine Direktrechnung ist ebenfalls möglich, rechnet aber keinen vorhandenen Auftrag ab. Wenn ein Auftrag besteht, nutzen Sie deshalb dessen Schaltfläche „Rechnung erstellen“.
+
+„KD-Nr.“ ist die Kundennummer. Beim Anlegen und Bearbeiten stehen Nummern, Art und Status oben. Prüfen Sie darunter die Rechnungsanschrift, Person und Kontakt sowie die Abrechnung. Bei der Mahnsperre ist die betroffene Firma angegeben.
 
 ## Orientierung und Datumswahl
 
@@ -54,6 +105,12 @@ Suchen Sie nach Kundennummer, Name, PLZ, Ort oder E-Mail. Nummer und Name öffne
 
 **Artikel fehlt?** Unter „Artikel und Leistungen“ prüfen, ob der Artikel aktiv und für IBV freigegeben ist. Ein Artikel wird einmal angelegt und für die gewünschten Firmen freigegeben. Spätere Preisänderungen im Stamm ändern bereits übernommene Positionen nicht rückwirkend.
 
+### Bearbeitung eines importierten Angebots
+
+Bei einer Leistung finden Sie „Ändern“, „Text …“ und „Entfernen“ vor den Pfeilen zum Verschieben. Eine mit „Optional · nicht summiert“ gekennzeichnete Leistung wird mit Menge, Einheit und Einzelpreis angezeigt. Sie erhöht die Angebotssumme nicht und wird nicht automatisch berechnet.
+
+Wenn die Überarbeitung bereits vor Version 0.20.2 begonnen wurde, prüfen Sie „Optionale Positionen übernehmen“. Vergleichen Sie die angezeigte Liste mit dem Original. „Fehlende Positionen ergänzen“ fügt diese Optionen dem Entwurf hinzu, ohne bestehende Positionen zu ersetzen. Auch zuvor bewusst entfernte Optionen können in dieser Liste erscheinen. Prüfen Sie anschließend Reihenfolge, Einzelpreise und Druckvorschau.
+
 ## Auftrag abrechnen
 
 ### Einmalige Leistung oder Teilrechnung
@@ -75,6 +132,8 @@ Suchen Sie nach Kundennummer, Name, PLZ, Ort oder E-Mail. Nummer und Name öffne
 
 ## Rechnung prüfen, festschreiben und versenden
 
+Neue PDF-Belege verwenden Meta Offc für den Text, Meta Offc Cond für die Positionstabelle und Meta SC Offc für den Titel. Die Schriften werden im PDF eingebettet. Vorhandene Dokumente behalten ihr bisheriges Druckbild.
+
 **Belegdatum, Leistung und Fälligkeit sind verschiedene Angaben.** Im Beispiel findet die Wartung am 01.12.2026 statt. Bei einem Rechnungsdatum vom 02.12.2026 und 14 Tagen Zahlungsziel ist der 16.12.2026 die Fälligkeit. Wenn Sie das Belegdatum im Entwurf ändern, kontrollieren Sie auch „Fällig am“.
 
 1. Firma, Debitor, Empfänger, Leistungstag, Mengen, Netto, Steuer, Nebenkosten und Brutto vergleichen. Frühere Leistungsangaben wie „Dezember“ anhand des Auftrags im Kalender konkretisieren.
@@ -92,7 +151,7 @@ Suchen Sie nach Kundennummer, Name, PLZ, Ort oder E-Mail. Nummer und Name öffne
 | Gutschrift über 20,00 EUR netto zuzüglich 19 % Steuer | −23,80 EUR | 114,20 EUR |
 | Spätere Restzahlung | −114,20 EUR | 0,00 EUR |
 
-- **Bankzahlung:** „Zahlung erfassen“ wählen. Bruttobetrag, tatsächliches Zahlungsdatum und eindeutige Referenz eintragen. Bei Teilzahlung nur den eingegangenen Betrag buchen.
+- **Bankzahlung:** „Zahlung erfassen“ wählen. Bruttobetrag, tatsächliches Zahlungsdatum und Buchungsreferenz eintragen. Bei Teilzahlung nur den eingegangenen Betrag buchen.
 - **Preisminderung:** Auf der betroffenen Rechnung „Gutschrift erstellen“ wählen. Grund und positiven Nettobetrag beim richtigen Steuersatz eintragen, Vorschau des Rests prüfen und „Gutschrift festschreiben und verrechnen“ wählen. Die Gutschrift mindert sofort den offenen Betrag. Sie ist als Verrechnung gekennzeichnet, kein Bankeingang. Nicht nochmals als Zahlung buchen.
 - **Fehlbuchung:** „Zahlung ausgleichen“ nur für eine tatsächlich falsch zugeordnete Zahlung verwenden. Eine richtige Zahlung nicht aufheben, um eine Stornosperre zu umgehen.
 - **Ersatzrechnung:** „Bearbeiten“ an einer gestellten Rechnung erzeugt einen Ersatzentwurf. Das Original bleibt gültig. Bei der Sperrmeldung „Ursprungsrechnung öffnen“ wählen. Nur bei einem gewollten vollständigen Ersatz einer unbeglichenen Rechnung darf die Buchhaltung das Original stornieren, begründen und den Gegenbeleg erstellen. Danach zum Ersatzentwurf zurückkehren und erneut prüfen. Bei Importbelegen zuerst im Ursprungssystem klären. Ein externes Storno gibt den Ersatzentwurf nicht automatisch frei.
@@ -109,6 +168,16 @@ Im Beispiel ist die letzte Zahlung noch nicht eingegangen. Nach Teilzahlung und 
 6. Nach Ablauf der jeweiligen Frist den Saldo erneut prüfen. Auf die Erinnerung folgen 1. Mahnung, 2. Mahnung und letzte Mahnung. Danach ist eine Einzelfallprüfung vorgesehen.
 
 **Beispiel für die Standardfristen:** 3, 10, 10, 14, 7 bedeutet drei Karenztage und anschließend vier Zahlungsfristen in Tagen. Eine am 19.12.2026 erstellte und versandte Erinnerung mit zehn Tagen Frist läuft bis einschließlich 29.12.2026. Die erste Mahnung kommt frühestens am 30.12.2026 infrage.
+
+## Meldung „Ausstelleranschrift einzeln erfassen“
+
+Diese Meldung betrifft den Absender im Fensterbrief, nicht die Adresse des Kunden. Der Hinweisdialog zeigt die nächsten Schritte. Als Administrator können Sie die Einrichtung der betroffenen Firma direkt öffnen.
+
+1. Auftragsverwaltung → Einrichtung → Firmen (Mandanten) wählen. Die Firma des Belegs öffnen, dann „Bearbeiten“ wählen.
+2. Straße und Hausnummer, PLZ und Ort getrennt eintragen. Die bisherige Gesamtanschrift reicht nicht. Speichern.
+3. Zum Beleg zurückkehren und die interne Druckvorschau prüfen. Erst danach festschreiben. Ohne Administrationsrechte die Firma und die Meldung an die Administration weitergeben.
+
+„Zurück zur Eingabe“ schließt den Hinweis eines Formulars, ohne die Eingaben zu löschen. Bei einem Versionskonflikt oder unklarer Bestätigung vor dem erneuten Speichern den Verlauf prüfen.
 
 ## Wenn eine Aktion fehlt
 
