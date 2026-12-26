@@ -1,12 +1,14 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.28.0** · Testversion vom 26.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.28.1** · Testversion vom 26.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
-## Update 0.28.0: Installation und Abgleich
+## Update 0.28.1: Installation und Abgleich
 
-Die Einrichtung ergänzt an den Positionen takt, takteinheit und abtag. Beim Update werden eindeutige Zuordnungen zwischen importiertem Angebot und Auftragsregel innerhalb derselben Firma und desselben Debitors als Zusatzangabe ergänzt. Kein Neuimport und kein Reset. Die Vorschlagsliste verwendet die jeweils nächste fällige Positionsgruppe. Bereits aktivierte Altserien laufen nach ihrer bisherigen Regel weiter. Der zusätzliche PDF-Regressionstest im Quellpaket benötigt pdftotext, nicht die Plugin-Installation.
+Die Debitorenakte zeigt den offenen Bruttobetrag je freigegebenem Aussteller nach denselben Kriterien wie die OP-Liste. Die Beleggeschichte lässt sich nach Mandant, Dokumententyp und Status eingrenzen. Die Suchfelder der Listen erhalten beim Laden den Fokus. Suchtext und Status bleiben beim Blättern erhalten. Von 0.28.0 auf 0.28.1 sind keine neuen Datenbankfelder erforderlich.
 
-Vor dem Wechsel auf 0.28.0 Datenbank und Plugin sichern. Den Pluginordner vollständig ersetzen, Saltcorn neu starten und /orderdesk/status prüfen. Ein Reset oder Neuimport ist nicht erforderlich.
+Bei einem Wechsel von Versionen vor 0.28.0 ergänzt die Einrichtung an den Positionen takt, takteinheit und abtag. Beim Update werden eindeutige Zuordnungen zwischen importiertem Angebot und Auftragsregel innerhalb derselben Firma und desselben Debitors als Zusatzangabe ergänzt. Kein Neuimport und kein Reset. Die Vorschlagsliste verwendet die jeweils nächste fällige Positionsgruppe. Bereits aktivierte Altserien laufen nach ihrer bisherigen Regel weiter. Der zusätzliche PDF-Regressionstest im Quellpaket benötigt pdftotext, nicht die Plugin-Installation.
+
+Vor dem Wechsel auf 0.28.1 Datenbank und Plugin sichern. Den Pluginordner vollständig ersetzen, Saltcorn neu starten und /orderdesk/status prüfen. Ein Reset oder Neuimport ist nicht erforderlich.
 
 - **Festschreibung:** Der Entwurf zeigt fehlende oder ungültige Kopfdaten einzeln an. Bei fehlendem Empfänger den Belegkopf korrigieren, nicht das Firmenprofil. Eine fehlende PDF-Vorlage hat eine eigene Meldung. Die neue Prüfung verlangt keine Änderung an Saltcorn selbst.
 - **Import:** In Altbelegen bleiben Nummer, Datum, Anschrift, Positionen, Preise, Summen und Rohdaten erhalten. Auch fehlende Positionsnummern bleiben in der Importansicht leer. Der Kontrollausdruck ist kein Original-PDF. Jahreskennungen mit laufender Nummer wie 2008-17 werden als Projekt übernommen, ebenso EU26-012. 0157-21 ergibt die Facility [0157]. Bei bestehenden Importen wird die aus der Jahreszahl automatisch erzeugte Facility [2008] entfernt. Abweichende vorhandene Zuordnungen bleiben erhalten.
@@ -243,7 +245,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.28.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.28.1.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|

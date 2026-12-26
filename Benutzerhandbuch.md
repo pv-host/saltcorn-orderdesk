@@ -1,6 +1,6 @@
 # Auftragsverwaltung | Benutzerhandbuch
 
-orderDesk 0.28.0 · Stand 26.12.2026 · Für Sachbearbeitung und Buchhaltung
+orderDesk 0.28.1 · Stand 26.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 **Wo fange ich an?** Für einen neuen Vorgang öffnen Sie die Debitorenakte. Gibt es bereits ein Angebot oder einen Auftrag, öffnen Sie stattdessen diesen Beleg und erzeugen daraus den Folgebeleg. So bleibt die Kette nachvollziehbar und eine Leistung wird nicht versehentlich doppelt berechnet.
 
@@ -130,10 +130,16 @@ Suchen Sie nach Kundennummer, Name, PLZ, Ort oder E-Mail. Nummer und Name öffne
 
 Öffnen Sie das Saltcorn-Menü **Auftragsverwaltung**. Dort finden Sie Debitoren, Angebote, Aufträge, Rechnungsvorschläge, Rechnungen, Mahnwesen, Artikel und Leistungen sowie für Administratoren die Einrichtung.
 
-- **Suchen:** Geben Sie zum Beispiel Kundennummer, Belegnummer oder Betreff ein. In Angebote, Aufträge und Rechnungen grenzt „Nur Entwürfe“ die Liste ein. „Alle Belege“ hebt diesen Filter auf. Für alle Treffer zusätzlich den Suchbegriff entfernen.
-- **Im Beleg:** Mit „Positionen“, „Aktionen“ und „Dokumente“ springen Sie direkt zum gewünschten Abschnitt. Bei gestellten Rechnungen führt „Zahlungen und Mahnen“ zum offenen Betrag. „Bezug“ führt zum Vorgänger, der Kundenname zur Akte.
+- **Suchen:** Beim Laden einer Liste mit Suchfeld können Sie direkt tippen. Vorhandener Suchtext ist markiert. In Angeboten, Aufträgen und Rechnungen können Sie die Suche mit dem Status kombinieren. Zum Anwenden „Suchen“ wählen oder im Suchfeld die Eingabetaste drücken. „Alle Status“ entfernt nur die Statuseinschränkung, „Filter zurücksetzen“ auch den Suchbegriff.
+- **Im Beleg:** „Bezug“ führt zum Vorgänger, der Kundenname zur Akte. Bei mehreren Dokumentstatus können Sie im Abschnitt „Dokumente“ die Einträge nach Status filtern.
 - **Eingaben:** Ein roter Stern markiert Pflichtfelder. Klicken Sie auf ein Datumsfeld, um den Kalender zu öffnen. „Heute“ setzt den aktuellen Berliner Kalendertag. Bei optionalen Feldern entfernt „Leeren“ die Begrenzung.
 - **Datum:** 05.01.2027 bedeutet 5. Januar 2027. Neue Pflichtdaten sind mit heute vorbelegt. Gespeicherte Daten, errechnete Fälligkeiten und Serienperioden haben Vorrang. Ein unbefristeter Auftrag benötigt kein Enddatum.
+
+## Beleggeschichte und offene Beträge
+
+In der Debitorenakte zeigt die Tabelle „Aussteller“ in der Spalte „Offen“ den noch ausstehenden Bruttobetrag je Firma. Zahlungen und verrechnete Gutschriften mindern den Betrag. Entwürfe, stornierte Rechnungen und ungeklärte Importzahlungen zählen nicht dazu.
+
+Unter „Beleggeschichte“ stehen Dokumententyp und Belegdatum in eigenen Spalten. Wählen Sie zum Beispiel GC, Rechnung und Fest und klicken Sie auf „Filtern“. Die drei Filter wirken zusammen und ändern weder den offenen Betrag noch die Firmenzuordnung. „Fest“ bezeichnet den Belegstatus, nicht den Zahlungseingang. „Filter zurücksetzen“ zeigt wieder alle freigegebenen Belege dieses Debitors.
 
 ## Debitor und Aussteller unterscheiden
 
