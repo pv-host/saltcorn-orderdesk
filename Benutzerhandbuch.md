@@ -1,6 +1,6 @@
 # Auftragsverwaltung | Benutzerhandbuch
 
-orderDesk 0.27.0 · Stand 26.12.2026 · Für Sachbearbeitung und Buchhaltung
+orderDesk 0.27.1 · Stand 26.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 **Wo fange ich an?** Für einen neuen Vorgang öffnen Sie die Debitorenakte. Gibt es bereits ein Angebot oder einen Auftrag, öffnen Sie stattdessen diesen Beleg und erzeugen daraus den Folgebeleg. So bleibt die Kette nachvollziehbar und eine Leistung wird nicht versehentlich doppelt berechnet.
 
@@ -31,6 +31,15 @@ orderDesk 0.27.0 · Stand 26.12.2026 · Für Sachbearbeitung und Buchhaltung
 2. Nach Festschreibung „Rechnung erstellen“ öffnen. Bei Bedarf steht die Menge auf 0. So entfällt die Zeile in dieser Rechnung. Bei tatsächlichem Aufwand etwa 1,5 Stunden eintragen. Bei 100,00 EUR je Stunde ergeben sich 150,00 EUR netto vor Rabatt und NK.
 3. Rabatt je Leistung in % erfassen und NK mit Ja oder Nein festlegen. Der gemeinsame Satz steht unter „Nebenkosten festlegen“. Bei 375,00 EUR und 10 % Rabatt verbleiben 337,50 EUR. Die Zeile „Nebenkosten 5 % aus 337,50 EUR“ weist 16,88 EUR unter der Netto-Honorarsumme aus. Ohne Nebenkosten 0 % wählen.
 4. Vor der Freigabe beide Seiten der PDF-Vorschau prüfen. Eine Fortsetzung ist keine weitere Leistung. Bei falschen Registerdaten oder Ansprechpartnern die Administration informieren. Im Verlauf kennzeichnet das Kürzel aus dem Benutzerkonto die bearbeitende Person.
+
+## Wenn sich ein Entwurf nicht festschreiben lässt
+
+Unter „Vor der Festschreibung prüfen“ stehen die betroffenen Kopffelder. Nach der Korrektur speichern und die Vorschau erneut öffnen.
+
+- **Empfänger fehlt:** Im Entwurf „Kopf bearbeiten“ öffnen und die Anschrift unter „Empfänger“ eintragen. Eine Änderung am Debitor überschreibt bestehende Beleganschriften nicht.
+- **Datum in der Zukunft:** Datum kontrollieren. Ist es beabsichtigt, den Entwurf bis zu diesem Tag stehen lassen.
+- **Fälligkeit oder Leistungszeitraum:** „Fällig am“ darf nicht vor dem Rechnungsdatum liegen. Für einen einzelnen Leistungstag bei „Von“ und „Bis“ dasselbe Datum wählen.
+- **Firmenname fehlt:** In der Einrichtung den Namen der ausstellenden Firma ergänzen. Den Druckhintergrund nur bei einem entsprechenden Hinweis prüfen.
 
 ## Rechnungsdatum und Festschreibung
 
