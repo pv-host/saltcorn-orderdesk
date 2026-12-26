@@ -1,6 +1,6 @@
 # Auftragsverwaltung | Benutzerhandbuch
 
-orderDesk 0.24.0 · Stand 25.12.2026 · Für Sachbearbeitung und Buchhaltung
+orderDesk 0.25.0 · Stand 26.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 **Wo fange ich an?** Für einen neuen Vorgang öffnen Sie die Debitorenakte. Gibt es bereits ein Angebot oder einen Auftrag, öffnen Sie stattdessen diesen Beleg und erzeugen daraus den Folgebeleg. So bleibt die Kette nachvollziehbar und eine Leistung wird nicht versehentlich doppelt berechnet.
 
@@ -15,15 +15,15 @@ orderDesk 0.24.0 · Stand 25.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 1. **Artikel und Leistungen → Bearbeiten:** Artikelbezeichnung und Langtext getrennt erfassen. Bei „Änderungen ab“ den ersten Geltungstag im Kalender wählen. Beispiel: 100 EUR bis 31.12.2026 und 110 EUR ab 01.01.2027. Speichern Sie die Änderung mit Beginn 01.01.2027. Die Liste zeigt den gespeicherten Stand mit Datum. In „Historie“ sind ältere Fassungen sichtbar.
 2. **Aus Artikelstamm:** Maßgeblich ist das Belegdatum bei der Auswahl, nicht der Tag der Eingabe. Bei mehreren Fassungen mit gleichem Beginn gilt die zuletzt gespeicherte. Bestehende Positionen ändern sich nicht. Nach Änderung des Belegdatums bei Bedarf eine Position neu auswählen.
-3. **Druck:** Das Angebot enthält den Langtext. Im Auftrag und erneut in der Rechnung ist er zunächst intern. Wählen Sie je Position „Ändern → Langtext drucken → Ja“. Eine zusätzliche Textposition ist dafür nicht erforderlich.
-4. **Option:** Wählen Sie bei einer neuen Leistung im Angebot oder Auftrag „Positionsart → Optional“. Daraufhin stehen Menge und Preis im Dokument, aber nicht in der Summe. Über „Übernehmen“ wird daraus eine normale Leistung. Noch offene Optionen werden in den Rechnungsentwurf übernommen.
-5. **Rechnungsentwurf:** Bei bestellter Option „Abrechnen“ wählen. Bis zur Festschreibung macht „Wieder optional“ dies rückgängig. Beispiel: 100 EUR Grundpreis und 30 EUR Option ergeben zunächst 100 EUR netto. Beide Leistungen erscheinen auf dem PDF. Nur nach Auswahl steigt der Nettobetrag auf 130 EUR. Vor dem Abschluss prüfen, ob alle beauftragten Optionen ausgewählt sind.
+3. **Langtext:** Der Artikel-Langtext bleibt der Position zugeordnet. Nur das Angebot druckt ihn. Für zusätzliche Hinweise „Text …“ an der Leistung verwenden. Neue Notizen sind intern. „Mitdrucken“ gibt den Text aus, „Nur intern“ blendet ihn wieder aus.
+4. **Nummern:** Leistungen und Bedarfspositionen erhalten automatisch eine Nummer. Überschriften und Texte brauchen keine. In Folgebelegen bleiben die Nummern bestehen. Eine Teilrechnung darf etwa Position 1 und 3 enthalten.
+5. **Bedarf:** Im Angebot die Positionsart „Bedarfsposition“ wählen. Menge und Einzelpreis sind sichtbar, der Gesamtpreis ist 0,00 EUR. Im Auftragsentwurf die Position verbindlich übernehmen oder als Bedarf belassen.
 
 ## Vom Angebot zur Rechnung
 
 1. Im offenen Angebot „Auftrag aus Angebot erstellen“ wählen. Die ausstellende Firma bleibt fest. Im Auftragsentwurf unter „Kopf bearbeiten“ Einleitung oder Hinweis ändern. Um einen Text zu entfernen, das Feld vollständig leeren und speichern. Die beiden Firmentexte lassen sich für diesen Beleg ebenfalls leeren. Der Ursprungsbeleg bleibt erhalten.
-2. Nach Festschreibung des Auftrags „Rechnung erstellen“ öffnen. Bestellte Optionen unter „Option abrechnen“ markieren. Unmarkierte Optionen werden mit Menge und Preis angezeigt, aber nicht summiert. Im Rechnungsentwurf lässt sich die Auswahl bis zur Festschreibung ändern.
-3. Für rein nachrichtliche Nebenkosten „Positionsart → NK“ wählen. Bei prozentualen NK auf Leistungen den Satz und „Nur ausweisen“ wählen. „Als Zuschlag berechnen“ nur bei ausdrücklich zu verrechnenden Kosten auswählen. Beispiel: 725,00 EUR Leistung zu 19 % ergeben 862,75 EUR brutto. Eine nicht bestellte Option über 225,00 EUR und rein ausgewiesene 36,25 EUR NK ändern diesen Betrag nicht.
+2. Nach Festschreibung „Rechnung erstellen“ öffnen. Bei Bedarf steht die Menge auf 0. So entfällt die Zeile in dieser Rechnung. Bei tatsächlichem Aufwand etwa 1,5 Stunden eintragen. Bei 100,00 EUR je Stunde ergeben sich 150,00 EUR netto vor Rabatt und NK.
+3. Rabatt je Leistung in % erfassen und NK mit Ja oder Nein festlegen. Der gemeinsame Satz steht unter „Nebenkosten festlegen“. Bei 375,00 EUR und 10 % Rabatt verbleiben 337,50 EUR. Bei 5 % NK kommen 16,88 EUR unter der Netto-Honorarsumme hinzu. Ohne Nebenkosten 0 % wählen.
 4. Vor der Freigabe beide Seiten der PDF-Vorschau prüfen. Eine Fortsetzung ist keine weitere Leistung. Bei falschen Registerdaten oder Ansprechpartnern die Administration informieren. Im Verlauf kennzeichnet das Kürzel aus dem Benutzerkonto die bearbeitende Person.
 
 ## Rechnungsdatum und Festschreibung
@@ -121,7 +121,11 @@ Suchen Sie nach Kundennummer, Name, PLZ, Ort oder E-Mail. Nummer und Name öffne
 
 ### Bearbeitung eines importierten Angebots
 
-Bei einer Leistung finden Sie „Ändern“, „Text …“ und „Entfernen“ vor den Pfeilen zum Verschieben. Eine mit „Optional · nicht summiert“ gekennzeichnete Leistung wird mit Menge, Einheit und Einzelpreis angezeigt. Sie erhöht die Angebotssumme nicht und wird nicht automatisch berechnet.
+**Fehlende Position:** Im Auftragsentwurf „Positionen aus Angebot ergänzen“ öffnen. Im Rechnungsentwurf „Positionen aus Auftrag ergänzen / Angebot“ verwenden. Die Auswahl holt zugehörige Textzeilen mit. Eine nur angebotene Leistung erst nach Auftragsklärung als Nachtrag bestätigen. Eine ganz neue Leistung in einer auftragsbezogenen Einzelrechnung ausdrücklich als Zusatzleistung bestätigen.
+
+**Auftrag stornieren:** Zuerst offene Rechnungsentwürfe verwerfen und gestellte Teilrechnungen klären. Den offenen Einzelauftrag mit Begründung stornieren. Gibt es keinen weiteren aktiven Auftrag, erneut das ursprüngliche Angebot öffnen und daraus einen neuen Auftrag erstellen.
+
+Bei einer Leistung finden Sie „Ändern“, „Text …“ und „Entfernen“ vor den Pfeilen zum Verschieben. Eine mit „Bedarfsposition · nicht summiert“ gekennzeichnete Leistung wird mit Menge, Einheit und Einzelpreis angezeigt. Sie erhöht die Angebotssumme nicht und wird nicht automatisch berechnet.
 
 Wenn die Überarbeitung bereits vor Version 0.20.2 begonnen wurde, prüfen Sie „Optionale Positionen übernehmen“. Vergleichen Sie die angezeigte Liste mit dem Original. „Fehlende Positionen ergänzen“ fügt diese Optionen dem Entwurf hinzu, ohne bestehende Positionen zu ersetzen. Auch zuvor bewusst entfernte Optionen können in dieser Liste erscheinen. Prüfen Sie anschließend Reihenfolge, Einzelpreise und Druckvorschau.
 

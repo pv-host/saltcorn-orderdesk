@@ -1,13 +1,15 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.24.0** · Testversion vom 25.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.25.0** · Testversion vom 26.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
-## Update 0.24.0: Installation und Abgleich
+## Update 0.25.0: Installation und Abgleich
+
+Vor dem Wechsel auf 0.25.0 Datenbank und Plugin sichern. Den Pluginordner vollständig ersetzen, Saltcorn neu starten und /orderdesk/status prüfen. Das neue Feld nachtrag kennzeichnet Zusatzleistungen. Offene Einzelentwürfe mit rein informativem NK-Satz wechseln auf 0 %. Vor Freigabe die NK-Zuordnung und Vorschau prüfen. Festgeschriebene Belege nicht neu erzeugen. Die dynamische Rücksendezeile kürzt nur den Firmennamen. Bei statischen PDF-Vorlagen ist die Zeile Bestandteil des Briefpapiers.
 
 Für das reine Update genügen Schritte 1 und 2. Die Einrichtung ergänzt festtag, turnusauftrag und turnusinfo. Beim Update aus 0.23.0 werden bestehende Importbelege aus den lokalen Originaldaten je Firma gekennzeichnet. Frühere Festschreibungstage werden nicht geschätzt. Für fehlende Positionspläne oder eine Übernahme aus 0.22 zusätzlich Schritt 4 ausführen. Der Menüeintrag „Offene Posten“ wird auch bei bestehenden Installationen unmittelbar nach „Rechnungen“ eingeordnet. Weder Testreset noch Vollimport ausführen.
 
 - **Firma:** Unter Einrichtung → Firmen das richtige Kürzel öffnen. Sitz, Registergericht, Registerart mit Nummer, vertretungsberechtigte Personen, Ansprechpartner und Telefon prüfen. Nur zur Firma gehörende Angaben eintragen, z. B. „Amtsgericht Stuttgart“ und „HRB 12345“. Das Plugin prüft nicht die rechtliche Vollständigkeit. Bei hinterlegtem Briefbogen auf doppelte Angaben achten. Die untersten 67 PDF-Punkte für die Fußzeile reservieren. Vorschau von Seite 1 und einer Folgeseite prüfen.
-- **Optionen und NK:** PDF-Positionen mit „nicht summiert“ zeigen den rechnerischen Positionswert nach Rabatt. Sie erhöhen weder Nettobetrag noch Steuer; im XML stehen sie als Information, nicht als abrechenbare Zeile. Die Positionsart NK ist immer informativ. Für den Prozentsatz auf markierte Leistungen im Dialog „Nebenkosten festlegen“ die Voreinstellung „Nur ausweisen“ verwenden. Ein ausdrücklich gewählter Zuschlag ist kostenwirksam. Alte Belege und bestehende Zuschläge werden nicht umgerechnet.
+- **Bedarf und NK:** Bedarfspositionen haben 0,00 EUR Gesamtpreis. Im Rechnungsdialog Menge 0 belassen oder den tatsächlichen Aufwand erfassen. Einheitlicher NK-Satz auf markierte Leistungen nach Positionsrabatt, 0 % ohne Zuschlag.
 - **Rechte:** Im Verlauf steht das aktuelle sign aus dem Saltcorn-Benutzerkonto, bei fehlendem Kürzel die Benutzernummer. Technische Importangaben sind der Administration vorbehalten. Die Rollen selbst bleiben unverändert. Erfassung darf festschreiben. Siehe separates PDF zur Rechtevergabe.
 - **Abgleich:** Die importierten GC-Positionspläne berücksichtigen auch Rechnungen, deren direkter Vorgänger selbst eine Rechnung ist. Leistungsenden aus einem einzelnen Monatsbereich oder Berichtsjahr werden getrennt vom Rechnungsdatum dargestellt. Die Anzeige ist kein Vollständigkeitsnachweis. Nur den ersten fachlich geprüften offenen Beginn eintragen. Vor Auftrag und innerhalb bereits erkannter Zeiträume liegende Startdaten werden zurückgewiesen. Nicht eindeutig datierte Vorgänge können eine manuelle Prüfung außerhalb der Anwendung erfordern.
 
@@ -45,7 +47,7 @@ Die Zuordnung folgt der Belegkette innerhalb der Firma und prüft Debitor, Quell
 ## Prüfregeln für die Einrichtung
 
 - „Änderungen ab“ wirkt auf die Artikelversion bei Auswahl zum Belegdatum. Alte undatierte Stände dienen als Ausgangsstand. Die aktuelle Firmenfreigabe bleibt erforderlich. Bereits gespeicherte Belegpositionen werden nicht neu bewertet.
-- Freie und artikelgebundene Optionen bleiben in Folgeentwürfen erhalten. Die Rechnung zeigt auch ungewählte Optionen, summiert aber nur berechnete Leistungen. Der Langtext ist von einer manuell gebundenen Textposition unabhängig.
+- Artikel-Langtexte bleiben intern erhalten und erscheinen nur auf Angeboten. Zusätzliche Erläuterungen sind als gebundene Textzeilen separat druckbar.
 - Bei neuen Rechnungen gilt die gemeinsame abweichende Rechnungsanschrift, sonst die Stammanschrift. Lieferanten- bzw. Käuferreferenz und Bestellreferenz nicht mit der Buchungsreferenz einer Zahlung verwechseln.
 - Einzelheiten zur Bedienung stehen im Benutzerhandbuch. Bei Widersprüchen zu historischen Versionshinweisen gilt dieser Abschnitt.
 
@@ -234,7 +236,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.24.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.25.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -256,7 +258,7 @@ Je Firma in Saltcorn unter Dateien den Ordner Briefpapier anlegen und ein leeres
 Unter Auftragsverwaltung → Einrichtung → Firmen die Firma wählen, Bearbeiten öffnen, „PDF-Vorlage“ und die Datei auswählen. Eine Kopie bleibt beim Mandanten. Bei Änderungen die Datei neu auswählen. „Briefpapier prüfen“ zeigt die Vorlage. Vor Festschreibung zusätzlich einen ein- und mehrseitigen Entwurf mit Anschrift, Kopf, Fuß und Bankdaten kontrollieren. Die Textpositionen sind fest. „Standard aus Profil“ benötigt keine Vorlage. Das mitgelieferte GEU-PDF ist nur für die passende Firma bestimmt. PDF-Briefpapier gilt für Angebote, Aufträge und Rechnungen. Mahnungen und Stornos verwenden das separate Standardformular.
 
 1. Im Entwurf „Kopf bearbeiten“ öffnen. Projektnummer, Bearbeiter mit Durchwahl, Leistungszeitraum, Anrede, Einleitung, Empfänger, Datum, Zahlungsziel und Hinweis festlegen. Die Auswahl eines Kontakts mit Briefanrede übernimmt dessen Anredetext beim Speichern, nicht dessen Personennummer. Die Firma bleibt Debitor.
-2. Bei Bedarf eine Druckposition wie 2.1.1 zusätzlich zur Reihenfolge angeben. Bei Artikeln und freien Positionen „Nebenkosten anwenden“ wählen. Der Artikelwert ist ein veränderbarer Vorschlag. Sobald mindestens eine Position markiert ist, den Prozentsatz unter „Nebenkosten festlegen“ bestätigen. 0 % bedeutet ausdrücklichen Verzicht. Bei Übernahme eines Angebots den Satz im Auftrag neu bestätigen. Rechnungen übernehmen den Auftragssatz.
+2. Nummern werden automatisch vergeben. Neue Leistungen erhalten in Folgebelegen eine neue Nummer hinter den bisherigen. Bei jeder Leistung NK mit Ja oder Nein kennzeichnen. Unter „Nebenkosten festlegen“ den einheitlichen Satz eintragen.
 3. Basis sind die rabattierten Nettowerte der markierten Positionen, getrennt nach USt-Satz. Beispiel: 7 % auf 11.500,00 EUR ergeben 805,00 EUR netto. 900,00 EUR unmarkierte Druckkosten bleiben außen vor. Insgesamt 13.205,00 EUR netto, bei 19 % USt 15.713,95 EUR brutto. Keine zusätzliche manuelle NK-Zeile anlegen.
 4. In der PDF-Vorschau Anschrift, Referenzen, Preise, Steuergruppen, Endbetrag und Zahlungsdaten prüfen. Lange Listen erhalten Folgeseiten mit Spaltenüberschriften und Seitenzahlen. Bereits festgeschriebene Dokumente bleiben unverändert.
 
