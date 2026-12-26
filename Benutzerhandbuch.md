@@ -1,6 +1,6 @@
 # Auftragsverwaltung | Benutzerhandbuch
 
-orderDesk 0.27.1 · Stand 26.12.2026 · Für Sachbearbeitung und Buchhaltung
+orderDesk 0.28.0 · Stand 26.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 **Wo fange ich an?** Für einen neuen Vorgang öffnen Sie die Debitorenakte. Gibt es bereits ein Angebot oder einen Auftrag, öffnen Sie stattdessen diesen Beleg und erzeugen daraus den Folgebeleg. So bleibt die Kette nachvollziehbar und eine Leistung wird nicht versehentlich doppelt berechnet.
 
@@ -18,6 +18,28 @@ orderDesk 0.27.1 · Stand 26.12.2026 · Für Sachbearbeitung und Buchhaltung
 3. **Langtext:** Der Artikel-Langtext bleibt der Position zugeordnet. Nur das Angebot druckt ihn. Für zusätzliche Hinweise „Text …“ an der Leistung verwenden. Neue Notizen sind intern. „Mitdrucken“ gibt den Text aus, „Nur intern“ blendet ihn wieder aus.
 4. **Nummern:** Leistungen und Bedarfspositionen erhalten automatisch eine Nummer. Überschriften und Texte brauchen keine. In Folgebelegen bleiben die Nummern bestehen. Eine Teilrechnung darf etwa Position 1 und 3 enthalten.
 5. **Bedarf:** Im Angebot die Positionsart „Bedarfsposition“ wählen. Menge und Einzelpreis sind sichtbar, der Gesamtpreis ist 0,00 EUR. Im Auftragsentwurf die Position verbindlich übernehmen oder als Bedarf belassen.
+
+## Mischauftrag: Erstleistung, Überprüfung und Bedarf
+
+Erfassen Sie die Leistungen im selben Angebot. „Intervall“ und „Zeitraum“ gelten nur für die jeweilige Position. Der erste Termin ist der Beginn der ersten abzurechnenden Periode. Ohne Datum beginnt sie am Auftragsdatum.
+
+| Position | Intervall | Erster Termin | Abrechnung |
+|---|---|---|---|
+| Erstaufnahme | 0 | leer | Einmalig |
+| Überprüfung | 3 Monate | 01.04.2027 | Ab April je Quartal |
+| Jahresbericht | 12 Monate | 01.01.2028 | Je Jahr |
+| Zusätzliche Beratung | 0 | leer | Als Bedarf, nur bei Abruf |
+
+1. **Angebot erstellen:** Menge und Preis je Intervall angeben, nicht für die gesamte Vertragslaufzeit. Die Summe umfasst die einmaligen Leistungen und je einen Ansatz der verbindlichen Turnusleistungen. Sie ist kein Jahresgesamtpreis.
+2. **Auftrag aus Angebot erstellen:** Die Angebotsmenge bleibt zunächst unverändert. Im Auftragsentwurf wird eine normale Leistung mit „Als Bedarf“ zur Bedarfsposition. Unter „Ändern“ lässt sich jetzt ihre Menge anpassen. „Übernehmen“ stellt bei einer ursprünglich verbindlichen Leistung die Angebotsmenge wieder her. Einheiten aus dem Artikel oder Vorgänger sind nicht editierbar.
+3. **Auftrag festschreiben:** Bei verbindlichen Turnuspositionen startet die Terminplanung. Prüfen Sie vorher, ob ein im Angebot genannter erster Termin noch passt. Bei Bedarf entsteht kein automatischer Vorschlag.
+4. **Abrechnen:** Über „Einmalige Leistungen und Bedarf abrechnen“ die Erstleistung und tatsächlich abgerufene Mengen abrechnen. Die wiederkehrenden Leistungen erscheinen unter „Rechnungsvorschläge“. Verschiedene Intervalle werden nacheinander angeboten. Einen vorhandenen Entwurf zuerst festschreiben oder verwerfen. Nur die abgerechneten Intervalle rücken weiter.
+5. **Übernommene Angebote:** Eine eindeutige Regel aus einem verknüpften Importauftrag erscheint an der passenden Angebotsposition. „Turnus nicht belegt“ bedeutet, dass keine eindeutige Zuordnung vorliegt. Bei offenen Importangeboten ohne Folgeauftrag über „Turnus festlegen“ ergänzen oder bei der Auftragserstellung prüfen. Die Vorgabe gilt nur für den Folgeauftrag. Historische Texte, Preise und Summen bleiben erhalten.
+
+## Gebundene Texte und Freitext
+
+- **„Text …“ an der Position:** Der Hinweis steht innerhalb der Leistung vor der Trennlinie. Er wird mit der Leistung verschoben und entfernt. Standard ist „Nur intern“. „Mitdrucken“ übernimmt den Hinweis in die Ausgabe.
+- **„Freitext“ im Entwurf:** Bei „Einfügen nach“ den Anfang oder die vorhergehende Position auswählen. Der Absatz hat keine Positionsnummer und keinen Preis. Er lässt sich separat verschieben, bearbeiten und löschen. Standard ist „Mitdrucken“, für interne Hinweise „Nein, nur intern“ wählen.
 
 ## Druckhintergrund und Altbelege
 
@@ -157,9 +179,9 @@ Wenn die Überarbeitung bereits vor Version 0.20.2 begonnen wurde, prüfen Sie �
 
 ### Wiederkehrende Leistung
 
-1. Im offenen, noch nicht regulär abgerechneten Auftrag „Regelauftrag einrichten“ wählen. Bei übernommenen Aufträgen zuerst frühere Rechnungen prüfen.
-2. Als erste Abrechnung den Beginn der ersten **noch nicht berechneten** Periode wählen. Beispiel: 01.01.2027, alle 1 Monate. Für ein Quartal 3 Monate, für ein Jahr 12 Monate wählen. Der Preis gilt für die volle Periode.
-3. Den letzten zulässigen Abrechnungstermin bei unbefristeter Laufzeit frei lassen. „Aktivieren“ wählen.
+1. Den Turnus im Angebot oder Auftragsentwurf je Leistung einstellen. Bei einem bereits offenen Auftrag ohne Positionsplan und ohne reguläre Abrechnung „Regelauftrag einrichten · je Position“ wählen.
+2. Pro Leistung den ersten noch nicht berechneten Zeitraum angeben. Beispiel: 01.01.2027, Intervall 1, Zeitraum Monate. Einmalige Leistungen auf 0 lassen.
+3. Bei einem bereits festgeschriebenen Auftrag „Aktivieren“ wählen. Bei übernommenen Aufträgen frühere Rechnungen vorab abgleichen.
 4. Unter **Rechnungsvorschläge → Fällige Vorschläge und Übergangsentwürfe** den Vorschlag für 01.01.2027 bis 31.01.2027 prüfen. „Entwurf erstellen“ oder bei vorhandenem Entwurf „Entwurf öffnen“ wählen.
 5. Die Periode folgt dem Turnus. Sie wird nicht frei überschrieben. Nach dem Festschreiben rückt die nächste Periode nach. Vorschläge werden nicht automatisch versandt.
 

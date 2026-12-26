@@ -1,12 +1,14 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.27.1** · Testversion vom 26.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.28.0** · Testversion vom 26.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
-## Update 0.27.1: Installation und Abgleich
+## Update 0.28.0: Installation und Abgleich
 
-Vor dem Wechsel auf 0.27.1 Datenbank und Plugin sichern. Den Pluginordner vollständig ersetzen, Saltcorn neu starten und /orderdesk/status prüfen. Ein Reset oder Neuimport ist nicht erforderlich.
+Die Einrichtung ergänzt an den Positionen takt, takteinheit und abtag. Beim Update werden eindeutige Zuordnungen zwischen importiertem Angebot und Auftragsregel innerhalb derselben Firma und desselben Debitors als Zusatzangabe ergänzt. Kein Neuimport und kein Reset. Die Vorschlagsliste verwendet die jeweils nächste fällige Positionsgruppe. Bereits aktivierte Altserien laufen nach ihrer bisherigen Regel weiter. Der zusätzliche PDF-Regressionstest im Quellpaket benötigt pdftotext, nicht die Plugin-Installation.
 
-- **Festschreibung:** Der Entwurf zeigt fehlende oder ungültige Kopfdaten einzeln an. Bei fehlendem Empfänger den Belegkopf korrigieren, nicht das Firmenprofil. Eine fehlende PDF-Vorlage hat eine eigene Meldung. Der Wechsel von 0.27.0 erfordert keine Änderung am Datenbankschema.
+Vor dem Wechsel auf 0.28.0 Datenbank und Plugin sichern. Den Pluginordner vollständig ersetzen, Saltcorn neu starten und /orderdesk/status prüfen. Ein Reset oder Neuimport ist nicht erforderlich.
+
+- **Festschreibung:** Der Entwurf zeigt fehlende oder ungültige Kopfdaten einzeln an. Bei fehlendem Empfänger den Belegkopf korrigieren, nicht das Firmenprofil. Eine fehlende PDF-Vorlage hat eine eigene Meldung. Die neue Prüfung verlangt keine Änderung an Saltcorn selbst.
 - **Import:** In Altbelegen bleiben Nummer, Datum, Anschrift, Positionen, Preise, Summen und Rohdaten erhalten. Auch fehlende Positionsnummern bleiben in der Importansicht leer. Der Kontrollausdruck ist kein Original-PDF. Jahreskennungen mit laufender Nummer wie 2008-17 werden als Projekt übernommen, ebenso EU26-012. 0157-21 ergibt die Facility [0157]. Bei bestehenden Importen wird die aus der Jahreszahl automatisch erzeugte Facility [2008] entfernt. Abweichende vorhandene Zuordnungen bleiben erhalten.
 - **Debitoren:** Fehlende Zuordnungen zum gemeinsamen Stamm werden bei der Einrichtung, nach dem Import und bei neuen Ausstellern ergänzt. Das gesperrte Archiv-Sammelkonto wird nicht verteilt. Belege und Zahlungen bleiben beim ursprünglichen Aussteller.
 - **Druck:** Beim Update den bisherigen Pluginordner ersetzen, nicht überkopieren. Die eingebauten Grafiken und der mitgelieferte Briefbogen entfallen. Bisheriges „Standard“ entspricht „Blanko“. Bei den alten Varianten „Post“ oder „GEU“ vor der nächsten PDF-Ausgabe unter Einrichtung → Firmen → Bearbeiten neu wählen. Bei bestehenden PDF-Zuordnungen muss die Datei in Dateien → orderdesk/ verfügbar sein. Einträge mit „Neu auswählen“ vor dem Druck prüfen. Keine Änderung an gespeicherten Belegdateien.
@@ -106,7 +108,7 @@ Unter „Einrichtung“ bei der gewünschten Firma „Öffnen“ wählen. Unter 
 
 ### Positionen und Druckfreigabe
 
-Im Entwurf verschieben ↑ und ↓ eine Überschrift oder eine Leistung mit ihren Texten um eine Stelle. Manuell vorgegebene Drucknummern bleiben erhalten. Direkt bei der Leistung „Textposition“ wählen. Neue Texte sind im Dialog auf „Nein, nur intern“ voreingestellt. „Ja, mitdrucken“ gibt sie unter der Leistung aus. „Nur intern“ und „Mitdrucken“ wechseln die Ausgabe später. Unter „Ändern“ kann ein Text einer anderen Leistung desselben Belegs zugeordnet werden. Beim Entfernen der Leistung werden ihre Texte mit entfernt. Bei Teilabrechnung gehen die gebundenen Texte nur mit tatsächlich gewählten Leistungen weiter. Die Druckwahl bleibt erhalten. Interne Texte werden nicht in PDF oder Rechnungs-XML ausgegeben. Bisherige Texte bleiben sichtbar, auch wenn keine eindeutige vorangehende Leistung vorhanden ist.
+Im Entwurf verschieben ↑ und ↓ eine Überschrift oder eine Leistung mit ihren Texten um eine Stelle. Manuell vorgegebene Drucknummern bleiben erhalten. Direkt bei der Leistung „Text …“ wählen. Neue Texte sind im Dialog auf „Nein, nur intern“ voreingestellt. „Ja, mitdrucken“ gibt sie unter der Leistung aus. „Nur intern“ und „Mitdrucken“ wechseln die Ausgabe später. Für unabhängige Absätze „Freitext“ wählen. Beim Entfernen der Leistung werden ihre Texte mit entfernt. Bei Teilabrechnung gehen die gebundenen Texte nur mit tatsächlich gewählten Leistungen weiter. Die Druckwahl bleibt erhalten. Interne Texte werden nicht in PDF oder Rechnungs-XML ausgegeben. Bisherige Texte bleiben sichtbar, auch wenn keine eindeutige vorangehende Leistung vorhanden ist.
 
 ## Update 0.18.0: Überschriften, Texte und Gutschriften
 
@@ -241,7 +243,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.27.1.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.28.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -328,10 +330,32 @@ Unter Einrichtung → Personen werden Saltcorn-Benutzer mit Anzeigevorname, Anze
 3. Auf die Firma klicken. In der Firmenakte stehen Rechnungsanschrift, Kontaktdaten, Zahlungsziel, Mahnsperre und Beleggeschichte. Über „Ansprechpartner hinzufügen“ beliebig viele Personen anlegen. Anrede (Herr/Frau), Titel und vollständige Briefanrede werden getrennt gepflegt. Position bezeichnet die berufliche Stellung, Funktion die Zuständigkeit, z. B. Rechnungseingang. Die IT-Hau-Personennummer dient nur der Recherche, nicht der Buchung.
 4. Aufträge und Rechnungen aus der Firmenakte erstellen. Der Beleg gehört der Firma und benötigt keinen Ansprechpartner. Das Layout bestehender Dokumente bleibt unverändert.
 
+## Mischauftrag: Erstleistung, Überprüfung und Bedarf
+
+Erfassen Sie die Leistungen im selben Angebot. „Intervall“ und „Zeitraum“ gelten nur für die jeweilige Position. Der erste Termin ist der Beginn der ersten abzurechnenden Periode. Ohne Datum beginnt sie am Auftragsdatum.
+
+| Position | Intervall | Erster Termin | Abrechnung |
+|---|---|---|---|
+| Erstaufnahme | 0 | leer | Einmalig |
+| Überprüfung | 3 Monate | 01.04.2027 | Ab April je Quartal |
+| Jahresbericht | 12 Monate | 01.01.2028 | Je Jahr |
+| Zusätzliche Beratung | 0 | leer | Als Bedarf, nur bei Abruf |
+
+1. **Angebot erstellen:** Menge und Preis je Intervall angeben, nicht für die gesamte Vertragslaufzeit. Die Summe umfasst die einmaligen Leistungen und je einen Ansatz der verbindlichen Turnusleistungen. Sie ist kein Jahresgesamtpreis.
+2. **Auftrag aus Angebot erstellen:** Die Angebotsmenge bleibt zunächst unverändert. Im Auftragsentwurf wird eine normale Leistung mit „Als Bedarf“ zur Bedarfsposition. Unter „Ändern“ lässt sich jetzt ihre Menge anpassen. „Übernehmen“ stellt bei einer ursprünglich verbindlichen Leistung die Angebotsmenge wieder her. Einheiten aus dem Artikel oder Vorgänger sind nicht editierbar.
+3. **Auftrag festschreiben:** Bei verbindlichen Turnuspositionen startet die Terminplanung. Prüfen Sie vorher, ob ein im Angebot genannter erster Termin noch passt. Bei Bedarf entsteht kein automatischer Vorschlag.
+4. **Abrechnen:** Über „Einmalige Leistungen und Bedarf abrechnen“ die Erstleistung und tatsächlich abgerufene Mengen abrechnen. Die wiederkehrenden Leistungen erscheinen unter „Rechnungsvorschläge“. Verschiedene Intervalle werden nacheinander angeboten. Einen vorhandenen Entwurf zuerst festschreiben oder verwerfen. Nur die abgerechneten Intervalle rücken weiter.
+5. **Übernommene Angebote:** Eine eindeutige Regel aus einem verknüpften Importauftrag erscheint an der passenden Angebotsposition. „Turnus nicht belegt“ bedeutet, dass keine eindeutige Zuordnung vorliegt. Bei offenen Importangeboten ohne Folgeauftrag über „Turnus festlegen“ ergänzen oder bei der Auftragserstellung prüfen. Die Vorgabe gilt nur für den Folgeauftrag. Historische Texte, Preise und Summen bleiben erhalten.
+
+## Gebundene Texte und Freitext
+
+- **„Text …“ an der Position:** Der Hinweis steht innerhalb der Leistung vor der Trennlinie. Er wird mit der Leistung verschoben und entfernt. Standard ist „Nur intern“. „Mitdrucken“ übernimmt den Hinweis in die Ausgabe.
+- **„Freitext“ im Entwurf:** Bei „Einfügen nach“ den Anfang oder die vorhergehende Position auswählen. Der Absatz hat keine Positionsnummer und keinen Preis. Er lässt sich separat verschieben, bearbeiten und löschen. Standard ist „Mitdrucken“, für interne Hinweise „Nein, nur intern“ wählen.
+
 ## Regelaufträge und Rechnungsvorschläge
 
-1. Gewünschten Auftrag wie bisher mit Preis und Positionen für **eine vollständige Periode** festschreiben. Unter Aufträge den offenen Auftrag aufrufen und „Regelauftrag einrichten“ wählen. Ohne diese Auswahl bleibt er einmalig.
-2. Ersten Abrechnungstag, Intervall und Einheit angeben. Beispiele: 2 Wochen, 1 Monat, 3 Monate, 6 Monate oder 12 Monate. Optional letzten zulässigen Abrechnungsbeginn eintragen. Die Abrechnung erfolgt im Voraus; keine anteilige Kürzung am Enddatum. Ein Start am 31. verwendet im Februar den letzten möglichen Tag, im März wieder den 31.
+1. Turnus und Preis pro Periode im Entwurf je Leistung erfassen. Für einen offenen Auftrag ohne Regel und bisherige reguläre Abrechnung steht „Regelauftrag einrichten · je Position“ zur Verfügung.
+2. Einen ersten offenen Termin je wiederkehrender Position wählen. Der Monatsbeginn bleibt am Ausgangsdatum verankert: Vom 31.01. geht es zum letzten Februartag und dann wieder zum 31.03.
 3. „Rechnungsvorschläge“ zeigt je Auftrag die zusammengefassten fälligen Intervalle mit Debitor, Leistung und Betrag. Datum ist der aktuelle Tag in Europe/Berlin. Geplante, pausierte und bereits in Bearbeitung befindliche Termine stehen getrennt. Ohne Debitorennummer zuerst das Konto ergänzen.
 4. „Entwurf erstellen“ übernimmt die Positionen, den Zeitraum und die aktuelle Rechnungsanschrift. Vorschau prüfen, dann festschreiben. Erst jetzt wird die nächste Periode freigegeben. Rückstände werden in einem Vorschlag gebündelt. Es gibt keine automatische Festschreibung und keinen Versand.
 5. Nach dem Verwerfen wird ab dem unveränderten Beginn neu gerechnet. Ein Storno einer bereits ausgestellten Serienrechnung dreht die Serie nicht zurück. Eine erforderliche Ersatzrechnung separat mit Bezug erstellen. Pausieren verschiebt keine Daten; beim Fortsetzen werden offene Termine nachgeholt. Beenden ist endgültig. Bei geänderten Preisen oder Rhythmus die alte Serie beenden und einen neuen Auftrag mit eindeutigem Anschlussdatum erstellen.
