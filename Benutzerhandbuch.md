@@ -1,12 +1,12 @@
 # Auftragsverwaltung | Benutzerhandbuch
 
-orderDesk 0.25.0 · Stand 26.12.2026 · Für Sachbearbeitung und Buchhaltung
+orderDesk 0.27.0 · Stand 26.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 **Wo fange ich an?** Für einen neuen Vorgang öffnen Sie die Debitorenakte. Gibt es bereits ein Angebot oder einen Auftrag, öffnen Sie stattdessen diesen Beleg und erzeugen daraus den Folgebeleg. So bleibt die Kette nachvollziehbar und eine Leistung wird nicht versehentlich doppelt berechnet.
 
 ## Debitoren, Ansprechpartner und Rechnungsadresse
 
-1. **Debitoren:** Suchen Sie nach Firmenname, Kundennummer oder Debitorennummer. Öffnen Sie die Akte beim richtigen Firmenkürzel. Die Beleggeschichte zeigt nur Belege des dort gewählten Ausstellers. In der gemeinsamen Übersicht bleiben die Zähler firmenübergreifend.
+1. **Debitoren:** Suchen Sie nach Firmenname, Kundennummer oder Debitorennummer. Jeder Debitor hat eine gemeinsame Akte. Die Beleggeschichte nennt je Dokument den Aussteller und zeigt nur freigegebene Firmen. Unter „Beleg anlegen“ wählen Sie den gewünschten Aussteller über die Schaltfläche mit Firmenkürzel.
 2. **Debitor bearbeiten:** Bei Firmen genügt der Firmenname. Anrede, Titel, Vorname und Nachname sind nur bei Privatkunden sichtbar. Für Firmen erfassen Sie die Personen unter „Ansprechpartner“. Eine dort gepflegte Briefanrede lässt sich im Beleg übernehmen.
 3. **Rechnungsanschrift:** Standard ist die Stammanschrift. Wählen Sie „Abweichende Rechnungsanschrift“ z. B. für eine zentrale Buchhaltung. Geben Sie Straße, PLZ, Ort und Land an. Ein leerer Rechnungsname übernimmt beim Speichern den Stammnamen. Zur Rückkehr zur normalen Anschrift „Stammanschrift“ wählen und speichern.
 4. **Kontrolle:** Diese Adressen gehören zum gemeinsamen Debitor. Angebot und Auftrag verwenden die Stammanschrift, neue Rechnungen einschließlich Serienentwürfen die Rechnungsanschrift. Prüfen Sie schon vorhandene Entwürfe separat. Bei elektronischen Rechnungen müssen Druckanschrift und strukturierte Adresse übereinstimmen.
@@ -19,11 +19,17 @@ orderDesk 0.25.0 · Stand 26.12.2026 · Für Sachbearbeitung und Buchhaltung
 4. **Nummern:** Leistungen und Bedarfspositionen erhalten automatisch eine Nummer. Überschriften und Texte brauchen keine. In Folgebelegen bleiben die Nummern bestehen. Eine Teilrechnung darf etwa Position 1 und 3 enthalten.
 5. **Bedarf:** Im Angebot die Positionsart „Bedarfsposition“ wählen. Menge und Einzelpreis sind sichtbar, der Gesamtpreis ist 0,00 EUR. Im Auftragsentwurf die Position verbindlich übernehmen oder als Bedarf belassen.
 
+## Druckhintergrund und Altbelege
+
+1. Unter „Einrichtung → Firmen“ als Administrator den Aussteller öffnen und „Bearbeiten“ wählen. „Druckhintergrund“ erlaubt nur „Blanko (ohne Hintergrund)“ oder eine PDF aus „Dateien → orderdesk/“. Bei „Neu auswählen“ die bisherige Einstellung ersetzen. Für GC beispielsweise gc_bg_briefbogen.pdf auswählen.
+2. Speichern. Bei PDF „Druckhintergrund prüfen“ öffnen. Anschließend einen Entwurf in der Vorschau kontrollieren. Bei Blanko entfallen Logo und Hintergrundgrafik, nicht die Absenderangaben. Wird die PDF ausgetauscht, gilt die aktuelle Datei für die nächste Festschreibung. Bei fehlender oder ungeeigneter Vorlage die Datei wiederherstellen oder eine andere Einstellung speichern. Bereits festgeschriebene PDFs bleiben unverändert.
+3. Importierte Belege behalten ihre historischen Angaben. „Import-Dokument als PDF“ liefert einen Kontrollauszug, keine Neuausstellung mit aktuellem Briefpapier.
+
 ## Vom Angebot zur Rechnung
 
 1. Im offenen Angebot „Auftrag aus Angebot erstellen“ wählen. Die ausstellende Firma bleibt fest. Im Auftragsentwurf unter „Kopf bearbeiten“ Einleitung oder Hinweis ändern. Um einen Text zu entfernen, das Feld vollständig leeren und speichern. Die beiden Firmentexte lassen sich für diesen Beleg ebenfalls leeren. Der Ursprungsbeleg bleibt erhalten.
 2. Nach Festschreibung „Rechnung erstellen“ öffnen. Bei Bedarf steht die Menge auf 0. So entfällt die Zeile in dieser Rechnung. Bei tatsächlichem Aufwand etwa 1,5 Stunden eintragen. Bei 100,00 EUR je Stunde ergeben sich 150,00 EUR netto vor Rabatt und NK.
-3. Rabatt je Leistung in % erfassen und NK mit Ja oder Nein festlegen. Der gemeinsame Satz steht unter „Nebenkosten festlegen“. Bei 375,00 EUR und 10 % Rabatt verbleiben 337,50 EUR. Bei 5 % NK kommen 16,88 EUR unter der Netto-Honorarsumme hinzu. Ohne Nebenkosten 0 % wählen.
+3. Rabatt je Leistung in % erfassen und NK mit Ja oder Nein festlegen. Der gemeinsame Satz steht unter „Nebenkosten festlegen“. Bei 375,00 EUR und 10 % Rabatt verbleiben 337,50 EUR. Die Zeile „Nebenkosten 5 % aus 337,50 EUR“ weist 16,88 EUR unter der Netto-Honorarsumme aus. Ohne Nebenkosten 0 % wählen.
 4. Vor der Freigabe beide Seiten der PDF-Vorschau prüfen. Eine Fortsetzung ist keine weitere Leistung. Bei falschen Registerdaten oder Ansprechpartnern die Administration informieren. Im Verlauf kennzeichnet das Kürzel aus dem Benutzerkonto die bearbeitende Person.
 
 ## Rechnungsdatum und Festschreibung
@@ -65,7 +71,7 @@ Nur noch laufende Positionen markieren und je Auswahl den ersten offenen Periode
 - **Mahnen:** Unter „Offene Posten“ eine offene oder teilbezahlte Importrechnung öffnen. In „Mahnwesen freigeben“ ursprüngliche Fälligkeit, Empfänger, Rest, letzte Mahnstufe und gegebenenfalls letzte Frist mit dem Original abgleichen. Stufe 0 bedeutet kein Schreiben, 1 Zahlungserinnerung, 2 erste Mahnung, 3 zweite Mahnung, 4 letzte Mahnung. Erst nach Freigabe greift das normale Mahnwesen mit Sperren und Fristen. Der Versand bleibt manuell.
 - **Wiederholungen:** Unter „Aufträge → Import: Intervalle prüfen“ den Auftrag öffnen. Vergleichen Sie die Regel je Artikel mit der letzten verknüpften Rechnung und allen späteren Rechnungen. Die Faktura-Angabe ist kein Beweis für einen laufenden Vertrag. Drei Einheiten je Quartal und zwölf Einheiten je Jahresrechnung können dieselbe Leistung betreffen. Bei Abweichungen nicht ungeprüft aktivieren.
 - **Freigabe:** „Positionsplan prüfen“ öffnen, nur laufende Positionen markieren und je Position den ersten noch offenen Periodenbeginn wählen. Alle gewünschten Positionen zusammen bestätigen. Gesperrte oder beendete Leistungen nicht erneut abrechnen. „Rechnungsvorschläge“ zeigt jeweils die nächste Gruppe mit gleichem Beginn und Turnus. Erst das Festschreiben schaltet zur nächsten Gruppe weiter. Die Serie kann pausiert oder beendet werden.
-- **Zuordnung:** Aus dem Matchcode 0157-21 wird die Facility-Nr. [0157], aus EU26-012 die Projektnummer EU26-012. Der ursprüngliche Betreff bleibt erhalten.
+- **Zuordnung:** Die frühere Kennung 2008-17 bleibt als vollständige Projektnummer erhalten, auch auf späteren Rechnungen. Aus dem Matchcode 0157-21 wird die Facility-Nr. [0157], aus EU26-012 die Projektnummer EU26-012. Der ursprüngliche Betreff bleibt erhalten.
 
 ## Debitorenliste lesen
 

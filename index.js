@@ -256,9 +256,9 @@ const routes = [
   route("papier", "get", async (s, r) => {
     check(r === "Admin", "Nur Administration");
     const p = await profile(s);
-    if (p.briefkopf === "GEU") return require("./lib/ressourcen").geu();
-    check(p.papier, "Kein Briefpapier");
-    return Buffer.from(p.papier, "base64");
+    const bg = await require("./lib/papier").laden(p);
+    check(bg, "Blanko: kein Druckhintergrund hinterlegt");
+    return bg.bytes;
   }),
   route("aktion", "post", (s, r, req) => flow(s, req.user, req.body)),
   route("dokument", "get", async (s, r, req) => {
