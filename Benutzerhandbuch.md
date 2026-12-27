@@ -1,6 +1,6 @@
 # Auftragsverwaltung | Benutzerhandbuch
 
-orderDesk 0.28.2 · Stand 26.12.2026 · Für Sachbearbeitung und Buchhaltung
+orderDesk 0.29.0 · Stand 27.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 **Wo fange ich an?** Für einen neuen Vorgang öffnen Sie die Debitorenakte. Gibt es bereits ein Angebot oder einen Auftrag, öffnen Sie stattdessen diesen Beleg und erzeugen daraus den Folgebeleg. So bleibt die Kette nachvollziehbar und eine Leistung wird nicht versehentlich doppelt berechnet.
 
@@ -10,6 +10,17 @@ orderDesk 0.28.2 · Stand 26.12.2026 · Für Sachbearbeitung und Buchhaltung
 2. **Debitor bearbeiten:** Bei Firmen genügt der Firmenname. Anrede, Titel, Vorname und Nachname sind nur bei Privatkunden sichtbar. Für Firmen erfassen Sie die Personen unter „Ansprechpartner“. Eine dort gepflegte Briefanrede lässt sich im Beleg übernehmen.
 3. **Rechnungsanschrift:** Standard ist die Stammanschrift. Wählen Sie „Abweichende Rechnungsanschrift“ z. B. für eine zentrale Buchhaltung. Geben Sie Straße, PLZ, Ort und Land an. Ein leerer Rechnungsname übernimmt beim Speichern den Stammnamen. Zur Rückkehr zur normalen Anschrift „Stammanschrift“ wählen und speichern.
 4. **Kontrolle:** Diese Adressen gehören zum gemeinsamen Debitor. Angebot und Auftrag verwenden die Stammanschrift, neue Rechnungen einschließlich Serienentwürfen die Rechnungsanschrift. Prüfen Sie schon vorhandene Entwürfe separat. Bei elektronischen Rechnungen müssen Druckanschrift und strukturierte Adresse übereinstimmen.
+
+### Nummern, Kommunikation und Anrede
+
+- **Kunden- und Personennummer:** orderDesk vergibt beim Speichern die nächste freie Nummer in einer gemeinsamen Folge. Beispiel: Firma 905447, Ansprechpartner 905448, nächster Debitor 905449. Die separate Buchhaltungsnummer der ersten Firma lautet 15447. Die Nummern sind nicht frei einzugeben.
+- **E-Mail:** Tragen Sie am Debitor die Kommunikations-E-Mail für Angebote und die Rechnungs-E-Mail für Rechnungen ein. Fehlt die Rechnungs-E-Mail, nutzt die Rechnung die Kommunikationsadresse. Die Eingabe löst keinen Versand aus.
+- **Person:** Wählen Sie Anrede und Titel und prüfen Sie den Vorschlag unter „Briefanrede“. Mit „Eigene Briefanrede“ können Sie abweichen. Telefon und Mobilnummer gehören zur Person, zum Beispiel +49 7121 12345-0. Bei einem Eingabefehler korrigieren Sie das genannte Feld.
+- **Beleg:** „Für neue Dokumente vorauswählen“ legt bei diesem Aussteller eine Person als Vorschlag fest. Beim Anlegen können Sie eine andere Person oder „Keine persönliche Anrede“ wählen. Im Entwurf ist die Auswahl auch unter „Kopf bearbeiten“ möglich. Spätere Änderungen der Person verändern den gespeicherten Belegtext nicht.
+
+### Rabatt/Zuschlag
+
+Geben Sie den Prozentsatz ohne Prozentzeichen ein. Bei 100,00 EUR Netto-Einzelpreis ergeben -10 einen Preis von 90,00 EUR, +10 oder 10 einen Preis von 110,00 EUR. Mit 0 bleibt der Preis unverändert. Die Menge wird mit dem angepassten Preis multipliziert. Für markierte Leistungen berechnen sich die Nebenkosten aus diesem Positionswert vor Umsatzsteuer.
 
 ## Artikel und Optionen im Angebot
 
@@ -51,7 +62,7 @@ Erfassen Sie die Leistungen im selben Angebot. „Intervall“ und „Zeitraum�
 
 1. Im offenen Angebot „Auftrag aus Angebot erstellen“ wählen. Die ausstellende Firma bleibt fest. Im Auftragsentwurf unter „Kopf bearbeiten“ Einleitung oder Hinweis ändern. Um einen Text zu entfernen, das Feld vollständig leeren und speichern. Die beiden Firmentexte lassen sich für diesen Beleg ebenfalls leeren. Der Ursprungsbeleg bleibt erhalten.
 2. Nach Festschreibung „Rechnung erstellen“ öffnen. Bei Bedarf steht die Menge auf 0. So entfällt die Zeile in dieser Rechnung. Bei tatsächlichem Aufwand etwa 1,5 Stunden eintragen. Bei 100,00 EUR je Stunde ergeben sich 150,00 EUR netto vor Rabatt und NK.
-3. Rabatt je Leistung in % erfassen und NK mit Ja oder Nein festlegen. Der gemeinsame Satz steht unter „Nebenkosten festlegen“. Bei 375,00 EUR und 10 % Rabatt verbleiben 337,50 EUR. Die Zeile „Nebenkosten 5 % aus 337,50 EUR“ weist 16,88 EUR unter der Netto-Honorarsumme aus. Ohne Nebenkosten 0 % wählen.
+3. Rabatt/Zuschlag je Leistung in % erfassen und NK mit Ja oder Nein festlegen. Der gemeinsame Satz steht unter „Nebenkosten festlegen“. Bei 375,00 EUR und Eingabe -10 für 10 % Rabatt verbleiben 337,50 EUR. Die Zeile „Nebenkosten 5 % aus 337,50 EUR“ weist 16,88 EUR unter der Netto-Honorarsumme aus. Ohne Nebenkosten 0 % wählen.
 4. Vor der Freigabe beide Seiten der PDF-Vorschau prüfen. Eine Fortsetzung ist keine weitere Leistung. Bei falschen Registerdaten oder Ansprechpartnern die Administration informieren. Im Verlauf kennzeichnet das Kürzel aus dem Benutzerkonto die bearbeitende Person.
 
 ## Wenn sich ein Entwurf nicht festschreiben lässt

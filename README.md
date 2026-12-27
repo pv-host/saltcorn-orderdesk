@@ -1,14 +1,20 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.28.2** · Testversion vom 26.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.29.0** · Testversion vom 27.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
-## Update 0.28.2: Installation und Abgleich
+## Update 0.29.0: Installation und Abgleich
 
-Die Debitorenakte zeigt den offenen Bruttobetrag je freigegebenem Aussteller nach denselben Kriterien wie die OP-Liste. Die Beleggeschichte lässt sich nach Mandant, Dokumententyp und Status eingrenzen. Das Suchfeld bleibt beim Laden fokussiert. Direkt dahinter steht die Statusauswahl. Bei einer Änderung wird das GET-Formular sofort mit dem vorhandenen Suchtext gesendet. Die Filter der Beleggeschichte führen nach jeder Auswahl zurück zu diesem Abschnitt. Suchtext und Status bleiben beim Blättern erhalten. Von 0.28.0 auf 0.28.2 sind keine neuen Datenbankfelder erforderlich.
+Beim Update ergänzt orderDesk die Rechnungs-E-Mail am Debitor und die Felder personkey, altnummer und vorzug bei Ansprechpartnern. Der automatische Abgleich umfasst alle Aussteller. Bei gleicher IT-Hau-ID und gleichem Stamm behalten Firmenkopien dieselbe Personennummer. Bei Konflikten hat der Debitor Vorrang, dann eine bereits zugeordnete Person, sonst die erste nach interner ID. Abweichende bisherige Nummern bleiben in altnummer erhalten. Die importierten Belege werden dadurch nicht umnummeriert.
+
+Die Vergabe erfolgt innerhalb der Schreibtransaktion unter PostgreSQL-Sperre. Sie beginnt bei 900001 bzw. oberhalb der höchsten vorhandenen 90xxxx-Nummer einschließlich Importzuordnungen. Nach 909999 wird die Anlage gestoppt. Keine Nummern direkt in Tabellen eintragen. Nach dem Update einen Debitor, eine Person und einen weiteren Debitor in der Testumgebung anlegen und die Folge kontrollieren.
+
+Bei Rabatt/Zuschlag in der Maske bedeutet -10 einen Abzug und +10 einen Aufschlag von jeweils zehn Prozent auf den Netto-Einzelpreis. Der interne Wert hat aus Gründen der Kompatibilität das umgekehrte Vorzeichen. Bestehende Positionen nicht umrechnen.
+
+Die Debitorenakte zeigt den offenen Bruttobetrag je freigegebenem Aussteller nach denselben Kriterien wie die OP-Liste. Die Beleggeschichte lässt sich nach Mandant, Dokumententyp und Status eingrenzen. Das Suchfeld bleibt beim Laden fokussiert. Direkt dahinter steht die Statusauswahl. Bei einer Änderung wird das GET-Formular sofort mit dem vorhandenen Suchtext gesendet. Die Filter der Beleggeschichte führen nach jeder Auswahl zurück zu diesem Abschnitt. Suchtext und Status bleiben beim Blättern erhalten.
 
 Bei einem Wechsel von Versionen vor 0.28.0 ergänzt die Einrichtung an den Positionen takt, takteinheit und abtag. Beim Update werden eindeutige Zuordnungen zwischen importiertem Angebot und Auftragsregel innerhalb derselben Firma und desselben Debitors als Zusatzangabe ergänzt. Kein Neuimport und kein Reset. Die Vorschlagsliste verwendet die jeweils nächste fällige Positionsgruppe. Bereits aktivierte Altserien laufen nach ihrer bisherigen Regel weiter. Der zusätzliche PDF-Regressionstest im Quellpaket benötigt pdftotext, nicht die Plugin-Installation.
 
-Vor dem Wechsel auf 0.28.2 Datenbank und Plugin sichern. Den Pluginordner vollständig ersetzen, Saltcorn neu starten und /orderdesk/status prüfen. Ein Reset oder Neuimport ist nicht erforderlich.
+Vor dem Wechsel auf 0.29.0 Datenbank und Plugin sichern. Den Pluginordner vollständig ersetzen, Saltcorn neu starten und /orderdesk/status prüfen. Ein Reset oder Neuimport ist nicht erforderlich.
 
 - **Festschreibung:** Der Entwurf zeigt fehlende oder ungültige Kopfdaten einzeln an. Bei fehlendem Empfänger den Belegkopf korrigieren, nicht das Firmenprofil. Eine fehlende PDF-Vorlage hat eine eigene Meldung. Die neue Prüfung verlangt keine Änderung an Saltcorn selbst.
 - **Import:** In Altbelegen bleiben Nummer, Datum, Anschrift, Positionen, Preise, Summen und Rohdaten erhalten. Auch fehlende Positionsnummern bleiben in der Importansicht leer. Der Kontrollausdruck ist kein Original-PDF. Jahreskennungen mit laufender Nummer wie 2008-17 werden als Projekt übernommen, ebenso EU26-012. 0157-21 ergibt die Facility [0157]. Bei bestehenden Importen wird die aus der Jahreszahl automatisch erzeugte Facility [2008] entfernt. Abweichende vorhandene Zuordnungen bleiben erhalten.
@@ -245,7 +251,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.28.2.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.29.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -320,7 +326,7 @@ Unter Einrichtung → Personen werden Saltcorn-Benutzer mit Anzeigevorname, Anze
 ## Mandanten und zentrale Debitoren
 
 - **Gleiches Konto:** orderdesk_debitor speichert die gemeinsame Kundennummer und die Debitorennummer nur einmal. Die übernommene Firmen-Kundennummer, nicht die Personen-Kundennummer, ist das gemeinsame Zuordnungsmerkmal. Vorher prüfen, dass identische Kundennummern tatsächlich dieselbe Firma bezeichnen. Keine Zusammenführung über den Namen.
-- **Praxisbeispiel:** Unter A die Firma mit Kundennummer 901547 anlegen und das Feld Debitorennummer leer lassen. Ergebnis: 11547. Unter B steht dieselbe Nummer zur Verfügung. Die Zuordnung ist zentral. Doppelvergabe und widersprüchliche Nummern sind gesperrt.
+- **Praxisbeispiel:** Die Firma hat beim Import die Kundennummer 901547. Ergebnis: 11547. Unter B steht dieselbe Nummer zur Verfügung. Die Zuordnung ist zentral. Doppelvergabe und widersprüchliche Nummern sind gesperrt.
 - **Offene Nummer:** Bei ungeklärter Zuordnung kann der Kundenstamm ohne Debitorennummer bestehen. Sobald die zentrale Nummer erstmalig ergänzt wird, gilt sie für alle zugeordneten Mandanten. Rechnungen können ohne Nummer nicht festgeschrieben werden. Bereits ausgestellte PDFs werden nicht geändert.
 - **Getrennte Daten:** orderdesk_debitor_firma enthält die gemeinsame aktuelle Anschrift sowie firmenspezifische Zahlungsziele und Mahnsperren. Kontakte, Artikel, Aufträge, Serien, Rechnungen, Dokumente, Zahlungen, Nummernkreise, Rechte und Journal bleiben getrennt. Die gemeinsame Nummer gewährt kein Leserecht auf Vorgänge anderer Mandanten.
 - **Aussteller:** Die Listen zeigen alle freigegebenen Firmen gemeinsam. Für einen Erstbeleg die Schaltfläche mit dem passenden Firmenkürzel in der Debitorenakte verwenden. Für Folgebelege gilt die Firma des Vorgängers. Einstellungen der jeweiligen Firma über Einrichtung → Firmen → Öffnen aufrufen.
@@ -328,8 +334,8 @@ Unter Einrichtung → Personen werden Saltcorn-Benutzer mit Anzeigevorname, Anze
 ### Debitorenverwaltung
 
 1. Unter „Debitoren“ nach Kundennummer, neuer Debitorennummer, Firma, Name, Funktion, Telefonnummer oder E-Mail suchen. Die drei Kennzahlen gelten für den gesamten für den Benutzer sichtbaren Firmenbestand. Die Beschriftungen öffnen die gesamte Liste, die Nummernprüfung oder die Liste ohne Dokument. Ohne Ansprechpartner bleibt als eigener Filter verfügbar.
-2. Über „Debitor anlegen“ Firma, Kundennummer (Kimai / Facility), Rechnungsanschrift und Zahlungsziel erfassen. Nur genau sechsstellige Kundennummern mit Präfix 90 werden auf 1 plus die letzten vier Ziffern abgebildet. 900001 wird zu 10001. Bei anderen Nummernkreisen manuell zuordnen oder offen lassen. Die Regel vor einem Echtimport bestätigen.
-3. Auf die Firma klicken. In der Firmenakte stehen Rechnungsanschrift, Kontaktdaten, Zahlungsziel, Mahnsperre und Beleggeschichte. Über „Ansprechpartner hinzufügen“ beliebig viele Personen anlegen. Anrede (Herr/Frau), Titel und vollständige Briefanrede werden getrennt gepflegt. Position bezeichnet die berufliche Stellung, Funktion die Zuständigkeit, z. B. Rechnungseingang. Die IT-Hau-Personennummer dient nur der Recherche, nicht der Buchung.
+2. Über „Debitor anlegen“ Firma, Rechnungsanschrift und Zahlungsziel erfassen. Die Kundennummer wird automatisch vergeben. Nur genau sechsstellige Kundennummern mit Präfix 90 werden auf 1 plus die letzten vier Ziffern abgebildet. 900001 wird zu 10001. Bei anderen Nummernkreisen manuell zuordnen oder offen lassen. Die Regel vor einem Echtimport bestätigen.
+3. Auf die Firma klicken. In der Firmenakte stehen Rechnungsanschrift, Kontaktdaten, Zahlungsziel, Mahnsperre und Beleggeschichte. Über „Ansprechpartner hinzufügen“ beliebig viele Personen anlegen. Anrede (Herr/Frau), Titel und vollständige Briefanrede werden getrennt gepflegt. Position bezeichnet die berufliche Stellung, Funktion die Zuständigkeit, z. B. Rechnungseingang. Eindeutige IT-Hau-Personennummern im Bereich 90xxxx bleiben der Person zugeordnet.
 4. Aufträge und Rechnungen aus der Firmenakte erstellen. Der Beleg gehört der Firma und benötigt keinen Ansprechpartner. Das Layout bestehender Dokumente bleibt unverändert.
 
 ## Mischauftrag: Erstleistung, Überprüfung und Bedarf
@@ -373,10 +379,10 @@ Die Einrichtung legt orderdesk_artikel_historie an. Vorhandene Artikel beginnen 
 
 ## Kunden, Artikel und Belege
 
-1. Debitoren → Debitor anlegen: Kundennummer als Text einschließlich führender Nullen, Firma, Straße und Hausnummer, PLZ, Ort, Land, Zahlungsziel, optional E-Mail und USt-ID. Ein Ansprechpartner wird nicht benötigt. Kontakte mit Vorname, Nachname, Kontaktdaten, Position, Funktion und Anrede in der Kundenakte ergänzen. Die neue Kundennummer bleibt nach der Anlage fest.
+1. Debitoren → Debitor anlegen: Firma, Straße und Hausnummer, PLZ, Ort, Land, Zahlungsziel, optional E-Mail und USt-ID. Ein Ansprechpartner wird nicht benötigt. Kontakte mit Vorname, Nachname, Kontaktdaten, Position, Funktion und Anrede in der Kundenakte ergänzen. Die neue Kundennummer bleibt nach der Anlage fest.
 2. Artikel und Leistungen: Nummer, Bezeichnung, Einheit, Nettoeinzelpreis und Steuersatz pflegen. Neue Belegpositionen können auch frei erfasst werden.
 3. In der Firmenakte ein Angebot anlegen, festschreiben und daraus einen Auftrag erzeugen. Alternativ Auftrag oder Rechnung direkt anlegen. Der Leistungszeitraum und die Fälligkeit gehören nur zur Rechnung. Übersichten und Vorschläge zeigen Netto. Im Zahlungsverkehr und Mahnwesen zählt die offene Bruttoforderung.
-4. Position erfassen oder aus Artikelstamm übernehmen. Preise netto, maximal sechs Nachkommastellen, Rabatt und USt in Prozent, keine Tausendertrennzeichen. Netto je Zeile auf Cent, dann USt je Steuersatz gerundet. Bei 0 % Hinweis eintragen. Keine automatische Übernahme spezieller alter Preisformeln.
+4. Position erfassen oder aus Artikelstamm übernehmen. Preise netto, maximal sechs Nachkommastellen, Rabatt/Zuschlag und USt in Prozent, keine Tausendertrennzeichen. Netto je Zeile auf Cent, dann USt je Steuersatz gerundet. Bei 0 % Hinweis eintragen. Keine automatische Übernahme spezieller alter Preisformeln.
 5. PDF-Vorschau prüfen und festschreiben. Im offenen Auftrag „Rechnung erstellen“ wählen. Offene Mengen sind voreingestellt, 0 verschiebt eine Position. Den Leistungszeitraum ergänzen. Pro Auftrag ist nur ein Rechnungsentwurf gleichzeitig zulässig. Prüfung bei Abschluss: Mengen, Ursprung, Einheit, Preise, Rabatt und Steuer. Erst nach vollständiger Abrechnung schließt der Auftrag. Teilrechnungen werden je Rechnung gerundet; Rundungsdifferenzen bei Aufteilung prüfen. Keine kumulative Abschlags- oder Schlussrechnung. Regelaufträge werden vollständig pro Periode abgerechnet.
 6. Eine unbeglichene Rechnung kann die Buchhaltung mit Begründung vollständig stornieren. Ein negativer Gegenbeleg entsteht, das Original bleibt erhalten, ein zugehöriger Auftrag wird wieder geöffnet. Tatsächliche Rückzahlungen sind außerhalb des Plugins zu klären. Kein Storno durch Löschen.
 
