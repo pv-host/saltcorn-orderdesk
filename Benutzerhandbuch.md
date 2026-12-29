@@ -1,8 +1,31 @@
 # Auftragsverwaltung | Benutzerhandbuch
 
-orderDesk 0.29.0 · Stand 27.12.2026 · Für Sachbearbeitung und Buchhaltung
+orderDesk 0.30.0 · Stand 29.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 **Wo fange ich an?** Für einen neuen Vorgang öffnen Sie die Debitorenakte. Gibt es bereits ein Angebot oder einen Auftrag, öffnen Sie stattdessen diesen Beleg und erzeugen daraus den Folgebeleg. So bleibt die Kette nachvollziehbar und eine Leistung wird nicht versehentlich doppelt berechnet.
+
+## Häufige Arbeitsschritte
+
+- **Aktuelle Debitoren:** Neu angelegte oder zuletzt verwendete Debitoren stehen oben. Öffnen Sie die Beleggeschichte. Unter „Dokumente“ finden Sie die neuesten Ausgaben zuerst. Ein Kontroll-PDF ist kein importiertes Original.
+- **Folgebeleg:** Prüfen Sie die einzeln aufgeführten Positionen. Beim Auftrag sehen Sie die Angebotsmenge. Für die Rechnung vergleichen Sie die beauftragte, bereits abgerechnete und noch offene Menge. Tragen Sie unter „Jetzt abrechnen“ nur die Menge der aktuellen Rechnung ein. Mit 0 lassen Sie die Zeile aus.
+- **Mehrmenge:** Bei 5 beauftragten und 2 bereits abgerechneten Stunden sind 3 offen. Tragen Sie 4 ein, warnt orderDesk vor 1 zusätzlichen Stunde. Prüfen und bestätigen Sie die Abweichung vor dem Festschreiben. Der Auftrag ändert sich nicht. Turnusvorschläge behalten ihre eigene Periodenprüfung.
+- **Entwurf wieder öffnen:** Öffnen Sie das verworfene Angebot, den Auftrag oder die Rechnung und wählen Sie „Entwurf reaktivieren“. Bei einem inzwischen geschlossenen Vorgänger oder einem konkurrierenden Entwurf prüfen Sie zuerst die Belegkette. Festgeschriebene und importierte Belege lassen sich so nicht ändern.
+- **Druck:** Neue PDF-Ausgaben verwenden schwarze Schrift. Die Spalte für den Leistungstext ist breiter. Vorhandene PDF-Dateien und das gewählte Briefpapier bleiben unverändert.
+
+## Artikel und Leistungen einrichten
+
+Die Liste startet mit aktiven Artikeln. IT-Hau-Artikel finden Sie unter „Inaktiv“. Für bereits gespeicherte Positionen und deren Übernahme in Folgebelege ist keine Aktivierung nötig. Für eine neue Auswahl aus dem Katalog, auch in einem bestehenden Entwurf, aktivieren Sie den passenden Artikel und prüfen die Firmenfreigabe. Im Artikelstamm können Sie eine Einheit auswählen oder einen eigenen Begriff eingeben.
+
+1. Als Administrator „Artikel aus CSV importieren“ öffnen und die Vorlage herunterladen. Speichern Sie die Datei als UTF-8 mit Semikolon, höchstens 500 KB und 2.000 Datenzeilen.
+2. Füllen Sie Nummer, Name, Einheit, Preis (netto) und Steuer (Prozent) aus. Verwenden Sie für Dezimalpreise mit Komma das Semikolon als Feldtrenner. Beispiel:
+
+```csv
+Nummer;Name;Einheit;Preis;Steuer;NK;Firmen;GueltigAb;Langtext;Aktiv
+BER-100;Beratung;Std.;125,50;19;Nein;IBV|GC;01.01.2027;Fachberatung;Ja
+```
+
+3. Trennen Sie Firmenkürzel mit | oder lassen Sie das Feld leer und markieren Sie die Firmen im Dialog. Ohne Angabe gilt Aktiv = Ja und NK = Nein.
+4. Wählen Sie die Datei und klicken Sie auf „Artikel importieren“. Der Import legt ausschließlich neue Artikel an. Bei Fehlern wird keine Zeile übernommen. Korrigieren Sie den gemeldeten Datensatz und laden Sie die vollständige Datei erneut hoch.
 
 ## Debitoren, Ansprechpartner und Rechnungsadresse
 

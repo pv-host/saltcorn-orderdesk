@@ -292,6 +292,7 @@ const routes = [
   route("vorschau", "get", async (s, r, req) => {
     const b = await s.one(query + "WHERE b.id=$1", num(req.query.id));
     check(b?.status === "Entwurf", "Kein Entwurf");
+    if (!b.quellid) b.hinweis = require("./lib/hinweise").belegtext(b.hinweis);
     if (b.quelle) b.bezug = (await s.get("beleg", b.quelle))?.nummer;
     const totals = calc(
       await s.rows(
