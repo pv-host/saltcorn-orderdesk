@@ -1,8 +1,10 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.30.2** · Testversion vom 29.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.31.0** · Testversion vom 29.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
-## Update 0.30.2: Installation und Abgleich
+## Update 0.31.0: Installation und Abgleich
+
+Die Einrichtung ergänzt das optionale Ganzzahlfeld buendel an den Belegpositionen. Ohne Eintrag bleibt das bisherige Intervall bestehen. Die Umstellung ändert weder abgeschlossene Perioden noch aktive Importpläne, Originalrechnungen oder festgeschriebene PDFs. Neue Sammelintervalle gelten ab der Einrichtung des jeweiligen Positionsplans.
 
 „Abgerechnete Mengen“ steht im Auftrag vor „Aktionen“. Bei zuordenbaren Einzelrechnungen zeigt die Tabelle den Stand pro Position, einschließlich Minder- und Mehrmengen. Ein abgeschlossener Auftrag erlaubt keine weitere Rechnung. Die Turnuslogik und die Freigabeprüfung für Altbelege bleiben bestehen.
 
@@ -24,7 +26,7 @@ Die Debitorenakte zeigt den offenen Bruttobetrag je freigegebenem Aussteller nac
 
 Bei einem Wechsel von Versionen vor 0.28.0 ergänzt die Einrichtung an den Positionen takt, takteinheit und abtag. Beim Update werden eindeutige Zuordnungen zwischen importiertem Angebot und Auftragsregel innerhalb derselben Firma und desselben Debitors als Zusatzangabe ergänzt. Kein Neuimport und kein Reset. Die Vorschlagsliste verwendet die jeweils nächste fällige Positionsgruppe. Bereits aktivierte Altserien laufen nach ihrer bisherigen Regel weiter. Der zusätzliche PDF-Regressionstest im Quellpaket benötigt pdftotext, nicht die Plugin-Installation.
 
-Vor dem Wechsel auf 0.30.2 Datenbank und Plugin sichern. Den Pluginordner vollständig ersetzen, Saltcorn neu starten und /orderdesk/status prüfen. Ein Reset oder Neuimport ist nicht erforderlich.
+Vor dem Wechsel auf 0.31.0 Datenbank und Plugin sichern. Den Pluginordner vollständig ersetzen, Saltcorn neu starten und /orderdesk/status prüfen. Ein Reset oder Neuimport ist nicht erforderlich.
 
 - **Festschreibung:** Der Entwurf zeigt fehlende oder ungültige Kopfdaten einzeln an. Bei fehlendem Empfänger den Belegkopf korrigieren, nicht das Firmenprofil. Eine fehlende PDF-Vorlage hat eine eigene Meldung. Die neue Prüfung verlangt keine Änderung an Saltcorn selbst.
 - **Import:** In Altbelegen bleiben Nummer, Datum, Anschrift, Positionen, Preise, Summen und Rohdaten erhalten. Auch fehlende Positionsnummern bleiben in der Importansicht leer. Der Kontrollausdruck ist kein Original-PDF. Jahreskennungen mit laufender Nummer wie 2008-17 werden als Projekt übernommen, ebenso EU26-012. 0157-21 ergibt die Facility [0157]. Bei bestehenden Importen wird die aus der Jahreszahl automatisch erzeugte Facility [2008] entfernt. Abweichende vorhandene Zuordnungen bleiben erhalten.
@@ -64,7 +66,7 @@ Die Zuordnung folgt der Belegkette innerhalb der Firma und prüft Debitor, Quell
 ## Überwachung zum Jahreswechsel 2026/2027
 
 1. Unter **Rechnungsvorschläge** den Abschnitt „Überwachung bis 31.12.2026“ der jeweiligen Firma öffnen. Die Liste enthält nur eindeutige, noch nicht eingerichtete Einzelregeln mit passender letzter Rechnung. Die Auftragsposition zeigt den Turnus. Der Abgleich liest keine Kündigung aus dem Fehlen einer Rechnung ab.
-2. Gegen den aktuellen Abrechnungsstand und die Vertragsliste abgleichen. Beendete, bereits anderweitig berechnete oder geänderte Leistungen abwählen. Erst danach die gemeinsame Bestätigung setzen und „Auswahl als Entwürfe vorbereiten“ wählen. Das aktiviert die ausgewählten Regeln und erstellt je Auftrag einen eigenen Entwurf. Kein Versand und keine automatische Festschreibung.
+2. Gegen den aktuellen Abrechnungsstand und die Vertragsliste abgleichen. Es ist nichts vorausgewählt. Nur geprüfte, laufende und tatsächlich noch offene Leistungen markieren. Erst danach die gemeinsame Bestätigung setzen und „Auswahl als Entwürfe vorbereiten“ wählen. Das aktiviert die ausgewählten Regeln und erstellt je Auftrag einen eigenen Entwurf. Kein Versand und keine automatische Festschreibung.
 3. Beispiel: Letzte Rechnung für Januar bis Dezember 2024 mit zwölf Einheiten. Die Regel lautet drei Einheiten je Quartal. Für 01.01.2025 bis 31.12.2026 werden acht Quartale mit insgesamt 24 Einheiten berechnet. Bei 100,00 EUR und 5 % zu berechnenden NK sind das 2.520,00 EUR netto. Erst ab 01.01.2027 festschreiben. Rechnungsdatum, Fälligkeit, Anschrift und Leistungsdaten prüfen.
 4. Erst nach dem Festschreiben beginnt die nächste Periode am 01.01.2027. Bei neu aktivierter quartalsweiser Überwachung wird das erste Quartal ab 01.04.2027 angeboten. Wird es ausgelassen, umfasst der Vorschlag ab 01.07.2027 Januar bis Juni. Bestehende Entwürfe bleiben unverändert. Zum Erweitern einen noch nicht gestellten Entwurf nach Prüfung verwerfen und den neuen Vorschlag öffnen. Individuelle Entwurfstexte vorher sichern.
 5. Nicht vorgeschlagene Regeln unter **Aufträge → Import: Intervalle prüfen** getrennt klären. Bei mehreren Regeln alle gewünschten Leistungen vor der Aktivierung auswählen. Ein unbekannter Vertragsstatus, fehlende Rechnung oder abweichende Konditionen sind kein Beleg für eine offene Leistung. Bereits aktive Serien behalten ihre bisherige Fälligkeitslogik.
@@ -261,7 +263,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.30.2.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.31.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -348,9 +350,25 @@ Unter Einrichtung → Personen werden Saltcorn-Benutzer mit Anzeigevorname, Anze
 3. Auf die Firma klicken. In der Firmenakte stehen Rechnungsanschrift, Kontaktdaten, Zahlungsziel, Mahnsperre und Beleggeschichte. Über „Ansprechpartner hinzufügen“ beliebig viele Personen anlegen. Anrede (Herr/Frau), Titel und vollständige Briefanrede werden getrennt gepflegt. Position bezeichnet die berufliche Stellung, Funktion die Zuständigkeit, z. B. Rechnungseingang. Eindeutige IT-Hau-Personennummern im Bereich 90xxxx bleiben der Person zugeordnet.
 4. Aufträge und Rechnungen aus der Firmenakte erstellen. Der Beleg gehört der Firma und benötigt keinen Ansprechpartner. Das Layout bestehender Dokumente bleibt unverändert.
 
+## Monatliche Leistung quartalsweise abrechnen
+
+Tragen Sie je Position die Menge und den Preis für einen Leistungsturnus ein. Das Abrechnungsintervall gibt an, wie viele dieser Turnusse auf eine Rechnung kommen. Die Spalte „Import“ zeigt bei übernommenen Belegen „Ja“, bei neuen Belegen bleibt sie leer.
+
+| Feld | Beispiel |
+|---|---|
+| Menge und Einheit | 1 Monat |
+| Einzelpreis netto | 100,00 EUR |
+| Leistung alle / Zeitraum | 1 / Monate |
+| Abrechnungsintervall | 3 |
+| Erster Termin | 01.01.2027 |
+
+Ab 01.04.2027 ist die Rechnung für 01.01. bis 31.03.2027 fällig zur Erstellung: eine Position mit Menge 3 zum Preis von 100,00 EUR, also 300,00 EUR netto vor Nebenkosten. Der Auftrag behält Menge 1. Liegt am 01.07. noch keine Rechnung vor, werden zwei vollständige Quartale mit Menge 6 vorgeschlagen. Ein vorhandener Entwurf bleibt unverändert. Der nächste Zeitraum beginnt erst nach der Festschreibung.
+
+Bei Intervall 1 gilt wie bisher der Leistungsbeginn als Vorschlagstermin. Ab 2 wird nach Ablauf der angegebenen Anzahl vollständiger Leistungsturnusse abgerechnet. Die Zählung beginnt am gewählten Datum, nicht automatisch am Kalenderquartal. Für eine einmalige Leistung „Leistung alle“ auf 0 setzen.
+
 ## Mischauftrag: Erstleistung, Überprüfung und Bedarf
 
-Erfassen Sie die Leistungen im selben Angebot. „Intervall“ und „Zeitraum“ gelten nur für die jeweilige Position. Der erste Termin ist der Beginn der ersten abzurechnenden Periode. Ohne Datum beginnt sie am Auftragsdatum.
+Erfassen Sie die Leistungen im selben Angebot. „Leistung alle“, „Zeitraum“ und „Abrechnungsintervall“ gelten nur für die jeweilige Position. Der erste Termin ist der Beginn der ersten abzurechnenden Periode. Ohne Datum beginnt sie am Auftragsdatum.
 
 | Position | Intervall | Erster Termin | Abrechnung |
 |---|---|---|---|
@@ -359,7 +377,7 @@ Erfassen Sie die Leistungen im selben Angebot. „Intervall“ und „Zeitraum�
 | Jahresbericht | 12 Monate | 01.01.2028 | Je Jahr |
 | Zusätzliche Beratung | 0 | leer | Als Bedarf, nur bei Abruf |
 
-1. **Angebot erstellen:** Menge und Preis je Intervall angeben, nicht für die gesamte Vertragslaufzeit. Die Summe umfasst die einmaligen Leistungen und je einen Ansatz der verbindlichen Turnusleistungen. Sie ist kein Jahresgesamtpreis.
+1. **Angebot erstellen:** Menge und Preis je Leistungsturnus angeben, nicht für die gesamte Vertragslaufzeit. Die Summe umfasst die einmaligen Leistungen und je einen Ansatz der verbindlichen Turnusleistungen. Sie ist kein Jahresgesamtpreis.
 2. **Auftrag aus Angebot erstellen:** Die Angebotsmenge bleibt zunächst unverändert. Im Auftragsentwurf wird eine normale Leistung mit „Als Bedarf“ zur Bedarfsposition. Unter „Ändern“ lässt sich jetzt ihre Menge anpassen. „Übernehmen“ stellt bei einer ursprünglich verbindlichen Leistung die Angebotsmenge wieder her. Einheiten aus dem Artikel oder Vorgänger sind nicht editierbar.
 3. **Auftrag festschreiben:** Bei verbindlichen Turnuspositionen startet die Terminplanung. Prüfen Sie vorher, ob ein im Angebot genannter erster Termin noch passt. Bei Bedarf entsteht kein automatischer Vorschlag.
 4. **Abrechnen:** Über „Einmalige Leistungen und Bedarf abrechnen“ die Erstleistung und tatsächlich abgerufene Mengen abrechnen. Die wiederkehrenden Leistungen erscheinen unter „Rechnungsvorschläge“. Verschiedene Intervalle werden nacheinander angeboten. Einen vorhandenen Entwurf zuerst festschreiben oder verwerfen. Nur die abgerechneten Intervalle rücken weiter.

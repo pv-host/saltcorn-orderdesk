@@ -1,6 +1,6 @@
 # Auftragsverwaltung | Benutzerhandbuch
 
-orderDesk 0.30.2 · Stand 29.12.2026 · Für Sachbearbeitung und Buchhaltung
+orderDesk 0.31.0 · Stand 29.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 **Wo fange ich an?** Für einen neuen Vorgang öffnen Sie die Debitorenakte. Gibt es bereits ein Angebot oder einen Auftrag, öffnen Sie stattdessen diesen Beleg und erzeugen daraus den Folgebeleg. So bleibt die Kette nachvollziehbar und eine Leistung wird nicht versehentlich doppelt berechnet.
 
@@ -53,9 +53,25 @@ Geben Sie den Prozentsatz ohne Prozentzeichen ein. Bei 100,00 EUR Netto-Einzelpr
 4. **Nummern:** Leistungen und Bedarfspositionen erhalten automatisch eine Nummer. Überschriften und Texte brauchen keine. In Folgebelegen bleiben die Nummern bestehen. Eine Teilrechnung darf etwa Position 1 und 3 enthalten.
 5. **Bedarf:** Im Angebot die Positionsart „Bedarfsposition“ wählen. Menge und Einzelpreis sind sichtbar, der Gesamtpreis ist 0,00 EUR. Im Auftragsentwurf die Position verbindlich übernehmen oder als Bedarf belassen.
 
+## Monatliche Leistung quartalsweise abrechnen
+
+Tragen Sie je Position die Menge und den Preis für einen Leistungsturnus ein. Das Abrechnungsintervall gibt an, wie viele dieser Turnusse auf eine Rechnung kommen. Die Spalte „Import“ zeigt bei übernommenen Belegen „Ja“, bei neuen Belegen bleibt sie leer.
+
+| Feld | Beispiel |
+|---|---|
+| Menge und Einheit | 1 Monat |
+| Einzelpreis netto | 100,00 EUR |
+| Leistung alle / Zeitraum | 1 / Monate |
+| Abrechnungsintervall | 3 |
+| Erster Termin | 01.01.2027 |
+
+Ab 01.04.2027 ist die Rechnung für 01.01. bis 31.03.2027 fällig zur Erstellung: eine Position mit Menge 3 zum Preis von 100,00 EUR, also 300,00 EUR netto vor Nebenkosten. Der Auftrag behält Menge 1. Liegt am 01.07. noch keine Rechnung vor, werden zwei vollständige Quartale mit Menge 6 vorgeschlagen. Ein vorhandener Entwurf bleibt unverändert. Der nächste Zeitraum beginnt erst nach der Festschreibung.
+
+Bei Intervall 1 gilt wie bisher der Leistungsbeginn als Vorschlagstermin. Ab 2 wird nach Ablauf der angegebenen Anzahl vollständiger Leistungsturnusse abgerechnet. Die Zählung beginnt am gewählten Datum, nicht automatisch am Kalenderquartal. Für eine einmalige Leistung „Leistung alle“ auf 0 setzen.
+
 ## Mischauftrag: Erstleistung, Überprüfung und Bedarf
 
-Erfassen Sie die Leistungen im selben Angebot. „Intervall“ und „Zeitraum“ gelten nur für die jeweilige Position. Der erste Termin ist der Beginn der ersten abzurechnenden Periode. Ohne Datum beginnt sie am Auftragsdatum.
+Erfassen Sie die Leistungen im selben Angebot. „Leistung alle“, „Zeitraum“ und „Abrechnungsintervall“ gelten nur für die jeweilige Position. Der erste Termin ist der Beginn der ersten abzurechnenden Periode. Ohne Datum beginnt sie am Auftragsdatum.
 
 | Position | Intervall | Erster Termin | Abrechnung |
 |---|---|---|---|
@@ -64,7 +80,7 @@ Erfassen Sie die Leistungen im selben Angebot. „Intervall“ und „Zeitraum�
 | Jahresbericht | 12 Monate | 01.01.2028 | Je Jahr |
 | Zusätzliche Beratung | 0 | leer | Als Bedarf, nur bei Abruf |
 
-1. **Angebot erstellen:** Menge und Preis je Intervall angeben, nicht für die gesamte Vertragslaufzeit. Die Summe umfasst die einmaligen Leistungen und je einen Ansatz der verbindlichen Turnusleistungen. Sie ist kein Jahresgesamtpreis.
+1. **Angebot erstellen:** Menge und Preis je Leistungsturnus angeben, nicht für die gesamte Vertragslaufzeit. Die Summe umfasst die einmaligen Leistungen und je einen Ansatz der verbindlichen Turnusleistungen. Sie ist kein Jahresgesamtpreis.
 2. **Auftrag aus Angebot erstellen:** Die Angebotsmenge bleibt zunächst unverändert. Im Auftragsentwurf wird eine normale Leistung mit „Als Bedarf“ zur Bedarfsposition. Unter „Ändern“ lässt sich jetzt ihre Menge anpassen. „Übernehmen“ stellt bei einer ursprünglich verbindlichen Leistung die Angebotsmenge wieder her. Einheiten aus dem Artikel oder Vorgänger sind nicht editierbar.
 3. **Auftrag festschreiben:** Bei verbindlichen Turnuspositionen startet die Terminplanung. Prüfen Sie vorher, ob ein im Angebot genannter erster Termin noch passt. Bei Bedarf entsteht kein automatischer Vorschlag.
 4. **Abrechnen:** Über „Einmalige Leistungen und Bedarf abrechnen“ die Erstleistung und tatsächlich abgerufene Mengen abrechnen. Die wiederkehrenden Leistungen erscheinen unter „Rechnungsvorschläge“. Verschiedene Intervalle werden nacheinander angeboten. Einen vorhandenen Entwurf zuerst festschreiben oder verwerfen. Nur die abgerechneten Intervalle rücken weiter.
@@ -114,12 +130,16 @@ Die Zuordnung folgt der Belegkette innerhalb der Firma und prüft Debitor, Quell
 ## Überwachung zum Jahreswechsel 2026/2027
 
 1. Unter **Rechnungsvorschläge** den Abschnitt „Überwachung bis 31.12.2026“ der jeweiligen Firma öffnen. Die Liste enthält nur eindeutige, noch nicht eingerichtete Einzelregeln mit passender letzter Rechnung. Die Auftragsposition zeigt den Turnus. Der Abgleich liest keine Kündigung aus dem Fehlen einer Rechnung ab.
-2. Gegen den aktuellen Abrechnungsstand und die Vertragsliste abgleichen. Beendete, bereits anderweitig berechnete oder geänderte Leistungen abwählen. Erst danach die gemeinsame Bestätigung setzen und „Auswahl als Entwürfe vorbereiten“ wählen. Das aktiviert die ausgewählten Regeln und erstellt je Auftrag einen eigenen Entwurf. Kein Versand und keine automatische Festschreibung.
+2. Gegen den aktuellen Abrechnungsstand und die Vertragsliste abgleichen. Es ist nichts vorausgewählt. Nur geprüfte, laufende und tatsächlich noch offene Leistungen markieren. Erst danach die gemeinsame Bestätigung setzen und „Auswahl als Entwürfe vorbereiten“ wählen. Das aktiviert die ausgewählten Regeln und erstellt je Auftrag einen eigenen Entwurf. Kein Versand und keine automatische Festschreibung.
 3. Beispiel: Letzte Rechnung für Januar bis Dezember 2024 mit zwölf Einheiten. Die Regel lautet drei Einheiten je Quartal. Für 01.01.2025 bis 31.12.2026 werden acht Quartale mit insgesamt 24 Einheiten berechnet. Bei 100,00 EUR und 5 % zu berechnenden NK sind das 2.520,00 EUR netto. Erst ab 01.01.2027 festschreiben. Rechnungsdatum, Fälligkeit, Anschrift und Leistungsdaten prüfen.
 4. Erst nach dem Festschreiben beginnt die nächste Periode am 01.01.2027. Bei neu aktivierter quartalsweiser Überwachung wird das erste Quartal ab 01.04.2027 angeboten. Wird es ausgelassen, umfasst der Vorschlag ab 01.07.2027 Januar bis Juni. Bestehende Entwürfe bleiben unverändert. Zum Erweitern einen noch nicht gestellten Entwurf nach Prüfung verwerfen und den neuen Vorschlag öffnen. Individuelle Entwurfstexte vorher sichern.
 5. Nicht vorgeschlagene Regeln unter **Aufträge → Import: Intervalle prüfen** getrennt klären. Bei mehreren Regeln alle gewünschten Leistungen vor der Aktivierung auswählen. Ein unbekannter Vertragsstatus, fehlende Rechnung oder abweichende Konditionen sind kein Beleg für eine offene Leistung. Bereits aktive Serien behalten ihre bisherige Fälligkeitslogik.
 
 ## Turnuspositionen einzeln prüfen
+
+Im Import ist die Regelmenge bereits die Summe pro Rechnungsintervall. Eine Überwachungsregel mit 3 Einheiten für 3 Monate entspricht rechnerisch 1 Einheit monatlich, nicht 3 je Monat. Bei dieser Regel können Sie vor der Aktivierung zwischen monatlicher, quartalsweiser, halbjährlicher und jährlicher Abrechnung wählen. Die historische Rechnung bleibt unverändert.
+
+Die Spalte „Abgleich“ markiert unklare Zuordnungen, fehlende Leistungszeiträume, Lücken, Überschneidungen und Mengenabweichungen. Das letzte importierte Rechnungsdatum der Firma ist keine Vollständigkeitsbestätigung. Gleichen Sie spätere Rechnungen ab, auch wenn die letzte Menge passt. Die Bestätigung dokumentiert den ersten offenen Tag je Position und wird protokolliert. Bereits aktivierte Pläne werden nicht rückwirkend umgestellt.
 
 Unter Aufträge → Positionsplan prüfen die aufklappbare Rechnungshistorie je Leistung öffnen. Belegnummer, Datum, Menge, Preis und den Zeitraum im Rechnungstext vergleichen. Eine Jahresrechnung kann mehrere Quartale zusammenfassen. Fehlende Hinweise bedeuten nicht, dass noch eine Rechnung zu stellen ist.
 
