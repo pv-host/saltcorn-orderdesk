@@ -1,10 +1,12 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.30.0** · Testversion vom 29.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.30.1** · Testversion vom 29.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
-## Update 0.30.0: Installation und Abgleich
+## Update 0.30.1: Installation und Abgleich
 
-Beim ersten vollständigen Einrichtungsdurchlauf setzt orderDesk alle IT-Hau-Artikel mit Quell-ID auf inaktiv. Das gilt auch für nachbearbeitete Importartikel. Der Artikelverlauf bleibt erhalten. Der Konfigurationswert orderdesk_it_artikel_inaktiv verhindert, dass spätere Freigaben beim Neustart verloren gehen. Ein neuer IT-Hau-Import legt Artikel direkt inaktiv an. Manuell angelegte Artikel und CSV-Artikel ohne Quell-ID bleiben unberührt.
+Die Debitorenakte führt Belege und Dateilinks in einer gemeinsamen Tabelle. Im Einzelbeleg zeigen „Bezug“ und „Folgebelege“ die Verknüpfungen desselben Debitors beim selben Aussteller. Der angezeigte Mengensaldo darf negativ sein. Der Vorschlag für die nächste Abrechnung bleibt mindestens null. Die Anzeige ändert weder Zahlungen noch archivierte Dokumente.
+
+Beim erstmaligen Wechsel von einer Version vor 0.30.0 setzt orderDesk alle IT-Hau-Artikel mit Quell-ID auf inaktiv. Das gilt auch für nachbearbeitete Importartikel. Der Artikelverlauf bleibt erhalten. Der Konfigurationswert orderdesk_it_artikel_inaktiv verhindert, dass spätere Freigaben beim Neustart verloren gehen. Ein neuer IT-Hau-Import legt Artikel direkt inaktiv an. Manuell angelegte Artikel und CSV-Artikel ohne Quell-ID bleiben unberührt.
 
 Zur Kontrolle unter „Artikel und Leistungen“ den Filter „Inaktiv“ wählen. Einen importierten Beleg und seine Folgepositionen mit der Sicherung vergleichen. Die Übernahme verwendet die gespeicherten Positionen, nicht den heutigen Katalog. Weder bestehende Dokumentdateien noch das Briefpapier werden umgeschrieben.
 
@@ -20,7 +22,7 @@ Die Debitorenakte zeigt den offenen Bruttobetrag je freigegebenem Aussteller nac
 
 Bei einem Wechsel von Versionen vor 0.28.0 ergänzt die Einrichtung an den Positionen takt, takteinheit und abtag. Beim Update werden eindeutige Zuordnungen zwischen importiertem Angebot und Auftragsregel innerhalb derselben Firma und desselben Debitors als Zusatzangabe ergänzt. Kein Neuimport und kein Reset. Die Vorschlagsliste verwendet die jeweils nächste fällige Positionsgruppe. Bereits aktivierte Altserien laufen nach ihrer bisherigen Regel weiter. Der zusätzliche PDF-Regressionstest im Quellpaket benötigt pdftotext, nicht die Plugin-Installation.
 
-Vor dem Wechsel auf 0.30.0 Datenbank und Plugin sichern. Den Pluginordner vollständig ersetzen, Saltcorn neu starten und /orderdesk/status prüfen. Ein Reset oder Neuimport ist nicht erforderlich.
+Vor dem Wechsel auf 0.30.1 Datenbank und Plugin sichern. Den Pluginordner vollständig ersetzen, Saltcorn neu starten und /orderdesk/status prüfen. Ein Reset oder Neuimport ist nicht erforderlich.
 
 - **Festschreibung:** Der Entwurf zeigt fehlende oder ungültige Kopfdaten einzeln an. Bei fehlendem Empfänger den Belegkopf korrigieren, nicht das Firmenprofil. Eine fehlende PDF-Vorlage hat eine eigene Meldung. Die neue Prüfung verlangt keine Änderung an Saltcorn selbst.
 - **Import:** In Altbelegen bleiben Nummer, Datum, Anschrift, Positionen, Preise, Summen und Rohdaten erhalten. Auch fehlende Positionsnummern bleiben in der Importansicht leer. Der Kontrollausdruck ist kein Original-PDF. Jahreskennungen mit laufender Nummer wie 2008-17 werden als Projekt übernommen, ebenso EU26-012. 0157-21 ergibt die Facility [0157]. Bei bestehenden Importen wird die aus der Jahreszahl automatisch erzeugte Facility [2008] entfernt. Abweichende vorhandene Zuordnungen bleiben erhalten.
@@ -257,7 +259,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.30.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.30.1.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|

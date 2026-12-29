@@ -1,12 +1,12 @@
 # Auftragsverwaltung | Benutzerhandbuch
 
-orderDesk 0.30.0 · Stand 29.12.2026 · Für Sachbearbeitung und Buchhaltung
+orderDesk 0.30.1 · Stand 29.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 **Wo fange ich an?** Für einen neuen Vorgang öffnen Sie die Debitorenakte. Gibt es bereits ein Angebot oder einen Auftrag, öffnen Sie stattdessen diesen Beleg und erzeugen daraus den Folgebeleg. So bleibt die Kette nachvollziehbar und eine Leistung wird nicht versehentlich doppelt berechnet.
 
 ## Häufige Arbeitsschritte
 
-- **Aktuelle Debitoren:** Neu angelegte oder zuletzt verwendete Debitoren stehen oben. Öffnen Sie die Beleggeschichte. Unter „Dokumente“ finden Sie die neuesten Ausgaben zuerst. Ein Kontroll-PDF ist kein importiertes Original.
+- **Aktuelle Debitoren:** Neu angelegte oder zuletzt verwendete Debitoren stehen oben. Öffnen Sie die Beleggeschichte. Unter „Dokumente“ steht der jüngste Beleg oben. Öffnen Sie die zugehörige Datei direkt in der Spalte „Datei“. Entwürfe ohne gespeicherte Datei bleiben in derselben Liste. Ein Kontroll-PDF ist kein importiertes Original.
 - **Folgebeleg:** Prüfen Sie die einzeln aufgeführten Positionen. Beim Auftrag sehen Sie die Angebotsmenge. Für die Rechnung vergleichen Sie die beauftragte, bereits abgerechnete und noch offene Menge. Tragen Sie unter „Jetzt abrechnen“ nur die Menge der aktuellen Rechnung ein. Mit 0 lassen Sie die Zeile aus.
 - **Mehrmenge:** Bei 5 beauftragten und 2 bereits abgerechneten Stunden sind 3 offen. Tragen Sie 4 ein, warnt orderDesk vor 1 zusätzlichen Stunde. Prüfen und bestätigen Sie die Abweichung vor dem Festschreiben. Der Auftrag ändert sich nicht. Turnusvorschläge behalten ihre eigene Periodenprüfung.
 - **Entwurf wieder öffnen:** Öffnen Sie das verworfene Angebot, den Auftrag oder die Rechnung und wählen Sie „Entwurf reaktivieren“. Bei einem inzwischen geschlossenen Vorgänger oder einem konkurrierenden Entwurf prüfen Sie zuerst die Belegkette. Festgeschriebene und importierte Belege lassen sich so nicht ändern.
@@ -165,13 +165,15 @@ Suchen Sie nach Kundennummer, Name, PLZ, Ort oder E-Mail. Nummer und Name öffne
 Öffnen Sie das Saltcorn-Menü **Auftragsverwaltung**. Dort finden Sie Debitoren, Angebote, Aufträge, Rechnungsvorschläge, Rechnungen, Mahnwesen, Artikel und Leistungen sowie für Administratoren die Einrichtung.
 
 - **Suchen:** Beim Laden der Liste können Sie direkt tippen. Bestätigen Sie den Suchtext mit der Eingabetaste oder „Suchen“. Das Auswahlfeld direkt dahinter filtert sofort und übernimmt auch einen gerade eingegebenen Suchtext. „Alle Status“ entfernt nur die Statuseinschränkung. Bei Debitoren und Artikeln wählen Sie Aktiv oder Inaktiv, bei offenen Posten den Mahnstatus und in Beleglisten den Belegstatus.
-- **Im Beleg:** „Bezug“ führt zum Vorgänger, der Kundenname zur Akte. Bei mehreren Dokumentstatus können Sie im Abschnitt „Dokumente“ die Einträge nach Status filtern.
+- **Im Beleg:** „Bezug“ zeigt die Vorgänger, „Folgebelege“ die daraus entstandenen Belege. Über die Belegnummer öffnen Sie den Vorgang, über „Datei“ die jeweilige Ausgabe. Der Kundenname führt zur Akte. Bei mehreren Dokumentstatus können Sie im Abschnitt „Dokumente“ die Einträge nach Status filtern.
 - **Eingaben:** Ein roter Stern markiert Pflichtfelder. Klicken Sie auf ein Datumsfeld, um den Kalender zu öffnen. „Heute“ setzt den aktuellen Berliner Kalendertag. Bei optionalen Feldern entfernt „Leeren“ die Begrenzung.
 - **Datum:** 05.01.2027 bedeutet 5. Januar 2027. Neue Pflichtdaten sind mit heute vorbelegt. Gespeicherte Daten, errechnete Fälligkeiten und Serienperioden haben Vorrang. Ein unbefristeter Auftrag benötigt kein Enddatum.
 
 ## Beleggeschichte und offene Beträge
 
-In der Debitorenakte zeigt die Tabelle „Aussteller“ in der Spalte „Offen“ den noch ausstehenden Bruttobetrag je Firma. Zahlungen und verrechnete Gutschriften mindern den Betrag. Entwürfe, stornierte Rechnungen und ungeklärte Importzahlungen zählen nicht dazu.
+**Offen im Auftrag:** Sind von 5 Stunden bereits 6 abgerechnet, zeigt die Position −1 Stunde. Bei einem Netto-Einzelpreis von 100,00 EUR sind das −100,00 EUR vor Nebenkosten und Umsatzsteuer. Der Betrag berücksichtigt den Positionsrabatt oder Zuschlag. Unter „Abgerechnete Mehrmengen“ bleibt die Abweichung auch nach vollständiger Abrechnung sichtbar. Für die nächste Teilrechnung ist 0 vorbelegt. Die Übermenge erzeugt keine automatische Gutschrift.
+
+**Offen beim Debitor:** In der Debitorenakte zeigt die Tabelle „Aussteller“ in der Spalte „Offen“ den noch ausstehenden Bruttobetrag je Firma. Zahlungen und verrechnete Gutschriften mindern den Betrag. Entwürfe, stornierte Rechnungen und ungeklärte Importzahlungen zählen nicht dazu.
 
 Unter „Beleggeschichte“ stehen Dokumententyp und Belegdatum in eigenen Spalten. Wählen Sie zum Beispiel nacheinander GC, Rechnung und Fest. Jede Auswahl aktualisiert die Liste sofort und behält die anderen Filter bei. Die drei Filter wirken zusammen und ändern weder den offenen Betrag noch die Firmenzuordnung. „Fest“ bezeichnet den Belegstatus, nicht den Zahlungseingang. „Filter zurücksetzen“ zeigt wieder alle freigegebenen Belege dieses Debitors.
 
