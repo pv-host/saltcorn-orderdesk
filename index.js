@@ -9,6 +9,12 @@ const { check, calc } = require("./lib/hilfen");
 const db = require("@saltcorn/data/db");
 const { getState } = require("@saltcorn/data/db/state");
 const allowed = (role) => require("./lib/rechte").darf(role).lesen;
+const ablage = require("./lib/ablage");
+const smbKonfiguration = () => ({
+  ...require("@saltcorn/data/models/config"),
+  plugin_cfgs: getState().plugin_cfgs,
+});
+const smbZiel = () => ablage.status(smbKonfiguration(), smbModul()?.[0]);
 function smbModul() {
   return Object.entries(getState().plugins || {}).find(
     ([k, v]) =>
@@ -53,7 +59,10 @@ function route(url, method, fn) {
           m,
         );
         if (out?.reset) {
-          const rest = await require("./lib/reset").ablage(out, smb());
+          const rest = await require("./lib/reset").ablage(
+            out,
+            !out.loeschen || (await smbZiel()).fehler ? null : smb(),
+          );
           if (rest.length)
             return res
               .type("text/plain")
@@ -72,14 +81,12 @@ function route(url, method, fn) {
           );
         if (out?.smbErfolg) {
           if (req.headers?.["x-orderdesk"] === "dialog")
-            return res
-              .type("application/json")
-              .send(
-                JSON.stringify({
-                  text: "SMB-Schreib-/Lesetest erfolgreich.",
-                  hilfe: "Testdatei geschrieben, gelesen und entfernt.",
-                }),
-              );
+            return res.type("application/json").send(
+              JSON.stringify({
+                text: "SMB-Schreib-/Lesetest erfolgreich.",
+                hilfe: "Testdatei geschrieben, gelesen und entfernt.",
+              }),
+            );
           return res
             .type("text/plain")
             .send("SMB-Schreib-/Lesetest erfolgreich.");
@@ -283,6 +290,16 @@ const routes = [
   require("./lib/importlauf").route("post"),
   statusRoute("get"),
   statusRoute("post"),
+  route("smbordner", "post", async (s, r, req) => {
+    check(r === "Admin", "Nur Administration");
+    check(typeof req.body.smbordner === "string", "SMB: Ordner prüfen.");
+    await ablage.speichern(
+      smbKonfiguration(),
+      smbModul()?.[0],
+      req.body.smbordner,
+    );
+    return "Einstellungen";
+  }),
   route("smbtest", "post", async (s, r) => {
     check(r === "Admin", "Nur Administration");
     const api = smb();
@@ -290,8 +307,9 @@ const routes = [
       api?.konfiguriert() && typeof api.test === "function",
       "SMB-Modul und Konfiguration prüfen.",
     );
+    const info = ablage.pruefen(await smbZiel());
     try {
-      check((await api.test())?.ok === true, "SMB-Lesetest");
+      check(await ablage.test(api, info), "SMB-Lesetest");
     } catch {
       throw Error(
         "SMB-Schreib-/Lesetest fehlgeschlagen. Server, Freigabe, Basisverzeichnis und Rechte im Modul saltcorn-smb-ablage prüfen.",
@@ -410,7 +428,10 @@ const routes = [
         d.stufe +
         (d.format === "XRechnung" ? ".xml" : ".pdf"),
     );
-    const out = await api.put(path, Buffer.from(d.pdf, "base64"));
+    const out = await api.put(
+      ablage.dokument(await smbZiel(), path),
+      Buffer.from(d.pdf, "base64"),
+    );
     check(out.pfad, "Kein Ablagepfad");
     await s.save("dokument", { pfad: out.pfad }, d.id);
     await s.save("journal", {
@@ -442,6 +463,7 @@ const viewtemplates = [
             s.papiere = require("./lib/papier").dateien;
             s.schriften = require("./lib/schrift").dateien;
             s.smbName = smbModul()?.[0];
+            s.smbZiel = smbZiel;
             s.smbApi = !!smb();
             s.smbTest = typeof smb()?.test === "function";
           }

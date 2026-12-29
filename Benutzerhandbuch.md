@@ -1,10 +1,10 @@
 # Auftragsverwaltung | Benutzerhandbuch
 
-orderDesk 0.32.2 · Stand 29.12.2026 · Für Sachbearbeitung und Buchhaltung
+orderDesk 0.33.0 · Stand 29.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 **Wo fange ich an?** Für einen neuen Vorgang öffnen Sie die Debitorenakte. Gibt es bereits ein Angebot oder einen Auftrag, öffnen Sie stattdessen diesen Beleg und erzeugen daraus den Folgebeleg. So bleibt die Kette nachvollziehbar und eine Leistung wird nicht versehentlich doppelt berechnet.
 
-## Einrichtung ab 0.32.2
+## Einrichtung ab 0.33.0
 
 
 ### SMB einrichten oder ändern
@@ -13,8 +13,11 @@ orderDesk selbst braucht kein SMB. Nur für die externe Kopie wird saltcorn-smb-
 
 1. Einrichtung → SMB-Ablage zeigt „nicht geladen“, eine fehlende Schnittstelle, eine fehlende Konfiguration oder vorhandene Grundangaben. Das Vorhandensein der Angaben ist kein Verbindungstest.
 2. „SMB-Konfiguration öffnen“ wählen, alternativ Einstellungen → Module → saltcorn-smb-ablage. Server, Port (üblicherweise 445), Domäne, Benutzer, Passwort, Freigabe, Basis- und Ablageverzeichnis einstellen. Signierung und Verschlüsselung möglichst auf required belassen. Ein leeres Passwortfeld lässt in Version 2.1.1 das bestehende Passwort unverändert.
-3. Beispiel: Freigabe buero, bestehendes Basisverzeichnis organisation, Ablageverzeichnis Belege. Der tatsächliche Zielordner lautet buero/organisation/Belege/IBV/Ausgang/2026/12. Der Basisordner muss existieren. Vor dem Ändern eines gemeinsamen Ziels alle Nutzer des Moduls abstimmen und vorhandene relative Pfade durch entsprechende Dateiübernahme erhalten. orderDesk verschiebt Altdateien nicht.
-4. Speichern, Einrichtung neu laden und „SMB-Schreib-/Lesetest“ wählen. Das Modul schreibt und liest eine temporäre Datei in _Verbindungstest und entfernt diese wieder. Der Test prüft nicht jede einzelne Unterordnerberechtigung.
+3. In orderDesk → Einrichtung → SMB-Ablage das „Ablageverzeichnis orderDesk (alle Firmen)“ relativ zum Basisverzeichnis eingeben und „Verzeichnis speichern“ wählen. Beispiel: buero (Freigabe), organisation (vorhandene Basis), Belege (orderDesk) ergeben buero/organisation/Belege/IBV/Ausgang/2026/12. Mehrere Ebenen sind möglich. Sind beide Ablageverzeichnisse leer, beginnt die Firmenstruktur direkt unter der Basis.
+   - Grundmodul leer: orderDesk ergänzt seinen Ordner selbst. Für getrennte Anwendungen ist das die flexibelste Variante.
+   - Grundmodul belegt: Nach dem Update denselben Ordner in orderDesk bestätigen, auch die Schreibweise beachten. Der Ordner wird nur einmal verwendet. Bei Abweichung oder fehlender Bestätigung sperrt orderDesk die externe Ablage und den Test. Das Grundmodul wird nicht verändert.
+   - Änderungen am Grundmodul vorher mit anderen Anwendungen abstimmen. Bestehende Dateien und Pfade werden nicht automatisch verschoben oder umgeschrieben. Bei einem Wechsel der zentralen Ablage alte relative Pfade prüfen, insbesondere vor einer SMB-Bereinigung.
+4. Ziel ab Basisverzeichnis kontrollieren, dann „SMB-Schreib-/Lesetest“ wählen. Der Test schreibt, liest und entfernt eine temporäre Datei in _Verbindungstest unter dem gespeicherten Ziel. Die Berechtigungen der Firmenordner gesondert prüfen.
 5. Buchhaltung oder Administration: Beleg → Dokumente → SMB-Ablage bei festgeschriebenen Ausgaben oder bestätigten Mahnungen. Die vorhandene Datei bleibt in orderDesk. Die Aktion ist manuell, kein Versand an die Kanzlei. Bei Fehlern die Ablage prüfen, nicht neu fakturieren.
 
 ### Schriften je Firma

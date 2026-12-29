@@ -1,8 +1,8 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.32.2** · Testversion vom 29.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.33.0** · Testversion vom 29.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
-## Einrichtung ab 0.32.2
+## Einrichtung ab 0.33.0
 
 Datenbank, Plugin und Saltcorn-Dateien sichern. Den bisherigen Pluginordner ersetzen, Saltcorn neu starten, /orderdesk/status als Administrator prüfen und bei Bedarf „Struktur und Ansichten ergänzen“ ausführen. Für die Schriftauswahl wird das optionale Firmenfeld schriften verwendet. Kein Reset, kein Neuimport und keine Änderung an Saltcorn oder am Proxy. Vor dem ersten neuen Beleg die Schriften je Firma prüfen.
 
@@ -12,8 +12,11 @@ orderDesk selbst braucht kein SMB. Nur für die externe Kopie wird saltcorn-smb-
 
 1. Einrichtung → SMB-Ablage zeigt „nicht geladen“, eine fehlende Schnittstelle, eine fehlende Konfiguration oder vorhandene Grundangaben. Das Vorhandensein der Angaben ist kein Verbindungstest.
 2. „SMB-Konfiguration öffnen“ wählen, alternativ Einstellungen → Module → saltcorn-smb-ablage. Server, Port (üblicherweise 445), Domäne, Benutzer, Passwort, Freigabe, Basis- und Ablageverzeichnis einstellen. Signierung und Verschlüsselung möglichst auf required belassen. Ein leeres Passwortfeld lässt in Version 2.1.1 das bestehende Passwort unverändert.
-3. Beispiel: Freigabe buero, bestehendes Basisverzeichnis organisation, Ablageverzeichnis Belege. Der tatsächliche Zielordner lautet buero/organisation/Belege/IBV/Ausgang/2026/12. Der Basisordner muss existieren. Vor dem Ändern eines gemeinsamen Ziels alle Nutzer des Moduls abstimmen und vorhandene relative Pfade durch entsprechende Dateiübernahme erhalten. orderDesk verschiebt Altdateien nicht.
-4. Speichern, Einrichtung neu laden und „SMB-Schreib-/Lesetest“ wählen. Das Modul schreibt und liest eine temporäre Datei in _Verbindungstest und entfernt diese wieder. Der Test prüft nicht jede einzelne Unterordnerberechtigung.
+3. In orderDesk → Einrichtung → SMB-Ablage das „Ablageverzeichnis orderDesk (alle Firmen)“ relativ zum Basisverzeichnis eingeben und „Verzeichnis speichern“ wählen. Beispiel: buero (Freigabe), organisation (vorhandene Basis), Belege (orderDesk) ergeben buero/organisation/Belege/IBV/Ausgang/2026/12. Mehrere Ebenen sind möglich. Sind beide Ablageverzeichnisse leer, beginnt die Firmenstruktur direkt unter der Basis.
+   - Grundmodul leer: orderDesk ergänzt seinen Ordner selbst. Für getrennte Anwendungen ist das die flexibelste Variante.
+   - Grundmodul belegt: Nach dem Update denselben Ordner in orderDesk bestätigen, auch die Schreibweise beachten. Der Ordner wird nur einmal verwendet. Bei Abweichung oder fehlender Bestätigung sperrt orderDesk die externe Ablage und den Test. Das Grundmodul wird nicht verändert.
+   - Änderungen am Grundmodul vorher mit anderen Anwendungen abstimmen. Bestehende Dateien und Pfade werden nicht automatisch verschoben oder umgeschrieben. Bei einem Wechsel der zentralen Ablage alte relative Pfade prüfen, insbesondere vor einer SMB-Bereinigung.
+4. Ziel ab Basisverzeichnis kontrollieren, dann „SMB-Schreib-/Lesetest“ wählen. Der Test schreibt, liest und entfernt eine temporäre Datei in _Verbindungstest unter dem gespeicherten Ziel. Die Berechtigungen der Firmenordner gesondert prüfen.
 5. Buchhaltung oder Administration: Beleg → Dokumente → SMB-Ablage bei festgeschriebenen Ausgaben oder bestätigten Mahnungen. Die vorhandene Datei bleibt in orderDesk. Die Aktion ist manuell, kein Versand an die Kanzlei. Bei Fehlern die Ablage prüfen, nicht neu fakturieren.
 
 ### Schriften je Firma
@@ -273,7 +276,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.32.2.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.33.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
