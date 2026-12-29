@@ -1,8 +1,10 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.30.1** · Testversion vom 29.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.30.2** · Testversion vom 29.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
-## Update 0.30.1: Installation und Abgleich
+## Update 0.30.2: Installation und Abgleich
+
+„Abgerechnete Mengen“ steht im Auftrag vor „Aktionen“. Bei zuordenbaren Einzelrechnungen zeigt die Tabelle den Stand pro Position, einschließlich Minder- und Mehrmengen. Ein abgeschlossener Auftrag erlaubt keine weitere Rechnung. Die Turnuslogik und die Freigabeprüfung für Altbelege bleiben bestehen.
 
 Die Debitorenakte führt Belege und Dateilinks in einer gemeinsamen Tabelle. Im Einzelbeleg zeigen „Bezug“ und „Folgebelege“ die Verknüpfungen desselben Debitors beim selben Aussteller. Der angezeigte Mengensaldo darf negativ sein. Der Vorschlag für die nächste Abrechnung bleibt mindestens null. Die Anzeige ändert weder Zahlungen noch archivierte Dokumente.
 
@@ -22,7 +24,7 @@ Die Debitorenakte zeigt den offenen Bruttobetrag je freigegebenem Aussteller nac
 
 Bei einem Wechsel von Versionen vor 0.28.0 ergänzt die Einrichtung an den Positionen takt, takteinheit und abtag. Beim Update werden eindeutige Zuordnungen zwischen importiertem Angebot und Auftragsregel innerhalb derselben Firma und desselben Debitors als Zusatzangabe ergänzt. Kein Neuimport und kein Reset. Die Vorschlagsliste verwendet die jeweils nächste fällige Positionsgruppe. Bereits aktivierte Altserien laufen nach ihrer bisherigen Regel weiter. Der zusätzliche PDF-Regressionstest im Quellpaket benötigt pdftotext, nicht die Plugin-Installation.
 
-Vor dem Wechsel auf 0.30.1 Datenbank und Plugin sichern. Den Pluginordner vollständig ersetzen, Saltcorn neu starten und /orderdesk/status prüfen. Ein Reset oder Neuimport ist nicht erforderlich.
+Vor dem Wechsel auf 0.30.2 Datenbank und Plugin sichern. Den Pluginordner vollständig ersetzen, Saltcorn neu starten und /orderdesk/status prüfen. Ein Reset oder Neuimport ist nicht erforderlich.
 
 - **Festschreibung:** Der Entwurf zeigt fehlende oder ungültige Kopfdaten einzeln an. Bei fehlendem Empfänger den Belegkopf korrigieren, nicht das Firmenprofil. Eine fehlende PDF-Vorlage hat eine eigene Meldung. Die neue Prüfung verlangt keine Änderung an Saltcorn selbst.
 - **Import:** In Altbelegen bleiben Nummer, Datum, Anschrift, Positionen, Preise, Summen und Rohdaten erhalten. Auch fehlende Positionsnummern bleiben in der Importansicht leer. Der Kontrollausdruck ist kein Original-PDF. Jahreskennungen mit laufender Nummer wie 2008-17 werden als Projekt übernommen, ebenso EU26-012. 0157-21 ergibt die Facility [0157]. Bei bestehenden Importen wird die aus der Jahreszahl automatisch erzeugte Facility [2008] entfernt. Abweichende vorhandene Zuordnungen bleiben erhalten.
@@ -259,7 +261,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.30.1.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.30.2.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -391,7 +393,7 @@ Die Einrichtung legt orderdesk_artikel_historie an. Die erste erfasste Fassung e
 2. Artikel und Leistungen: Nummer, Bezeichnung, Einheit, Nettoeinzelpreis und Steuersatz pflegen. Neue Belegpositionen können auch frei erfasst werden.
 3. In der Firmenakte ein Angebot anlegen, festschreiben und daraus einen Auftrag erzeugen. Alternativ Auftrag oder Rechnung direkt anlegen. Der Leistungszeitraum und die Fälligkeit gehören nur zur Rechnung. Übersichten und Vorschläge zeigen Netto. Im Zahlungsverkehr und Mahnwesen zählt die offene Bruttoforderung.
 4. Position erfassen oder aus Artikelstamm übernehmen. Preise netto, maximal sechs Nachkommastellen, Rabatt/Zuschlag und USt in Prozent, keine Tausendertrennzeichen. Netto je Zeile auf Cent, dann USt je Steuersatz gerundet. Bei 0 % Hinweis eintragen. Keine automatische Übernahme spezieller alter Preisformeln.
-5. PDF-Vorschau prüfen und festschreiben. Im offenen Auftrag „Rechnung erstellen“ wählen. Offene Mengen sind voreingestellt, 0 verschiebt eine Position. Den Leistungszeitraum ergänzen. Pro Auftrag ist nur ein Rechnungsentwurf gleichzeitig zulässig. Prüfung bei Abschluss: Mengen, Ursprung, Einheit, Preise, Rabatt und Steuer. Erst nach vollständiger Abrechnung schließt der Auftrag. Teilrechnungen werden je Rechnung gerundet; Rundungsdifferenzen bei Aufteilung prüfen. Keine kumulative Abschlags- oder Schlussrechnung. Regelaufträge werden vollständig pro Periode abgerechnet.
+5. PDF-Vorschau prüfen und festschreiben. Im offenen Auftrag „Rechnung erstellen“ wählen. Offene Mengen sind voreingestellt, 0 verschiebt eine Position. Den Leistungszeitraum ergänzen. Pro Auftrag ist nur ein Rechnungsentwurf gleichzeitig zulässig. Prüfung bei Abschluss: Mengen, Ursprung, Einheit, Preise, Rabatt und Steuer. Nach vollständiger Abrechnung erhält der Auftrag den Status „Abgerechnet“. Weitere Einzelrechnungen sind bis zum ausdrücklichen Abschluss möglich. Mehrmengen müssen vor der Festschreibung bestätigt werden. Teilrechnungen werden je Rechnung gerundet; Rundungsdifferenzen bei Aufteilung prüfen. Keine kumulative Abschlags- oder Schlussrechnung. Regelaufträge werden vollständig pro Periode abgerechnet.
 6. Eine unbeglichene Rechnung kann die Buchhaltung mit Begründung vollständig stornieren. Ein negativer Gegenbeleg entsteht, das Original bleibt erhalten, ein zugehöriger Auftrag wird wieder geöffnet. Tatsächliche Rückzahlungen sind außerhalb des Plugins zu klären. Kein Storno durch Löschen.
 
 ## Offene Posten und Mahnwesen

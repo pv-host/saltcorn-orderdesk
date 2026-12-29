@@ -1,12 +1,12 @@
 # Auftragsverwaltung | Benutzerhandbuch
 
-orderDesk 0.30.1 · Stand 29.12.2026 · Für Sachbearbeitung und Buchhaltung
+orderDesk 0.30.2 · Stand 29.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 **Wo fange ich an?** Für einen neuen Vorgang öffnen Sie die Debitorenakte. Gibt es bereits ein Angebot oder einen Auftrag, öffnen Sie stattdessen diesen Beleg und erzeugen daraus den Folgebeleg. So bleibt die Kette nachvollziehbar und eine Leistung wird nicht versehentlich doppelt berechnet.
 
 ## Häufige Arbeitsschritte
 
-- **Aktuelle Debitoren:** Neu angelegte oder zuletzt verwendete Debitoren stehen oben. Öffnen Sie die Beleggeschichte. Unter „Dokumente“ steht der jüngste Beleg oben. Öffnen Sie die zugehörige Datei direkt in der Spalte „Datei“. Entwürfe ohne gespeicherte Datei bleiben in derselben Liste. Ein Kontroll-PDF ist kein importiertes Original.
+- **Aktuelle Debitoren:** Neu angelegte oder zuletzt verwendete Debitoren stehen oben. Öffnen Sie die Beleggeschichte. Die Beleggeschichte beginnt mit dem jüngsten Beleg. Öffnen Sie die zugehörige Datei direkt in der Spalte „Datei“. Entwürfe ohne gespeicherte Datei bleiben in derselben Liste. Ein Kontroll-PDF ist kein importiertes Original.
 - **Folgebeleg:** Prüfen Sie die einzeln aufgeführten Positionen. Beim Auftrag sehen Sie die Angebotsmenge. Für die Rechnung vergleichen Sie die beauftragte, bereits abgerechnete und noch offene Menge. Tragen Sie unter „Jetzt abrechnen“ nur die Menge der aktuellen Rechnung ein. Mit 0 lassen Sie die Zeile aus.
 - **Mehrmenge:** Bei 5 beauftragten und 2 bereits abgerechneten Stunden sind 3 offen. Tragen Sie 4 ein, warnt orderDesk vor 1 zusätzlichen Stunde. Prüfen und bestätigen Sie die Abweichung vor dem Festschreiben. Der Auftrag ändert sich nicht. Turnusvorschläge behalten ihre eigene Periodenprüfung.
 - **Entwurf wieder öffnen:** Öffnen Sie das verworfene Angebot, den Auftrag oder die Rechnung und wählen Sie „Entwurf reaktivieren“. Bei einem inzwischen geschlossenen Vorgänger oder einem konkurrierenden Entwurf prüfen Sie zuerst die Belegkette. Festgeschriebene und importierte Belege lassen sich so nicht ändern.
@@ -171,7 +171,7 @@ Suchen Sie nach Kundennummer, Name, PLZ, Ort oder E-Mail. Nummer und Name öffne
 
 ## Beleggeschichte und offene Beträge
 
-**Offen im Auftrag:** Sind von 5 Stunden bereits 6 abgerechnet, zeigt die Position −1 Stunde. Bei einem Netto-Einzelpreis von 100,00 EUR sind das −100,00 EUR vor Nebenkosten und Umsatzsteuer. Der Betrag berücksichtigt den Positionsrabatt oder Zuschlag. Unter „Abgerechnete Mehrmengen“ bleibt die Abweichung auch nach vollständiger Abrechnung sichtbar. Für die nächste Teilrechnung ist 0 vorbelegt. Die Übermenge erzeugt keine automatische Gutschrift.
+**Offen im Auftrag:** Sind von 5 Stunden bereits 6 abgerechnet, zeigt die Position −1 Stunde. Bei einem Netto-Einzelpreis von 100,00 EUR sind das −100,00 EUR vor Nebenkosten und Umsatzsteuer. Der Betrag berücksichtigt den Positionsrabatt oder Zuschlag. „Abgerechnete Mengen“ steht oberhalb von „Aktionen“. Hier sehen Sie auch Mindermengen, vollständig abgerechnete Positionen und abgerechneten Bedarf. Für die nächste Teilrechnung ist 0 vorbelegt. Die Übermenge erzeugt keine automatische Gutschrift.
 
 **Offen beim Debitor:** In der Debitorenakte zeigt die Tabelle „Aussteller“ in der Spalte „Offen“ den noch ausstehenden Bruttobetrag je Firma. Zahlungen und verrechnete Gutschriften mindern den Betrag. Entwürfe, stornierte Rechnungen und ungeklärte Importzahlungen zählen nicht dazu.
 
@@ -216,6 +216,8 @@ Wenn die Überarbeitung bereits vor Version 0.20.2 begonnen wurde, prüfen Sie �
 2. Für die vollständige Wartung beide Stunden übernehmen. Wollen Sie erst eine Stunde berechnen, tragen Sie 1 ein. Eine 0 lässt eine ganze Position für später offen.
 3. Den tatsächlichen Leistungszeitraum wählen. Für einen Einsatz am 01.12.2026 stellen Sie „Von“ und „Bis“ auf 01.12.2026. Für mehrere Tage wählen Sie beispielsweise 01.12.2026 bis 03.12.2026. Das Ende darf nicht vor dem Beginn liegen.
 4. Den Entwurf öffnen und prüfen. Existiert schon ein Rechnungsentwurf, bearbeiten Sie diesen weiter. Vor einer weiteren Teilrechnung zunächst den bisherigen Entwurf abschließen oder verwerfen.
+
+**Weitere Rechnung:** Auch bei Status „Abgerechnet“ können Sie über „Rechnung erstellen“ weitere Leistungen der Auftragspositionen abrechnen. Geben Sie nur die zusätzliche Menge ein. Prüfen Sie die Warnung und bestätigen Sie die Mehrmenge vor dem Festschreiben. Nach dem Abschluss sind keine weiteren Rechnungen aus diesem Auftrag möglich.
 
 „Auftrag abschließen“ beendet einen Vorgang bewusst, etwa wenn Restleistungen entfallen. Prüfen Sie vorher alle offenen Mengen. Erfassen Sie Datum und Person. Ein Abschluss beendet auch einen laufenden Turnus, ersetzt aber keine Rechnung und keinen Zahlungseingang.
 
