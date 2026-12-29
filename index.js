@@ -9,13 +9,21 @@ const { check, calc } = require("./lib/hilfen");
 const db = require("@saltcorn/data/db");
 const { getState } = require("@saltcorn/data/db/state");
 const allowed = (role) => require("./lib/rechte").darf(role).lesen;
-function smb() {
+function smbModul() {
   return Object.entries(getState().plugins || {}).find(
     ([k, v]) =>
       k === "saltcorn-smb-ablage" ||
       k === "smb-ablage" ||
       v?.plugin_name === "saltcorn-smb-ablage",
-  )?.[1]?.api;
+  );
+}
+function smb() {
+  const api = smbModul()?.[1]?.api;
+  return ["relPath", "put", "konfiguriert"].every(
+    (k) => typeof api?.[k] === "function",
+  )
+    ? api
+    : null;
 }
 function route(url, method, fn) {
   return {
@@ -62,6 +70,28 @@ function route(url, method, fn) {
                 ? ""
                 : (out.includes("?") ? "&" : "?") + "m=" + m),
           );
+        if (out?.smbErfolg) {
+          if (req.headers?.["x-orderdesk"] === "dialog")
+            return res
+              .type("application/json")
+              .send(
+                JSON.stringify({
+                  text: "SMB-Schreib-/Lesetest erfolgreich.",
+                  hilfe: "Testdatei geschrieben, gelesen und entfernt.",
+                }),
+              );
+          return res
+            .type("text/plain")
+            .send("SMB-Schreib-/Lesetest erfolgreich.");
+        }
+        if (out?.csv) {
+          res.setHeader("Content-Type", "text/csv; charset=utf-8");
+          res.setHeader(
+            "Content-Disposition",
+            'attachment; filename="' + out.name + '"',
+          );
+          return res.send(out.csv);
+        }
         if (out?.xml) {
           res.setHeader("Content-Type", "application/xml; charset=utf-8");
           res.setHeader(
@@ -253,6 +283,22 @@ const routes = [
   require("./lib/importlauf").route("post"),
   statusRoute("get"),
   statusRoute("post"),
+  route("smbtest", "post", async (s, r) => {
+    check(r === "Admin", "Nur Administration");
+    const api = smb();
+    check(
+      api?.konfiguriert() && typeof api.test === "function",
+      "SMB-Modul und Konfiguration prüfen.",
+    );
+    try {
+      check((await api.test())?.ok === true, "SMB-Lesetest");
+    } catch {
+      throw Error(
+        "SMB-Schreib-/Lesetest fehlgeschlagen. Server, Freigabe, Basisverzeichnis und Rechte im Modul saltcorn-smb-ablage prüfen.",
+      );
+    }
+    return { smbErfolg: true };
+  }),
   route("papier", "get", async (s, r) => {
     check(r === "Admin", "Nur Administration");
     const p = await profile(s);
@@ -392,7 +438,13 @@ const viewtemplates = [
         db,
         async (s) => {
           const role = await right(s, req.user);
-          if (role === "Admin") s.papiere = require("./lib/papier").dateien;
+          if (role === "Admin") {
+            s.papiere = require("./lib/papier").dateien;
+            s.schriften = require("./lib/schrift").dateien;
+            s.smbName = smbModul()?.[0];
+            s.smbApi = !!smb();
+            s.smbTest = typeof smb()?.test === "function";
+          }
           if (!allowed(role))
             return "Keine orderDesk-Berechtigung. Bitte an die Administration wenden.";
           return require("./lib/maske")(

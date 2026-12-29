@@ -1,6 +1,32 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.31.0** · Testversion vom 29.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **saltcorn-orderdesk-v0.32.2** · Testversion vom 29.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+
+## Einrichtung ab 0.32.2
+
+Datenbank, Plugin und Saltcorn-Dateien sichern. Den bisherigen Pluginordner ersetzen, Saltcorn neu starten, /orderdesk/status als Administrator prüfen und bei Bedarf „Struktur und Ansichten ergänzen“ ausführen. Für die Schriftauswahl wird das optionale Firmenfeld schriften verwendet. Kein Reset, kein Neuimport und keine Änderung an Saltcorn oder am Proxy. Vor dem ersten neuen Beleg die Schriften je Firma prüfen.
+
+### SMB einrichten oder ändern
+
+orderDesk selbst braucht kein SMB. Nur für die externe Kopie wird saltcorn-smb-ablage (Projektstand 2.1.1) in derselben Saltcorn-Instanz benötigt. Es genügt nicht, das Modul in einer anderen InvoiceDesk-Instanz zu installieren. Die Zugangsdaten gehören ausschließlich in die Modulkonfiguration.
+
+1. Einrichtung → SMB-Ablage zeigt „nicht geladen“, eine fehlende Schnittstelle, eine fehlende Konfiguration oder vorhandene Grundangaben. Das Vorhandensein der Angaben ist kein Verbindungstest.
+2. „SMB-Konfiguration öffnen“ wählen, alternativ Einstellungen → Module → saltcorn-smb-ablage. Server, Port (üblicherweise 445), Domäne, Benutzer, Passwort, Freigabe, Basis- und Ablageverzeichnis einstellen. Signierung und Verschlüsselung möglichst auf required belassen. Ein leeres Passwortfeld lässt in Version 2.1.1 das bestehende Passwort unverändert.
+3. Beispiel: Freigabe buero, bestehendes Basisverzeichnis organisation, Ablageverzeichnis Belege. Der tatsächliche Zielordner lautet buero/organisation/Belege/IBV/Ausgang/2026/12. Der Basisordner muss existieren. Vor dem Ändern eines gemeinsamen Ziels alle Nutzer des Moduls abstimmen und vorhandene relative Pfade durch entsprechende Dateiübernahme erhalten. orderDesk verschiebt Altdateien nicht.
+4. Speichern, Einrichtung neu laden und „SMB-Schreib-/Lesetest“ wählen. Das Modul schreibt und liest eine temporäre Datei in _Verbindungstest und entfernt diese wieder. Der Test prüft nicht jede einzelne Unterordnerberechtigung.
+5. Buchhaltung oder Administration: Beleg → Dokumente → SMB-Ablage bei festgeschriebenen Ausgaben oder bestätigten Mahnungen. Die vorhandene Datei bleibt in orderDesk. Die Aktion ist manuell, kein Versand an die Kanzlei. Bei Fehlern die Ablage prüfen, nicht neu fakturieren.
+
+### Schriften je Firma
+
+Die drei eigenen Meta-Dateien liegen nicht im Plugin. Das separate Schriftpaket entpacken und die einzelnen TTF-Dateien in Saltcorn unter Dateien → orderdesk → fonts hochladen, nicht das ZIP. Auch /orderdesk/ direkt wird durchsucht. Schreib- und Leserechte für Schriftdateien dem Lizenzumfang entsprechend beschränken. TTF oder OTF, maximal 5 MiB je Datei. Keine Installation im Betriebssystem.
+
+Unter Einrichtung → Firmen (Mandanten) → Öffnen → Bearbeiten → PDF-Schriften wählen: Grundschrift MetaOffc-Norm.ttf, Positionen MetaOffc-CondNormal.ttf, Belegtitel MetaScOffc-Norm.ttf. Für das frühere normalgewichtige Schriftbild bei Hervorhebung ebenfalls MetaOffc-Norm.ttf wählen. Hervorgehobene Positionen folgen bei Standardübernahme der gewählten Positionsschrift. Alternativ alle Felder auf Blankoschrift bzw. Standard übernehmen stellen. Bei normalen Blanko-PDFs wird Helvetica verwendet, bei ZUGFeRD die eingebettete Lato aus dem Plugin. Diese beiden technischen Ersatzschnitte bleiben mit ihrer Lizenz im Paket. XRechnung als reine XML benötigt keine Schrift.
+
+Die Auswahl erfolgt je Firma und unabhängig vom Druckhintergrund. Nach dem Upload die Ansicht aktualisieren. Die Auswahl verweist auf den Dateinamen. Neue Dateien am besten mit neuem Namen ablegen, auswählen, speichern und die Vorschau mit Umlauten, Euro-Beträgen und mehreren Seiten prüfen. Fehlende ausgewählte Dateien nicht still ersetzen. Festgeschriebene Dateien bleiben unverändert.
+
+### Finanzbuchhaltung
+
+Die zentrale Übergabe von Eingangs- und Ausgangsrechnungen ist für `saltcorn-fibu` vorgesehen und wird separat entwickelt. orderDesk benötigt dieses Modul nicht.
 
 ## Update 0.31.0: Installation und Abgleich
 
@@ -78,27 +104,11 @@ Die Zuordnung folgt der Belegkette innerhalb der Firma und prüft Debitor, Quell
 - Bei neuen Rechnungen gilt die gemeinsame abweichende Rechnungsanschrift, sonst die Stammanschrift. Lieferanten- bzw. Käuferreferenz und Bestellreferenz nicht mit der Buchungsreferenz einer Zahlung verwechseln.
 - Einzelheiten zur Bedienung stehen im Benutzerhandbuch. Bei Widersprüchen zu historischen Versionshinweisen gilt dieser Abschnitt.
 
-## Update 0.20.3: PDF-Ausgabe mit Meta Office
-
-Das private Installationspaket enthält die drei bereitgestellten Schriftdateien in `lib/druck/`. Die Installation erfordert keine systemweite Schriftinstallation. Das Paket einschließlich ZIP-Verzeichniseinträgen darf höchstens 90 Einträge enthalten. Die Schriftdateien nur im Rahmen der vorhandenen Lizenz verwenden und nicht öffentlich weitergeben.
-
 ## Update 0.20.2: Dialoge, Debitoren, Angebotspositionen und PDF-Schriften
 
 Plugin und Datenbank sichern. Pluginordner ersetzen, bei Bedarf eigene Schriften wieder einspielen und Saltcorn neu starten. Keine Änderung an der Grundinstallation, kein Reset und kein Neuimport erforderlich. Unter /orderdesk/status prüfen. Für den Fensterbrief im Firmenprofil Straße mit Hausnummer, PLZ und Ort in die einzelnen Felder eintragen.
 
 Die Breite von Name und PLZ/Ort ist variabel. Die Debitorenbearbeitung gruppiert Nummern, Rechnungsanschrift, Kontakt und Abrechnung. Bei Problemen mit Belegen und Stammdaten zeigt ein Dialog konkrete Hilfen. Optionale Importpositionen bleiben beim Überarbeiten als nicht summierte Leistungen erhalten. Bestehende Angebotsentwürfe bei Bedarf über „Optionale Positionen übernehmen“ ergänzen. Diese Aktion kann auch bewusst entfernte Optionen wiederherstellen. Vorher Liste prüfen.
-
-### PDF-Schriften ab 0.20.3
-
-| Bereitgestellte Datei | Verwendung |
-|---|---|
-| MetaOffc-Norm.ttf | Anschrift, Fließtext, Summen und Fußzeilen |
-| MetaOffc-CondNormal.ttf | Positionstabellen und Mengen |
-| MetaScOffc-Norm.ttf | Belegtitel in Kapitälchen |
-
-Alle drei Schnitte sind normalgewichtig. Meta SC ist kein Fettschnitt. Optional sind MetaOffice-Bold.ttf und MetaOfficeCond-Bold.ttf möglich. Die bisherigen Dateinamen MetaOffice-Regular.ttf und MetaOfficeCond-Regular.ttf haben Vorrang, sofern vorhanden. Beim Update den Pluginordner ersetzen, nicht mit alten Schriftkopien mischen.
-
-Die Einrichtung zeigt die erkannten Schriften. Neue PDFs enthalten die verwendeten Zeichen eingebettet. Bereits gespeicherte Dokumente, das Briefpapier und reine XML-Rechnungen bleiben unverändert. Zur Kontrolle ein neues Dokument in der Druckvorschau öffnen.
 
 ## Update 0.20.1: Kompakte Debitorenliste
 
@@ -240,7 +250,7 @@ Wie bei InvoiceDesk liegt der Quellcode der Anwendung direkt im Pluginordner. Es
 - lib/aufbau.js: Einrichtung und Ergänzung von Tabellen, Feldern, Indizes, Ansichten und Menüeinträgen.
 - lib/maske.js, lib/ablauf.js, lib/rechte.js und lib/daten.js: Bedienoberfläche, Geschäftsvorgänge, Rechte und Datenzugriff.
 - lib/artikel.js, lib/debitor.js, lib/belegkette.js und lib/serie.js: Fachfunktionen.
-- lib/pdf.js und lib/papier.js: Ausgabe und Prüfung der externen PDF-Hintergründe. lib/druck enthält nur Schriften, Lizenz und Farbprofil.
+- lib/pdf.js und lib/papier.js: Ausgabe und Prüfung der externen PDF-Hintergründe. lib/druck enthält nur die technischen ZUGFeRD-Ersatzschriften, Lizenz und Farbprofil.
 - lib/hilfen.js, lib/reset.js und lib/import.js: Berechnungen, Testabschluss und Offline-Import.
 - lib/importseite.js und lib/importlauf.js: temporäre Administration des Erstimports unter /orderdesk/import.
 - lib/vendor: mitgelieferte Dezimal-, MariaDB- und PDF-Bibliotheken einschließlich Lizenztexten.
@@ -263,7 +273,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.31.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `saltcorn-orderdesk-v0.32.2.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|

@@ -1,8 +1,30 @@
 # Auftragsverwaltung | Benutzerhandbuch
 
-orderDesk 0.31.0 · Stand 29.12.2026 · Für Sachbearbeitung und Buchhaltung
+orderDesk 0.32.2 · Stand 29.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 **Wo fange ich an?** Für einen neuen Vorgang öffnen Sie die Debitorenakte. Gibt es bereits ein Angebot oder einen Auftrag, öffnen Sie stattdessen diesen Beleg und erzeugen daraus den Folgebeleg. So bleibt die Kette nachvollziehbar und eine Leistung wird nicht versehentlich doppelt berechnet.
+
+## Einrichtung ab 0.32.2
+
+
+### SMB einrichten oder ändern
+
+orderDesk selbst braucht kein SMB. Nur für die externe Kopie wird saltcorn-smb-ablage (Projektstand 2.1.1) in derselben Saltcorn-Instanz benötigt. Es genügt nicht, das Modul in einer anderen InvoiceDesk-Instanz zu installieren. Die Zugangsdaten gehören ausschließlich in die Modulkonfiguration.
+
+1. Einrichtung → SMB-Ablage zeigt „nicht geladen“, eine fehlende Schnittstelle, eine fehlende Konfiguration oder vorhandene Grundangaben. Das Vorhandensein der Angaben ist kein Verbindungstest.
+2. „SMB-Konfiguration öffnen“ wählen, alternativ Einstellungen → Module → saltcorn-smb-ablage. Server, Port (üblicherweise 445), Domäne, Benutzer, Passwort, Freigabe, Basis- und Ablageverzeichnis einstellen. Signierung und Verschlüsselung möglichst auf required belassen. Ein leeres Passwortfeld lässt in Version 2.1.1 das bestehende Passwort unverändert.
+3. Beispiel: Freigabe buero, bestehendes Basisverzeichnis organisation, Ablageverzeichnis Belege. Der tatsächliche Zielordner lautet buero/organisation/Belege/IBV/Ausgang/2026/12. Der Basisordner muss existieren. Vor dem Ändern eines gemeinsamen Ziels alle Nutzer des Moduls abstimmen und vorhandene relative Pfade durch entsprechende Dateiübernahme erhalten. orderDesk verschiebt Altdateien nicht.
+4. Speichern, Einrichtung neu laden und „SMB-Schreib-/Lesetest“ wählen. Das Modul schreibt und liest eine temporäre Datei in _Verbindungstest und entfernt diese wieder. Der Test prüft nicht jede einzelne Unterordnerberechtigung.
+5. Buchhaltung oder Administration: Beleg → Dokumente → SMB-Ablage bei festgeschriebenen Ausgaben oder bestätigten Mahnungen. Die vorhandene Datei bleibt in orderDesk. Die Aktion ist manuell, kein Versand an die Kanzlei. Bei Fehlern die Ablage prüfen, nicht neu fakturieren.
+
+### Schriften je Firma
+
+Die drei eigenen Meta-Dateien liegen nicht im Plugin. Das separate Schriftpaket entpacken und die einzelnen TTF-Dateien in Saltcorn unter Dateien → orderdesk → fonts hochladen, nicht das ZIP. Auch /orderdesk/ direkt wird durchsucht. Schreib- und Leserechte für Schriftdateien dem Lizenzumfang entsprechend beschränken. TTF oder OTF, maximal 5 MiB je Datei. Keine Installation im Betriebssystem.
+
+Unter Einrichtung → Firmen (Mandanten) → Öffnen → Bearbeiten → PDF-Schriften wählen: Grundschrift MetaOffc-Norm.ttf, Positionen MetaOffc-CondNormal.ttf, Belegtitel MetaScOffc-Norm.ttf. Für das frühere normalgewichtige Schriftbild bei Hervorhebung ebenfalls MetaOffc-Norm.ttf wählen. Hervorgehobene Positionen folgen bei Standardübernahme der gewählten Positionsschrift. Alternativ alle Felder auf Blankoschrift bzw. Standard übernehmen stellen. Bei normalen Blanko-PDFs wird Helvetica verwendet, bei ZUGFeRD die eingebettete Lato aus dem Plugin. Diese beiden technischen Ersatzschnitte bleiben mit ihrer Lizenz im Paket. XRechnung als reine XML benötigt keine Schrift.
+
+Die Auswahl erfolgt je Firma und unabhängig vom Druckhintergrund. Nach dem Upload die Ansicht aktualisieren. Die Auswahl verweist auf den Dateinamen. Neue Dateien am besten mit neuem Namen ablegen, auswählen, speichern und die Vorschau mit Umlauten, Euro-Beträgen und mehreren Seiten prüfen. Fehlende ausgewählte Dateien nicht still ersetzen. Festgeschriebene Dateien bleiben unverändert.
+
 
 ## Häufige Arbeitsschritte
 
@@ -251,7 +273,7 @@ Wenn die Überarbeitung bereits vor Version 0.20.2 begonnen wurde, prüfen Sie �
 
 ## Rechnung prüfen, festschreiben und versenden
 
-Neue PDF-Belege verwenden Meta Offc für den Text, Meta Offc Cond für die Positionstabelle und Meta SC Offc für den Titel. Die Schriften werden im PDF eingebettet. Vorhandene Dokumente behalten ihr bisheriges Druckbild.
+Die PDF-Schriften werden je Firma eingerichtet. Vorhandene Dokumente behalten ihr bisheriges Druckbild.
 
 **Belegdatum, Leistung und Fälligkeit sind verschiedene Angaben.** Im Beispiel findet die Wartung am 01.12.2026 statt. Bei einem Rechnungsdatum vom 02.12.2026 und 14 Tagen Zahlungsziel ist der 16.12.2026 die Fälligkeit. Wenn Sie das Belegdatum im Entwurf ändern, kontrollieren Sie auch „Fällig am“.
 
