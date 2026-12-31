@@ -1,8 +1,18 @@
 # orderDesk | Installation und Betrieb
 
-Ausgabe: **saltcorn-orderdesk-v0.33.0** · Testversion vom 29.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
+Ausgabe: **orderdesk-v1.0.0** · Version vom 31.12.2026 · Saltcorn mit PostgreSQL-Schema public, mehrere Rechnungsaussteller mit einheitlicher Debitorennummer, EUR.
 
-## Einrichtung ab 0.33.0
+## Belegansicht in Version 1.0.0
+
+Unter der Überschrift stehen Beleganschrift, Betreff und Belegdaten in einem hellgrünen Feld. Die Anschrift stammt aus dem Beleg. Der verlinkte Debitor öffnet die aktuelle Akte.
+
+- Gelb: Entwurf, offen, teilbezahlt oder zu prüfen.
+- Blau: festgeschrieben, erstellt oder laufende Frist. „Fest“ bedeutet nicht automatisch bezahlt.
+- Grün: beispielsweise beauftragt, abgerechnet, bezahlt oder versandt.
+- Rot: beispielsweise storniert, gesperrt oder abgelehnt. Grau kennzeichnet weitere Zustände wie Archiv.
+- Das blaue Kennzeichen „Import“ zeigt die Herkunft aus dem Altbestand, unabhängig vom Status. Bei neuen Belegen bleibt die Spalte leer.
+
+## Einrichtung
 
 Datenbank, Plugin und Saltcorn-Dateien sichern. Den bisherigen Pluginordner ersetzen, Saltcorn neu starten, /orderdesk/status als Administrator prüfen und bei Bedarf „Struktur und Ansichten ergänzen“ ausführen. Für die Schriftauswahl wird das optionale Firmenfeld schriften verwendet. Kein Reset, kein Neuimport und keine Änderung an Saltcorn oder am Proxy. Vor dem ersten neuen Beleg die Schriften je Firma prüfen.
 
@@ -276,7 +286,7 @@ In einer getrennten Umgebung wurde orderDesk neben InvoiceDesk 2.9.1 mit Saltcor
 
 ## Technische Namen
 
-Das ZIP heißt `saltcorn-orderdesk-v0.33.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
+Das ZIP heißt `orderdesk-v1.0.0.zip`. Der npm-Name, der Pluginordner und die Saltcorn-Registrierung heißen `saltcorn-orderdesk`. Das Menü heißt `Auftragsverwaltung`. Deutsche Fachbegriffe im Singular und kleingeschriebene Namen mit Unterstrichen orientieren sich an InvoiceDesk. Das Präfix `orderdesk_` verhindert Überschneidungen mit dessen Tabellen (insbesondere firma, firmenrolle und beleg). Die vorhandenen Benutzer aus users werden verwendet. Keine Umbenennung fremder Plugins oder Tabellen.
 
 | Arbeitsbereich | Aufruf |
 |---|---|
@@ -365,7 +375,7 @@ Unter Einrichtung → Personen werden Saltcorn-Benutzer mit Anzeigevorname, Anze
 
 ## Monatliche Leistung quartalsweise abrechnen
 
-Tragen Sie je Position die Menge und den Preis für einen Leistungsturnus ein. Das Abrechnungsintervall gibt an, wie viele dieser Turnusse auf eine Rechnung kommen. Die Spalte „Import“ zeigt bei übernommenen Belegen „Ja“, bei neuen Belegen bleibt sie leer.
+Tragen Sie je Position die Menge und den Preis für einen Leistungsturnus ein. Das Abrechnungsintervall gibt an, wie viele dieser Turnusse auf eine Rechnung kommen. Die Spalte „Import“ zeigt bei übernommenen Belegen das blaue Kennzeichen „Import“, bei neuen Belegen bleibt sie leer.
 
 | Feld | Beispiel |
 |---|---|

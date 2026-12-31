@@ -1,10 +1,20 @@
 # Auftragsverwaltung | Benutzerhandbuch
 
-orderDesk 0.33.0 · Stand 29.12.2026 · Für Sachbearbeitung und Buchhaltung
+orderDesk 1.0.0 · Stand 31.12.2026 · Für Sachbearbeitung und Buchhaltung
 
 **Wo fange ich an?** Für einen neuen Vorgang öffnen Sie die Debitorenakte. Gibt es bereits ein Angebot oder einen Auftrag, öffnen Sie stattdessen diesen Beleg und erzeugen daraus den Folgebeleg. So bleibt die Kette nachvollziehbar und eine Leistung wird nicht versehentlich doppelt berechnet.
 
-## Einrichtung ab 0.33.0
+## Belegansicht in Version 1.0.0
+
+Unter der Überschrift stehen Beleganschrift, Betreff und Belegdaten in einem hellgrünen Feld. Die Anschrift stammt aus dem Beleg. Der verlinkte Debitor öffnet die aktuelle Akte.
+
+- Gelb: Entwurf, offen, teilbezahlt oder zu prüfen.
+- Blau: festgeschrieben, erstellt oder laufende Frist. „Fest“ bedeutet nicht automatisch bezahlt.
+- Grün: beispielsweise beauftragt, abgerechnet, bezahlt oder versandt.
+- Rot: beispielsweise storniert, gesperrt oder abgelehnt. Grau kennzeichnet weitere Zustände wie Archiv.
+- Das blaue Kennzeichen „Import“ zeigt die Herkunft aus dem Altbestand, unabhängig vom Status. Bei neuen Belegen bleibt die Spalte leer.
+
+## Einrichtung
 
 
 ### SMB einrichten oder ändern
@@ -80,7 +90,7 @@ Geben Sie den Prozentsatz ohne Prozentzeichen ein. Bei 100,00 EUR Netto-Einzelpr
 
 ## Monatliche Leistung quartalsweise abrechnen
 
-Tragen Sie je Position die Menge und den Preis für einen Leistungsturnus ein. Das Abrechnungsintervall gibt an, wie viele dieser Turnusse auf eine Rechnung kommen. Die Spalte „Import“ zeigt bei übernommenen Belegen „Ja“, bei neuen Belegen bleibt sie leer.
+Tragen Sie je Position die Menge und den Preis für einen Leistungsturnus ein. Das Abrechnungsintervall gibt an, wie viele dieser Turnusse auf eine Rechnung kommen. Die Spalte „Import“ zeigt bei übernommenen Belegen das blaue Kennzeichen „Import“, bei neuen Belegen bleibt sie leer.
 
 | Feld | Beispiel |
 |---|---|
